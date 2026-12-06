@@ -2,6 +2,7 @@
 """
 The Little Local — WF Council event scraper
 Fetches all WF Council event pages, compares to Airtable, reports changes.
+Also monitors other third-party event pages (wildlondon, etc.) for new/changed events.
 Run daily via GitHub Actions.
 """
 
@@ -55,6 +56,18 @@ WF_URLS = [
     "https://www.walthamforest.gov.uk/events/stories-and-rhymes-walthamstow-library",
 ]
 
+# Third-party event pages to monitor for new/changed events
+THIRD_PARTY_MONITORS = [
+    {
+        "name": "Walthamstow Wetlands (London Wildlife Trust)",
+        "url": "https://www.wildlondon.org.uk/nature-reserves/walthamstow-wetlands/events",
+        "parser": "wildlondon",
+        "db_link_match": "wildlondon.org.uk",  # matches Airtable records by this string in link field
+    },
+]
+
+
+# ── WF Council parser ──────────────────────────────────────────────────────────
 
 class WFPageParser(HTMLParser):
     def __init__(self):
@@ -101,6 +114,124 @@ class WFPageParser(HTMLParser):
             self._value_text += data
 
 
+# ── Wild London parser ─────────────────────────────────────────────────────────
+
+class WildLondonEventsParser(HTMLParser):
+    """
+    Parses the London Wildlife Trust nature reserve events listing page.
+    Extracts event name, date, and time from the event cards.
+    """
+    def __init__(self):
+        super().__init__()
+        self.events = []
+        self._in_event = False
+        self._in_title = False
+        self._in_date = False
+        self._in_time = False
+        self._current = {}
+        self._depth = 0
+        self._event_start_depth = None
+        # Tag/class heuristics — may need tuning if LWT changes their template
+        self._title_tags = {'h2', 'h3', 'h4'}
+        self._collecting_title = False
+        self._title_text = ''
+        self._date_text = ''
+        self._time_text = ''
+        self._in_article = False
+        self._article_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        attr_dict = dict(attrs)
+        classes = attr_dict.get('class', '')
+        self._depth += 1
+
+        # Treat <article> or divs with 'event' in class as event containers
+        if tag == 'article' or (tag == 'div' and 'event' in classes.lower()):
+            self._in_article = True
+            self._article_depth = self._depth
+            self._current = {}
+            self._title_text = ''
+            self._date_text = ''
+            self._time_text = ''
+
+        if self._in_article:
+            if tag in self._title_tags:
+                self._collecting_title = True
+                self._title_text = ''
+            # Look for time/date elements
+            if tag == 'time' or 'date' in classes.lower():
+                self._in_date = True
+                self._date_text = ''
+                # datetime attribute is reliable if present
+                dt = attr_dict.get('datetime', '')
+                if dt:
+                    self._current['datetime_attr'] = dt
+            if 'time' in classes.lower() and tag not in ('article', 'section'):
+                self._in_time = True
+                self._time_text = ''
+
+    def handle_endtag(self, tag):
+        if self._in_article:
+            if tag in self._title_tags and self._collecting_title:
+                self._collecting_title = False
+                if self._title_text.strip():
+                    self._current['name'] = self._title_text.strip()
+            if tag == 'time' or self._in_date:
+                self._in_date = False
+                if self._date_text.strip():
+                    self._current['date'] = self._date_text.strip()
+            if self._in_time:
+                self._in_time = False
+                if self._time_text.strip():
+                    self._current['time'] = self._time_text.strip()
+
+        if (tag == 'article') and self._in_article and self._depth <= self._article_depth:
+            self._in_article = False
+            if self._current.get('name'):
+                self.events.append(dict(self._current))
+            self._current = {}
+
+        self._depth -= 1
+
+    def handle_data(self, data):
+        if self._in_article:
+            if self._collecting_title:
+                self._title_text += data
+            if self._in_date:
+                self._date_text += data
+            if self._in_time:
+                self._time_text += data
+
+
+def parse_wildlondon_events(html):
+    """
+    Parse a Wild London events listing page.
+    Falls back to regex extraction if the structural parser finds nothing.
+    """
+    parser = WildLondonEventsParser()
+    parser.feed(html)
+
+    if parser.events:
+        return parser.events
+
+    # Fallback: regex-based extraction of event titles and date strings
+    events = []
+    # Match headings followed by date-like text
+    blocks = re.findall(
+        r'<h[2-4][^>]*>(.*?)</h[2-4]>.*?'
+        r'(\d{1,2}\s+\w+\s+\d{4}(?:\s+to\s+\d{1,2}\s+\w+\s+\d{4})?)',
+        html, re.DOTALL | re.IGNORECASE
+    )
+    for title_html, date_str in blocks:
+        title = re.sub(r'<[^>]+>', '', title_html).strip()
+        if title and len(title) > 3:
+            events.append({'name': title, 'date': date_str.strip()})
+
+    return events
+
+
+# ── Shared utilities ───────────────────────────────────────────────────────────
+
 def fetch_page(url):
     try:
         req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
@@ -137,6 +268,8 @@ def normalize_time(t):
     except:
         return t
 
+
+# ── Airtable ───────────────────────────────────────────────────────────────────
 
 def airtable_request(method, path, body=None):
     url = f'https://api.airtable.com/v0/{AIRTABLE_BASE}/{AIRTABLE_TABLE}{path}'
@@ -224,8 +357,81 @@ def apply_changes(record_id, changes):
     airtable_request('PATCH', f'/{record_id}', {'fields': fields})
 
 
+# ── Third-party monitor ────────────────────────────────────────────────────────
+
+def scrape_third_party(monitor, airtable_records, results):
+    """
+    Fetch a third-party events page, parse it, and report what's found.
+    Flags new events (not in Airtable) for manual review.
+    """
+    name = monitor['name']
+    url  = monitor['url']
+    parser_type = monitor['parser']
+    db_match = monitor.get('db_link_match', '')
+
+    print(f"\nMonitoring: {name}")
+    print(f"  URL: {url}")
+
+    html, status = fetch_page(url)
+    if html is None:
+        print(f"  ❌ DEAD ({status})")
+        results['dead'].append({'url': url, 'status': status, 'source': name})
+        return
+
+    # Parse
+    if parser_type == 'wildlondon':
+        events = parse_wildlondon_events(html)
+    else:
+        print(f"  ⚠️  Unknown parser type: {parser_type}")
+        return
+
+    if not events:
+        print(f"  ⚠️  No events found — page structure may have changed")
+        results['third_party_warnings'].append({
+            'source': name, 'url': url,
+            'issue': 'No events parsed — check page structure'
+        })
+        return
+
+    print(f"  Found {len(events)} events on page")
+
+    # Find Airtable records linked to this source
+    db_records = [
+        r for r in airtable_records
+        if db_match and db_match in (
+            r.get('fields', {}).get('link', '') or
+            r.get('fields', {}).get('Link', '') or ''
+        )
+    ]
+    db_names = {r.get('fields', {}).get('Event Name', '').lower() for r in db_records}
+
+    new_events = []
+    for ev in events:
+        ev_name = ev.get('name', '')
+        ev_date = ev.get('date', ev.get('datetime_attr', ''))
+        ev_time = ev.get('time', '')
+        label = f"{ev_name} ({ev_date})" if ev_date else ev_name
+
+        # Rough name match against DB
+        matched = any(
+            ev_name.lower()[:20] in db_name or db_name[:20] in ev_name.lower()
+            for db_name in db_names
+        ) if db_names else False
+
+        if not matched:
+            print(f"  🆕 Possibly new: {label}")
+            new_events.append({'name': ev_name, 'date': ev_date, 'time': ev_time, 'source': name, 'url': url})
+        else:
+            print(f"  ✓ Known: {label}")
+
+    if new_events:
+        results['third_party_new'].extend(new_events)
+
+
+# ── Main ───────────────────────────────────────────────────────────────────────
+
 def main():
-    print(f"The Little Local — WF Council Scraper")
+    print(f"The Little Local — Scraper")
     print(f"Run at: {datetime.now().strftime('%Y-%m-%d %H:%M')}")
     print("=" * 60)
 
@@ -234,13 +440,21 @@ def main():
     airtable_records = get_all_airtable_records()
     print(f"  {len(airtable_records)} records loaded")
 
-    results = {'ok': [], 'changed': [], 'dead': [], 'not_in_db': []}
+    results = {
+        'ok': [],
+        'changed': [],
+        'dead': [],
+        'not_in_db': [],
+        'third_party_new': [],
+        'third_party_warnings': [],
+    }
     seen_urls = {}
 
+    # ── WF Council pages ──
+    print("\n── WF Council pages ──")
     for url in WF_URLS:
         event_name = url.split('/')[-1].replace('-', ' ').title()
 
-        # Fetch page (deduplicate)
         if url not in seen_urls:
             print(f"\nFetching: {event_name[:50]}")
             html, status = fetch_page(url)
@@ -283,15 +497,22 @@ def main():
                 print(f"  ✓ OK: {rec_name}")
                 results['ok'].append(rec_name)
 
-    # Summary
+    # ── Third-party monitors ──
+    print("\n── Third-party monitors ──")
+    for monitor in THIRD_PARTY_MONITORS:
+        scrape_third_party(monitor, airtable_records, results)
+        time.sleep(1)
+
+    # ── Summary ──
     print("\n" + "=" * 60)
     print("SUMMARY")
-    print(f"  ✓ No changes:    {len(results['ok'])}")
-    print(f"  ⚠️  Changes found: {len(results['changed'])}")
-    print(f"  ❌ Dead pages:    {len(results['dead'])}")
-    print(f"  🔍 Not in DB:    {len(results['not_in_db'])}")
+    print(f"  ✓ No changes:         {len(results['ok'])}")
+    print(f"  ⚠️  Changes found:      {len(results['changed'])}")
+    print(f"  ❌ Dead pages:         {len(results['dead'])}")
+    print(f"  🔍 Not in DB:         {len(results['not_in_db'])}")
+    print(f"  🆕 Possibly new:      {len(results['third_party_new'])}")
+    print(f"  ⚠️  Monitor warnings:  {len(results['third_party_warnings'])}")
 
-    # Save results for review step
     with open('pending_changes.json', 'w') as f:
         json.dump(results, f, indent=2)
     print("\nResults saved to pending_changes.json")
@@ -299,11 +520,13 @@ def main():
     if results['changed']:
         print("\n⚠️  REVIEW REQUIRED — changes detected but NOT pushed to Airtable.")
         print("Review pending_changes.json and run apply_changes.py to approve.")
-        # Exit with code 2 to signal changes found (Actions can notify on this)
         exit(2)
     elif results['dead']:
         print("\n❌ Dead pages found — please check the URLs above.")
         exit(1)
+    elif results['third_party_new']:
+        print("\n🆕 Possibly new third-party events found — review pending_changes.json.")
+        exit(2)
     else:
         print("\n✅ All good — no changes detected.")
         exit(0)
