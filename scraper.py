@@ -24,7 +24,6 @@ WF_URLS = [
     "https://www.walthamforest.gov.uk/events/stay-and-play-walthamstow-library-friday",
     "https://www.walthamforest.gov.uk/events/sensory-play-and-learn-leytonstone-family-hub",
     "https://www.walthamforest.gov.uk/events/sensory-play-and-learn-best-start-family-hub-walthamstow",
-    "https://www.walthamforest.gov.uk/events/sensory-and-rhymes-paradox-centre",
     "https://www.walthamforest.gov.uk/events/under-2s-play-session-best-start-family-hub-leytonstone",
     "https://www.walthamforest.gov.uk/events/bambinis-music-and-play-0-1-queens-road-family-hub",
     "https://www.walthamforest.gov.uk/events/little-ballers-queens-road-family-hub",
@@ -33,7 +32,6 @@ WF_URLS = [
     "https://www.walthamforest.gov.uk/events/123-mini-chefs-best-start-family-hub-queens-road",
     "https://www.walthamforest.gov.uk/events/play-and-learn-under-2s-seddon-centre-leyton",
     "https://www.walthamforest.gov.uk/events/lets-create-seddon-centre-leyton",
-    "https://www.walthamforest.gov.uk/events/tambinis-music-and-rhymes-seddon-centre-leyton",
     "https://www.walthamforest.gov.uk/events/lets-create-best-start-family-hub-leytonstone",
     "https://www.walthamforest.gov.uk/events/stay-and-play-leytonstone-library",
     "https://www.walthamforest.gov.uk/events/leytonstone-library-kids-film-club",
@@ -54,6 +52,16 @@ WF_URLS = [
     "https://www.walthamforest.gov.uk/events/play-and-learn-0-4-best-start-family-hub-leytonstone",
     "https://www.walthamforest.gov.uk/events/childrens-film-club-walthamstow-library",
     "https://www.walthamforest.gov.uk/events/stories-and-rhymes-walthamstow-library",
+    "https://www.walthamforest.gov.uk/events/stories-and-rhymes-hale-end-library-wednesday",
+    "https://www.walthamforest.gov.uk/events/stay-and-play-lea-bridge-library",
+]
+
+# WF Council listing pages to crawl for event discovery
+# The scraper checks these for /events/<slug> links not already in WF_URLS or Airtable
+WF_DISCOVERY_PAGES = [
+    "https://www.walthamforest.gov.uk/events",
+    "https://www.walthamforest.gov.uk/children-young-people-and-families",
+    "https://www.walthamforest.gov.uk/children-young-people-and-families/family-activities-and-events",
 ]
 
 # Third-party event pages to monitor for new/changed events
@@ -428,6 +436,68 @@ def scrape_third_party(monitor, airtable_records, results):
         results['third_party_new'].extend(new_events)
 
 
+# ── WF Council discovery ───────────────────────────────────────────────────────
+
+def discover_new_wf_events(known_urls, airtable_records):
+    """
+    Crawl WF Council event listing pages to find event URLs not already tracked.
+
+    Builds a known-URL set from WF_URLS + any walthamforest.gov.uk/events/ links
+    in Airtable, then fetches WF_DISCOVERY_PAGES (with up to 10 pages of pagination
+    each) to harvest every /events/<slug> link.  Returns a sorted list of full URLs
+    that are in neither source.
+    """
+    # Build the set of all event URLs we already know about
+    known = set()
+    for u in known_urls:
+        known.add(u.rstrip('/'))
+
+    for r in airtable_records:
+        fields = r.get('fields', {})
+        for key in ('link', 'Link', 'URL', 'url'):
+            link = (fields.get(key) or '').strip().rstrip('/').split('?')[0]
+            if 'walthamforest.gov.uk/events/' in link:
+                known.add(link)
+                break
+
+    found = set()
+
+    for base_url in WF_DISCOVERY_PAGES:
+        prev_found_count = len(found)
+
+        for page_num in range(0, 10):  # max 10 pages per listing URL
+            url = f"{base_url}?page={page_num}" if page_num > 0 else base_url
+            print(f"  Crawling: {url}")
+            html, status = fetch_page(url)
+
+            if html is None or status == 404:
+                print(f"    ↳ skipped ({status})")
+                break
+
+            # Extract all /events/<slug> hrefs — slug must be at least 4 chars
+            # and use only lowercase letters, digits and hyphens (no bare /events)
+            slugs = re.findall(r'href="(/events/[a-z0-9][a-z0-9\-]{3,})"', html)
+            new_on_page = set()
+            for slug in slugs:
+                full_url = f"https://www.walthamforest.gov.uk{slug}"
+                if full_url not in known:
+                    new_on_page.add(full_url)
+
+            found |= new_on_page
+
+            # Stop paginating if this page added nothing new
+            if not new_on_page and page_num > 0:
+                break
+
+            time.sleep(0.5)
+
+        newly_added = len(found) - prev_found_count
+        if newly_added:
+            print(f"  → {newly_added} new URL(s) from {base_url}")
+
+    return sorted(found)
+
+
 # ── Main ───────────────────────────────────────────────────────────────────────
 
 def main():
@@ -445,6 +515,7 @@ def main():
         'changed': [],
         'dead': [],
         'not_in_db': [],
+        'new_wf_urls': [],
         'third_party_new': [],
         'third_party_warnings': [],
     }
@@ -503,15 +574,27 @@ def main():
         scrape_third_party(monitor, airtable_records, results)
         time.sleep(1)
 
+    # ── WF Council discovery: find event pages not yet tracked ──
+    print("\n── WF Council event discovery ──")
+    new_wf_urls = discover_new_wf_events(WF_URLS, airtable_records)
+    if new_wf_urls:
+        print(f"\n  🔍 Found {len(new_wf_urls)} WF Council URL(s) not yet tracked:")
+        for url in new_wf_urls:
+            print(f"     {url}")
+        results['new_wf_urls'] = new_wf_urls
+    else:
+        print("  ✓ No new WF Council event URLs found")
+
     # ── Summary ──
     print("\n" + "=" * 60)
     print("SUMMARY")
-    print(f"  ✓ No changes:         {len(results['ok'])}")
-    print(f"  ⚠️  Changes found:      {len(results['changed'])}")
-    print(f"  ❌ Dead pages:         {len(results['dead'])}")
-    print(f"  🔍 Not in DB:         {len(results['not_in_db'])}")
-    print(f"  🆕 Possibly new:      {len(results['third_party_new'])}")
-    print(f"  ⚠️  Monitor warnings:  {len(results['third_party_warnings'])}")
+    print(f"  ✓ No changes:              {len(results['ok'])}")
+    print(f"  ⚠️  Changes found:           {len(results['changed'])}")
+    print(f"  ❌ Dead pages:              {len(results['dead'])}")
+    print(f"  🔍 Not in Airtable:        {len(results['not_in_db'])}")
+    print(f"  🔍 New WF URLs discovered: {len(results['new_wf_urls'])}")
+    print(f"  🆕 New third-party events: {len(results['third_party_new'])}")
+    print(f"  ⚠️  Monitor warnings:       {len(results['third_party_warnings'])}")
 
     with open('pending_changes.json', 'w') as f:
         json.dump(results, f, indent=2)
@@ -524,6 +607,9 @@ def main():
     elif results['dead']:
         print("\n❌ Dead pages found — please check the URLs above.")
         exit(1)
+    elif results['new_wf_urls']:
+        print("\n🔍 New WF Council event URLs found — review pending_changes.json.")
+        exit(2)
     elif results['third_party_new']:
         print("\n🆕 Possibly new third-party events found — review pending_changes.json.")
         exit(2)
