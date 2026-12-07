@@ -1,0 +1,35 @@
+name: Generate Sitemap
+
+on:
+  schedule:
+    # Runs at 7pm UTC (after the 6pm scraper)
+    - cron: '0 19 * * *'
+  workflow_dispatch:  # Allow manual runs
+
+jobs:
+  generate-sitemap:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run sitemap generator
+        env:
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+        run: python generate_sitemap.py
+
+      - name: Commit and push sitemap
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml
+          git diff --staged --quiet || git commit -m "chore: update sitemap.xml [$(date -u '+%Y-%m-%d')]"
+          git push
