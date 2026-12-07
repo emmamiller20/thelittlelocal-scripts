@@ -34,8 +34,13 @@ def fetch_airtable_records():
             'Content-Type': 'application/json'
         })
 
-        with urllib.request.urlopen(req, timeout=30) as r:
-            data = json.loads(r.read().decode('utf-8'))
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                data = json.loads(r.read().decode('utf-8'))
+        except urllib.error.HTTPError as e:
+            error_body = e.read().decode('utf-8')
+            print(f'HTTP {e.code} error: {error_body}')
+            raise
 
         records.extend(data.get('records', []))
         offset = data.get('offset')
