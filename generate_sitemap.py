@@ -25,7 +25,7 @@ def fetch_airtable_records():
     offset = None
 
     while True:
-        url = f'https://api.airtable.com/v0/{AIRTABLE_BASE}/{AIRTABLE_TABLE}?fields%5B%5D=Status&pageSize=100'
+        url = f'https://api.airtable.com/v0/{AIRTABLE_BASE}/{AIRTABLE_TABLE}?pageSize=100'
         if offset:
             url += f'&offset={offset}'
 
@@ -88,6 +88,10 @@ def build_sitemap(record_ids):
 def main():
     print('Fetching Airtable records...')
     records = fetch_airtable_records()
+
+    # Debug: show field names from first record so we can confirm the Status field name
+    if records:
+        print(f'Fields in first record: {list(records[0].get("fields", {}).keys())}')
 
     # Only include Live events
     live_ids = [
