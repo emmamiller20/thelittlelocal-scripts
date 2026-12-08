@@ -30,9 +30,7 @@ jobs:
       - name: Build the site from Airtable
         env:
           AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
-        # While previewing at emmamiller20.github.io/thelittlelocal-scripts the site lives under that folder.
-        # When thelittlelocal.org is switched over, remove  --base /thelittlelocal-scripts
-        run: python site/build.py --out public --base /thelittlelocal-scripts
+        run: python site/build.py --out public
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
