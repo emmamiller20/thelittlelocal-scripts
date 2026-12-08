@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | The Little Local</title>
+<meta name="robots" content="noindex"><link rel="stylesheet" href="{{BASE}}/style.css">
+<script>
+// Old site addresses: /events?… → /whats-on/?…, /events/rec… → /whats-on/
+(function(){var B="{{BASE}}",p=location.pathname.replace(B,'');
+ if(/^\/events\/?$/.test(p)){location.replace(B+'/whats-on/'+location.search);}
+ else if(/^\/events\//.test(p)){location.replace(B+'/whats-on/');}})();
+</script></head>
+<body><main class="wrap" style="padding:64px 0"><h1 class="serif">Sorry, we can’t find that page</h1><p>It may have moved. <a href="{{BASE}}/whats-on/">See what’s on</a> or go to the <a href="{{BASE}}/">home page</a>.</p></main></body></html>

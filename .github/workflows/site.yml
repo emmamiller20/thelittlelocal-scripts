@@ -1,0 +1,47 @@
+name: Build website
+
+# Rebuilds thelittlelocal.org from the Airtable Events table.
+# Runs three times a day, and whenever you press "Run workflow" (Actions tab → Build website → Run workflow).
+on:
+  schedule:
+    - cron: '17 6,12,17 * * *'   # 06:17, 12:17 and 17:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/site.yml']
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the site from Airtable
+        env:
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+        # While previewing at emmamiller20.github.io/thelittlelocal-scripts the site lives under that folder.
+        # When thelittlelocal.org is switched over, remove  --base /thelittlelocal-scripts
+        run: python site/build.py --out public --base /thelittlelocal-scripts
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
