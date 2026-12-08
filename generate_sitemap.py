@@ -96,7 +96,7 @@ def main():
     # Only include Live events
     live_ids = [
         r['id'] for r in records
-        if r.get('fields', {}).get('Status') == 'Live'
+        if r.get('fields', {}).get('status') == 'Live'
     ]
 
     print(f'Found {len(live_ids)} Live events out of {len(records)} total records')
