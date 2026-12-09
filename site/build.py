@@ -172,7 +172,7 @@ for e in events:
 <dl class="facts"><div><dt>Where</dt><dd>{esc(e['venue'])}<br><span class="note">{esc(e['address'])}</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query={urllib.parse.quote(e['address'] or e['venue'])}" target="_blank" rel="noopener">Open in maps</a></dd></div>
 <div><dt>Ages</dt><dd>{esc(e['ages'] or ', '.join(e['bands']) or 'All ages')}</dd></div><div><dt>Cost</dt><dd>{esc(e['cost'])}</dd></div>
 {f"<div><dt>Booking</dt><dd>{esc(e['booking'])}</dd></div>" if e['booking'] else ''}
-{(f'<div><a class="btn" href="{esc(e["link"])}" target="_blank" rel="noopener">Visit or book →</a></div>' if web else f"<div><dt>Contact</dt><dd>{esc(e['link'].replace('mailto:', ''))}</dd></div>") if e['link'] else ''}
+{(f'<div><a class="btn" href="{esc(e["link"])}" target="_blank" rel="noopener">Visit or book →</a></div>' if web else (f'<div><dt>Contact</dt><dd><a href="{esc(e["link"])}">{esc(re.sub(r"^(mailto|tel):", "", e["link"]))}</a></dd></div>')) if e['link'] else ''}
 <div class="note">{esc(e['area'])}{(' · ' + esc(e['io'])) if e['io'] else ''}{(' · checked ' + esc(nice(e['checked']))) if d(e['checked']) else ''}{' · confirmed by Emma' if e['verified'] else ''}</div></dl></article></main>'''
     page(f"/e/{e['slug']}/", f"{e['name']} – {e['venue']} | The Little Local", (e['notes'] or f"{e['type']} for families in {e['area']}, Waltham Forest.")[:155], body, head)
 
