@@ -70,4 +70,5 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);fo
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer b{color:var(--ink);font-size:17px}
 .consent{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.12);z-index:9}
 .consent p{margin:0;font-size:14px;flex:1}.consent div{display:flex;gap:8px}
+.consent[hidden]{display:none}
 @media(max-width:520px){.consent{flex-direction:column;align-items:stretch}}
