@@ -45,7 +45,7 @@ function match(e) {
     if (F.day === 'today' && !ds.includes(T)) return false;
     if (F.day === 'tomorrow' && !ds.includes(TM)) return false;
     if (F.day === 'weekend') { const w = weekend(); if (!ds.some(d => w.includes(d))) return false; }
-    if (DAYS.includes(F.day) && !ds.some(d => DAYS[pd(d).getDay()] === F.day)) return false; }
+    if (DAYS.includes(F.day) && !ds.includes(nextDay(F.day))) return false; }
   if (F.tod && e.tod !== F.tod) return false;
   if (F.area && e.area !== F.area) return false;
   if (F.band && e.band !== F.band) return false;
@@ -55,7 +55,9 @@ function match(e) {
   if (F.freq === 'regular' && !e.regular) return false; if (F.freq === 'oneoff' && e.regular) return false;
   if (F.within && HOME) { const m = miles(e); if (m == null || m > +F.within) return false; }
   return true; }
-const fromDate = () => F.day === 'today' ? T : F.day === 'tomorrow' ? TM : F.day === 'weekend' ? weekend()[0] : T;
+/* A weekday in the Day filter means the next one coming up (today counts), e.g. "Saturday" = this Saturday. */
+const nextDay = name => { for (let i = 0; i < 7; i++) { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i); if (DAYS[d.getDay()] === name) return iso(d); } return T; };
+const fromDate = () => F.day === 'today' ? T : F.day === 'tomorrow' ? TM : F.day === 'weekend' ? weekend()[0] : DAYS.includes(F.day) ? nextDay(F.day) : T;
 const opts = (arr, cur, label) => `<option value="">${label}</option>` + arr.map(([v, t]) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`).join('');
 const link = (k, v) => `${B}/whats-on/?${k}=${encodeURIComponent(v)}`;
 
@@ -80,7 +82,7 @@ function whatson() {
   <div class="filters"><input type="search" id="q" placeholder="Search activities" aria-label="Search activities" value="${esc(F.q)}">
   <input id="pc" placeholder="Postcode" aria-label="Your postcode, to sort by distance" value="${esc(F.pc)}" autocomplete="postal-code">
   <label class="sel" id="withinwrap" ${F.pc ? '' : 'hidden'}><select data-f="within" aria-label="Distance" class="${F.within ? 'on' : ''}">${opts([['1','Within 1 mile'],['2','Within 2 miles'],['3','Within 3 miles'],['5','Within 5 miles']], F.within, 'Any distance')}</select></label>
-  ${sel('day', [['today','Today'],['tomorrow','Tomorrow'],['weekend','This weekend'], ...DAYS.slice(1).concat('Sunday').map(d => [d, d])], 'Day')}
+  ${sel('day', [['today','Today'],['tomorrow','Tomorrow'],['weekend','This weekend'], ...[...Array(7)].map((_, i) => DAYS[(now.getDay() + i) % 7]).map(d => [d, d + ' ' + pd(nextDay(d)).getDate() + ' ' + MON[pd(nextDay(d)).getMonth()]])], 'Day')}
   ${sel('tod', [['Morning','Morning'],['Afternoon','Afternoon'],['Evening','Evening']], 'Time of day')}
   ${sel('area', [...Object.keys(AREAS), 'Various'].map(a => [a, AREAS[a] ? a + ' ' + AREAS[a] : a]), 'Area')}
   ${sel('band', ['Free','Under £10','£10–£20','£20+'].map(b => [b, b]), 'Cost band')}
