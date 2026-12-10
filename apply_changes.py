@@ -10,13 +10,23 @@ import glob, json, os, shutil, sys, urllib.request
 TOKEN = os.environ['AIRTABLE_TOKEN']
 URL = 'https://api.airtable.com/v0/appG42DbKfRJqFOLS/tbl3LCDYBHSR1gp17'
 
+import re
+skipped = set()   # columns in our data that the Airtable table doesn't have (e.g. founder_verified)
+
 def call(method, body):
-    req = urllib.request.Request(URL, data=json.dumps(body).encode(), method=method,
-                                 headers={'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/json'})
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r: return json.load(r)
-    except urllib.error.HTTPError as e:
-        sys.exit(f'Airtable said {e.code}: {e.read().decode()[:500]}')
+    while True:
+        for rec in body['records']:
+            for k in skipped: rec['fields'].pop(k, None)
+        req = urllib.request.Request(URL, data=json.dumps(body).encode(), method=method,
+                                     headers={'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/json'})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r: return json.load(r)
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode()
+            m = re.search(r'Unknown field name: \\?"([^"\\]+)', msg)
+            if e.code == 422 and m and m.group(1) not in skipped:
+                print('Skipping a column the table does not have:', m.group(1)); skipped.add(m.group(1)); continue
+            sys.exit(f'Airtable said {e.code}: {msg[:500]}')
 
 files = sorted(glob.glob('changes/pending/*.json'))
 if not files: print('No pending changes.'); sys.exit(0)
