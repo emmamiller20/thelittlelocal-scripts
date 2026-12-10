@@ -1,0 +1,36 @@
+name: Apply Airtable changes
+
+# Runs when Claude adds an approved change file to changes/pending/.
+# Writes the changes into the Airtable Events table, files them under changes/applied/,
+# then the "Build website" workflow rebuilds the site.
+on:
+  push:
+    branches: [main]
+    paths: ['changes/pending/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: airtable-changes
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Write approved changes to Airtable
+        env:
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+        run: python apply_changes.py
+      - name: File the applied changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A changes
+          git diff --cached --quiet || git commit -m "Applied Airtable changes"
+          git push
