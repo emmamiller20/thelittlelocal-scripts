@@ -140,7 +140,7 @@ document.getElementById('c-yes')?.addEventListener('click', () => save('yes'));
 document.getElementById('c-no')?.addEventListener('click', () => save('no'));
 
 const view = app?.dataset.view;
-if (view) fetch(B + '/events.json').then(r => r.json()).then(d => { EV = d; view === 'home' ? home() : whatson(); })
+if (view) fetch(B + '/events.json', {cache: 'no-cache'}).then(r => r.json()).then(d => { EV = d; view === 'home' ? home() : whatson(); })
   .catch(() => { app.innerHTML = '<p class="wrap" style="padding:40px 0">Sorry — the activities couldn’t load. Please refresh the page.</p>'; });
 else eventPage();
 }
