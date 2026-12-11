@@ -1,9 +1,9 @@
 """Apply approved event changes to the Airtable Events table.
 
-Each file in changes/pending/ is a JSON list of records, each a dict of Airtable field values that
-includes "id" (The Little Local's own event number). A record with an id already in the table is
-updated; a new id is added. After a successful run the file is moved to changes/applied/.
-Only Claude writes these files, and only after Emma has approved the changes on the review page.
+Each change file (changes/pending/<date>-<name>.json) is a JSON list of records, each a dict of
+Airtable field values that includes "id" (The Little Local's own event number). A record with an id
+already in the table is updated; a new id is added. Files stay in the repo as a record of what changed.
+Claude proposes them in a pull request; they reach Airtable only when Emma merges it.
 """
 import glob, json, os, shutil, sys, urllib.request
 
@@ -28,13 +28,11 @@ def call(method, body):
                 print('Skipping a column the table does not have:', m.group(1)); skipped.add(m.group(1)); continue
             sys.exit(f'Airtable said {e.code}: {msg[:500]}')
 
-files = sorted(glob.glob('changes/pending/*.json'))
-if not files: print('No pending changes.'); sys.exit(0)
-os.makedirs('changes/applied', exist_ok=True)
+files = sys.argv[1:]
+if not files: print('No change files given.'); sys.exit(0)
 for f in files:
     recs = json.load(open(f, encoding='utf-8'))
     for i in range(0, len(recs), 10):   # Airtable takes 10 records per request
         batch = [{'fields': {k: v for k, v in r.items() if v not in (None,)}} for r in recs[i:i + 10]]
         res = call('PATCH', {'performUpsert': {'fieldsToMergeOn': ['id']}, 'typecast': True, 'records': batch})
         print(f, f'{len(res.get("createdRecords", []))} added,', f'{len(res.get("updatedRecords", []))} updated')
-    shutil.move(f, os.path.join('changes/applied', os.path.basename(f)))
