@@ -28,11 +28,15 @@ let HOME = null;
 const miles = e => (HOME && e.geo) ? haversine(HOME, e.geo) : null;
 function haversine(a, b) { const R = 3958.8, r = x => x * Math.PI / 180; const dl = r(b[0] - a[0]), dn = r(b[1] - a[1]);
   const h = Math.sin(dl / 2) ** 2 + Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
+/* "0.8 mi · 19 min walk": straight-line distance, with walking time at about 3 mph
+   allowing for streets not being straight (×1.25). Walking time is left off past about an hour. */
+const away = mi => { if (mi < 0.1) return 'Nearby · 2 min walk'; const m = Math.max(2, Math.round(mi * 1.25 * 20));
+  return mi.toFixed(1) + ' mi' + (m <= 60 ? ' · ' + m + ' min walk' : ''); };
 const card = (e, from) => { const n = nextOn(e, from), mi = miles(e);
   return `<a class="card" href="${url(e)}">${art(e, n)}<div class="body"><h3>${esc(e.name)}</h3><span class="m">${esc(e.venue)}</span>
   <span class="m">${esc(e.area)}${e.bands.length ? ' · ' + esc(e.bands.join(', ')) : ''}</span>
   <span class="m">${esc(e.when)}${time(e) ? ' · ' + esc(time(e)) : ''}</span>
-  <span class="c"><span>${esc(e.cost)}</span>${mi != null ? `<span class="dist">${mi < 0.1 ? 'Nearby' : mi.toFixed(1) + ' mi'}</span>` : ''}</span></div></a>`; };
+  <span class="c"><span>${esc(e.cost)}</span>${mi != null ? `<span class="dist">${away(mi)}</span>` : ''}</span></div></a>`; };
 
 let EV = [];
 const KEYS = ['q','day','tod','area','band','age','type','io','freq','pc','within'];
