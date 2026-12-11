@@ -124,6 +124,10 @@ function eventPage() {
   a.style.backgroundImage = `linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.18)),url('${photo(e)}')`;
   const d = a.dataset.date; a.innerHTML = artInner(e, d >= T ? d : ''); }
 
+/* Clean up anything the old Softr site left behind in this browser. */
+if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
+
 /* Navigation highlight */
 const path = location.pathname.replace(B, '');
 const cur = path.startsWith('/whats-on') || path.startsWith('/e/') ? 'whats-on' : path.startsWith('/about') ? 'about' : 'home';
