@@ -17,7 +17,11 @@ const POOL = {
   'Stay & Play':[8435791,39629993,7705713,7946407,3661456], 'Sensory':[6693308,39629993,27177805], 'Story & Reading':[6393165,12788609],
   'Fitness & Yoga':[38430253], 'Music':[8363157,8535238], 'Sport':[36871459], '*':[32504627,8432222,7898481,5094096,8435791,7705713]};
 const hash = s => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
-const photo = e => { const p = POOL[e.type] || POOL['*']; return PX(p[hash(e.id) % p.length]); };
+/* Football/soccer classes get photos matched to the age group: little ones under 5, older children 5+, any mix if no age is given. */
+const BALL_YOUNG = [23944958, 4241359], BALL_OLDER = [7307483, 8813567, 972513];
+const ballPool = e => { const a = String(e.ages || ''); const n = parseFloat((a.match(/\d+(\.\d+)?/) || [])[0]);
+  return /baby|toddler|pre-?school/i.test(a) || n < 5 ? BALL_YOUNG : !a ? BALL_YOUNG.concat(BALL_OLDER) : BALL_OLDER; };
+const photo = e => { const p = /football|soccer|ballers/i.test(String(e.name || '')) ? ballPool(e) : (POOL[e.type] || POOL['*']); return PX(p[hash(e.id) % p.length]); };
 const stamp = d => d ? `<span class="stamp"><small>${d === T ? 'Today' : d === TM ? 'Tmrw' : DAYS[pd(d).getDay()].slice(0, 3)}</small><b>${pd(d).getDate()}</b></span>` : '';
 const artInner = (e, d) => `<span class="tag">${esc(e.type)}</span>${stamp(d)}`;
 const art = (e, d) => `<div class="art" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.18)),url('${photo(e)}')">${artInner(e, d)}</div>`;
@@ -124,7 +128,7 @@ function draw() {
 /* Event pages are built on the server; this just adds the photo to their header. */
 function eventPage() {
   const a = document.querySelector('.art.big'); if (!a) return;
-  const e = {id: a.dataset.id, type: a.dataset.type};
+  const e = {id: a.dataset.id, type: a.dataset.type, name: a.dataset.name, ages: a.dataset.ages};
   a.style.backgroundImage = `linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.18)),url('${photo(e)}')`;
   const d = a.dataset.date; a.innerHTML = artInner(e, d >= T ? d : ''); }
 

@@ -182,7 +182,7 @@ for e in events:
     if web: ld['url'] = e['link']
     head = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>'
     body = f'''<main class="wrap"><a class="back" href="{B}/whats-on/">← Back to what’s on</a>
-<article class="ev" data-id="{esc(e['id'])}"><div><div class="art big" data-type="{esc(e['type'])}" data-id="{esc(e['id'])}" data-date="{up[0]}"></div><h1>{esc(e['name'])}</h1>
+<article class="ev" data-id="{esc(e['id'])}"><div><div class="art big" data-type="{esc(e['type'])}" data-name="{esc(e['name'])}" data-ages="{esc(e['ages'])}" data-id="{esc(e['id'])}" data-date="{up[0]}"></div><h1>{esc(e['name'])}</h1>
 <p class="lead">{esc(nice(up[0]))}{(' · ' + esc(t)) if t else ''}</p><p class="note">{esc(e['whenFull'] or e['when'])}{' · term time only' if e['term'] and 'term time' not in (e['whenFull'] or e['when'] or '').lower() else ''}</p>
 <p class="warn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>Organisers can change plans last minute - <strong>please check</strong> their website before you go.</span></p>
 {f"<p>{esc(e['notes'])}</p>" if e['notes'] else ''}
