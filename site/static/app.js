@@ -16,6 +16,8 @@ const PX = id => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg
 const POOL = {
   'Stay & Play':[8435791,39629993,7705713,7946407,3661456], 'Sensory':[6693308,39629993,27177805], 'Story & Reading':[6393165,12788609],
   'Fitness & Yoga':[38430253], 'Music':[8363157,8535238], 'Sport':[36871459], '*':[32504627,8432222,7898481,5094096,8435791,7705713]};
+/* Football classes are listed after everything else on the same day, so other activities are easier to find. */
+const isBall = e => /football|soccer|ballers/i.test(e.name + ' ' + e.type) ? 1 : 0;
 const hash = s => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 const photo = e => { const p = POOL[e.type] || POOL['*']; return PX(p[hash(e.id) % p.length]); };
 const stamp = d => d ? `<span class="stamp"><small>${d === T ? 'Today' : d === TM ? 'Tmrw' : DAYS[pd(d).getDay()].slice(0, 3)}</small><b>${pd(d).getDate()}</b></span>` : '';
@@ -111,7 +113,7 @@ async function locate() {
 function draw() {
   const fd = fromDate();
   let res = EV.filter(match);
-  res.sort(HOME ? (a, b) => (miles(a) ?? 99) - (miles(b) ?? 99) : (a, b) => (nextOn(a, fd) || '9').localeCompare(nextOn(b, fd) || '9') || (a.start || '99').localeCompare(b.start || '99'));
+  res.sort(HOME ? (a, b) => (miles(a) ?? 99) - (miles(b) ?? 99) : (a, b) => (nextOn(a, fd) || '9').localeCompare(nextOn(b, fd) || '9') || isBall(a) - isBall(b) || (a.start || '99').localeCompare(b.start || '99'));
   const any = KEYS.some(k => F[k]);
   const q = new URLSearchParams(); for (const k of KEYS) if (F[k]) q.set(k, F[k]);
   history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
