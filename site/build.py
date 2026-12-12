@@ -150,8 +150,25 @@ def page(path, title, desc, body, extra_head='', canonical=None):
     os.makedirs(os.path.dirname(full), exist_ok=True); open(full, 'w', encoding='utf-8').write(h)
 
 DESC = 'Calendar of kids events, baby classes, stay-and-play sessions and family activities across Waltham Forest — Walthamstow, Leyton, Leytonstone and Chingford, filtered by distance, age and cost.'
-page('/', 'Kids Events Waltham Forest | Family Activities in E17, E10, E11 & E4', DESC, '<main id="app" data-view="home"></main>')
-page('/whats-on/', "What's on for kids in Waltham Forest | The Little Local", DESC, '<main id="app" data-view="whatson"></main>')
+def static_list(view, h1, intro):
+    """Plain-HTML list of the next 7 days, so crawlers and AI tools that don't run JavaScript still see real events.
+    app.js replaces everything inside #app as soon as it loads, so visitors never see this."""
+    parts = [f'<div class="wrap"><h1>{esc(h1)}</h1><p>{esc(intro)}</p>']
+    for i in range(7):
+        day = (TODAY + dt.timedelta(days=i)).isoformat()
+        todays = [e for e in events if day in e['dates']]
+        if not todays: continue
+        label = 'Today' if i == 0 else 'Tomorrow' if i == 1 else nice(day)
+        parts.append(f'<h2>{esc(label)} - {esc(nice(day))}</h2><ul>')
+        for e in todays[:25]:
+            t = (' - ' + e['start']) if e['start'] else ''
+            parts.append(f'<li><a href="{B}/e/{esc(e["slug"])}/">{esc(e["name"])}</a> ({esc(e["venue"])}{esc(t)})</li>')
+        parts.append('</ul>')
+    parts.append('</div>')
+    return f'<main id="app" data-view="{view}">' + ''.join(parts) + '</main>'
+
+page('/', 'Kids Events Waltham Forest | Family Activities in E17, E10, E11 & E4', DESC, static_list("home", "Where are you taking your little local today?", "What's on for children in Waltham Forest in the next 7 days."))
+page('/whats-on/', "What's on for kids in Waltham Forest | The Little Local", DESC, static_list("whatson", "What's on near you?", "Kids events, baby classes and family activities in Waltham Forest over the next 7 days."))
 page('/about/', 'About | The Little Local', 'Why The Little Local exists, and how to get in touch.', open(os.path.join(HERE, 'about.html'), encoding='utf-8').read())
 
 for e in events:
