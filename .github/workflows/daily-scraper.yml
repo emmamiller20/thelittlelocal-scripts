@@ -13,6 +13,10 @@ on:
         description: 'Test run (the notification is marked TEST)'
         type: boolean
         default: false
+      recheck_council:
+        description: 'Check every council page now, even ones already checked today'
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # to save the scraper's memory on the scraper-state branch (never main)
@@ -53,6 +57,7 @@ jobs:
           AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
           STATE_DIR: memory
           TEST: ${{ inputs.test }}
+          RECHECK_COUNCIL: ${{ inputs.recheck_council && '1' || '' }}
         run: python scraper.py
 
       - name: Save memory and report
