@@ -154,7 +154,11 @@ DESC = 'Calendar of kids events, baby classes, stay-and-play sessions and family
 HOL_FROM, HOL_TO = dt.date(2026, 12, 20), dt.date(2027, 1, 4)
 def holiday_banner():
     if not (HOL_FROM <= TODAY <= HOL_TO): return ''
-    return ('<div class="wrap"><div class="hol" id="hol" role="note"><p>It\u2019s school holidays - <strong>double check</strong> with the organisers before heading out. '
+    icon = ('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '
+            'stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/>'
+            '<line x1="12" y1="16" x2="12.01" y2="16"/></svg>')
+    return ('<div class="hol" id="hol" role="note"><div class="wrap in">' + icon +
+            '<p>It\u2019s school holidays - <strong>double check with the organisers</strong> before heading out. '
             'And enjoy this festive season \U0001F384\u2728\U0001F385</p>'
             f'<button type="button" class="hol-x" aria-label="Dismiss this notice" data-until="{HOL_TO.isoformat()}">&times;</button></div></div>')
 
