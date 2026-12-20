@@ -6,8 +6,8 @@ on:
   schedule:
     - cron: '17 6,12,17 * * *'   # 06:17, 12:17 and 17:17 UTC
   workflow_dispatch:
-  workflow_run:            # rebuild straight after approved changes are written to Airtable
-    workflows: ['Apply Airtable changes']
+  workflow_run:            # rebuild straight after approved changes are written to Airtable, and after the daily scraper
+    workflows: ['Apply Airtable changes', 'Daily scraper']
     types: [completed]
   push:
     branches: [main]
@@ -30,9 +30,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Get the list of ended council series (from the daily scraper)
+        run: |
+          git fetch --depth=1 origin scraper-state && git show FETCH_HEAD:state/hidden.json > hidden.json || echo '{}' > hidden.json
+          echo "Ended council series to leave out: $(python3 -c 'import json; print(len(json.load(open("hidden.json"))))')"
       - name: Build the site from Airtable
         env:
           AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+          HIDDEN_FILE: hidden.json
         run: python site/build.py --out public
       - uses: actions/upload-pages-artifact@v3
         with:

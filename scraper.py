@@ -65,6 +65,10 @@ checked = load('state/checked.json', {})      # url -> {last, fails, status, lin
 REPORTED_FILE = 'state/reported-test.json' if TEST else 'state/already-reported.json'
 reported = load(REPORTED_FILE, {})
 photos = load('state/photos.json', {})        # url -> og:image
+# Events the website leaves out because the council's own page says the series has ended
+# (Emma's standing rule, 20 Dec). Only council pages; nothing in Airtable changes; undone by itself
+# when the page shows new dates. id -> {url, why, since}
+hidden = load('state/hidden.json', {})
 
 
 # ---------------------------------------------------------------- Airtable (read only)
@@ -394,10 +398,28 @@ def check_event_page(url, rows, every=1):
         ended = re.match(r'(?i)\s*ended\b', f.get('event date') or '') or re.search(r'(?i)\bended\b', f.get('status') or '')
         pair = re.search(r'(\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm))\s*(?:to|-|–)\s*(\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm))', when, re.I)
         times = [pair.group(1), pair.group(2)] if pair and not ended else []
-        if ended:
+        said = (f.get('event date') or f.get('status') or '').strip()
+        end_dates = sorted(dates_in(said))
+        if ended and end_dates and end_dates[-1] < TODAY:
             for r in rows:
-                flag('check', url, f"Council page says: \"{(f.get('event date') or f.get('status'))[:80]}\" – it may come back with a new page",
+                rid = str(r.get('id'))
+                if rid not in hidden:
+                    hidden[rid] = {'url': url, 'why': said[:100], 'since': TODAY.isoformat(), 'name': r.get('event_name', '')}
+                    flag('hidden', url, f'Hidden from the website automatically – the council page says "{said[:80]}"',
+                         key_extra=f"{rid}|hidden|{said[:40]}", event=label(r), row=rid)
+        elif ended:
+            for r in rows:
+                flag('check', url, f'Council page says: "{said[:80]}" – it may come back with a new page',
                      key_extra=f"{r.get('id')}|ended", event=label(r), row=r.get('id'))
+        if ended:
+            return   # nothing else to compare on a finished series
+        else:
+            for r in rows:
+                rid = str(r.get('id'))
+                if rid in hidden:   # the council page shows dates again: back on the website
+                    del hidden[rid]
+                    flag('unhidden', url, 'Back on the website – the council page shows new dates again',
+                         key_extra=f"{rid}|unhidden|{TODAY}", event=label(r), row=rid)
         often = (f.get('how often') or '') + ' ' + (f.get('event date') or '')
         cost = f.get('cost') or f.get('price') or ''
         for r in rows:
@@ -575,6 +597,8 @@ def discover_council(events, known_names):
 def write_report(n_pages, n_sources, n_events, skipped):
     day = TODAY.strftime('%a %d %b %Y')
     groups = [
+        ('hidden', 'Hidden from the website automatically (council says the series has ended)'),
+        ('unhidden', 'Back on the website (the council page shows new dates)'),
         ('dead', 'Pages that seem to have gone'),
         ('dead source', 'Source pages that seem to have gone'),
         ('changed', 'Changes to events we list'),
@@ -630,7 +654,7 @@ def write_notification(report_path):
     counts = {}
     for f in findings:
         counts[f['kind']] = counts.get(f['kind'], 0) + 1
-    words = {'dead': 'gone', 'dead source': 'source gone', 'changed': 'changed', 'check': 'worth a look',
+    words = {'hidden': 'hidden (ended)', 'unhidden': 'back on the site', 'dead': 'gone', 'dead source': 'source gone', 'changed': 'changed', 'check': 'worth a look',
              'new council': 'new council', 'possibly new': 'possibly new', 'blocked': "couldn't read"}
     summary = ', '.join(f'{n} {words.get(k, k)}' for k, n in counts.items())
     title = ('[TEST] ' if TEST else '') + f'Scraper: {len(findings)} to check ({TODAY.strftime("%a %d %b")})'
@@ -736,6 +760,7 @@ def main():
     except FileNotFoundError:
         pass
     save('state/photos.json', photos)
+    save('state/hidden.json', hidden)
     write_notification(report_path)
     print('\n' + text)
 
