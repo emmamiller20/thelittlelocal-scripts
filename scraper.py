@@ -38,7 +38,9 @@ REPO_URL = 'https://github.com/' + os.environ.get('GITHUB_REPOSITORY', 'emmamill
 MAX_MINUTES = float(os.environ.get('MAX_MINUTES', '40'))
 HOST_GAP = 2.5          # seconds between two visits to the same site
 UA = 'Mozilla/5.0 (compatible; TheLittleLocalBot/1.0; +https://www.thelittlelocal.org/about/)'
-BROWSER_HOSTS = ('happity.co.uk', 'classforkids.io', 'tidycal.com', 'bookwhen.com', 'churchsuite.com')
+BROWSER_HOSTS = ('happity.co.uk', 'classforkids.io', 'tidycal.com', 'bookwhen.com', 'churchsuite.com', 'eventbrite.co.uk',
+                 'eventbrite.com', 'dice.fm', 'tickettailor.com', 'skiddle.com', 'ents24.com')
+SKIP_HOSTS = ('facebook.com', 'instagram.com', 'fb.me', 'linktr.ee')   # can't be read: Emma forwards these
 OUR_AREAS = ('E4', 'E10', 'E11', 'E17')
 START = time.time()
 
@@ -190,10 +192,15 @@ TIME_ANY = re.compile(r'\b\d{1,2}(?:[:.]\d{2})?\s?(?:am|pm)\b|\b\d{1,2}:\d{2}\b'
 
 
 def page_text(html):
+    # Event pages often keep the date in structured data (JSON-LD) rather than in visible text.
+    extra = []
+    for blob in re.findall(r'(?is)<script[^>]+ld\+json[^>]*>(.*?)</script>', html)[:5]:
+        for m in re.finditer(r'"(?:startDate|endDate)"\s*:\s*"(\d{4}-\d\d-\d\d)(?:T(\d\d:\d\d))?', blob):
+            extra.append(m.group(1) + (' ' + m.group(2) if m.group(2) else ''))
     h = re.sub(r'(?is)<(script|style|noscript|svg|template)[^>]*>.*?</\1>', ' ', html)
     h = re.sub(r'(?i)<br\s*/?>|</?(p|div|li|tr|td|th|h[1-6]|dt|dd|section|article|header|footer|ul|ol|table|option)\b[^>]*>', '\n', h)
     h = htmllib.unescape(re.sub(r'<[^>]+>', ' ', h))
-    lines = [re.sub(r'\s+', ' ', l).strip() for l in h.split('\n')]
+    lines = [re.sub(r'\s+', ' ', l).strip() for l in h.split('\n')] + extra
     return '\n'.join(l for l in lines if len(l) > 2)
 
 
@@ -387,36 +394,39 @@ def check_event_page(url, rows, every=1):
     else:
         page_dates = future(dates_in(text))
         page_has_times = bool(TIME_ANY.search(text))
+        mem = checked[url].setdefault('rows', {})
         for r in rows:
+            rid = str(r.get('id'))
+            was = mem.get(rid)          # what this page showed for this event last time (None = first look)
+            now = {}
             one_off = (r.get('frequency', '') or '').lower().startswith('one')
             nd = r.get('next_date', '')
             if one_off and re.match(r'\d{4}-\d\d-\d\d$', nd) and dt.date.fromisoformat(nd) >= TODAY:
                 d = dt.date.fromisoformat(nd)
+                now['date'] = d in page_dates
                 if page_dates and d not in page_dates:
                     shown = ', '.join(x.strftime('%a %d %b %Y') for x in sorted(page_dates)[:4])
                     flag('changed', url, f"We have {d.strftime('%a %d %b %Y')}; the page shows {shown}",
-                         key_extra=f"{r.get('id')}|date|{nd}", event=label(r), row=r.get('id'), field='next_date')
-                elif not dates_in(text) and not page_dates:
-                    flag('check', url, "Can't see a dated 2026/27 session on the page any more",
-                         key_extra=f"{r.get('id')}|nodate", event=label(r), row=r.get('id'))
+                         key_extra=f"{rid}|date|{nd}", event=label(r), row=rid, field='next_date')
+                elif was and was.get('date') and not page_dates:
+                    flag('check', url, "The page no longer shows a dated 2026/27 session",
+                         key_extra=f"{rid}|nodate", event=label(r), row=rid)
             st = r.get('start_time', '')
-            if page_has_times and re.match(r'\d\d:\d\d', st) and not has_time(text, st[:5]) and not one_off:
-                flag('check', url, f"Our start time {st[:5]} doesn't appear on the page any more",
-                     key_extra=f"{r.get('id')}|time|{st[:5]}", event=label(r), row=r.get('id'), field='start_time')
-    for r in rows:
-        name = re.split(r'[–(:|]', (r.get('event_name') or '').lower())[0].strip()[:25]
-        at = low.find(name) if len(name) > 5 else -1
-        if at >= 0:
-            window = low[at:at + 250]                    # the words just after this event's name
-        elif len(rows) == 1 and len(dated_lines(text)) <= 3:
-            window = low[:6000]                          # a page about this one event
-        else:
-            continue
-        for kind in ('sold out', 'cancelled', 'postponed'):
-            if re.search(r'\b' + kind + r'\b', window):
-                if kind == 'sold out' and 'SOLD OUT' in (r.get('event_name', '') or '').upper():
-                    continue
-                flag('check', url, f'The page now says "{kind}"', key_extra=f"{r.get('id')}|{kind}", event=label(r), row=r.get('id'))
+            if re.match(r'\d\d:\d\d', st) and page_has_times:
+                now['time'] = has_time(text, st[:5])
+                if was and was.get('time') and not now['time'] and not one_off:
+                    flag('check', url, f"Our start time {st[:5]} has disappeared from the page",
+                         key_extra=f"{rid}|time|{st[:5]}", event=label(r), row=rid, field='start_time')
+            name = re.split(r'[–(:|]', (r.get('event_name') or '').lower())[0].strip()[:25]
+            at = low.find(name) if len(name) > 5 else -1
+            window = low[at:at + 250] if at >= 0 else (low[:6000] if len(rows) == 1 and len(dated_lines(text)) <= 3 else '')
+            for kind in ('sold out', 'cancelled', 'postponed'):
+                now[kind] = bool(re.search(r'\b' + kind + r'\b', window))
+                if now[kind] and was is not None and not was.get(kind):
+                    if kind == 'sold out' and 'SOLD OUT' in (r.get('event_name', '') or '').upper():
+                        continue
+                    flag('check', url, f'The page now says "{kind}"', key_extra=f"{rid}|{kind}", event=label(r), row=rid)
+            mem[rid] = now
 
 
 def dated_lines(text):
@@ -424,7 +434,7 @@ def dated_lines(text):
     out = {}
     lines = text.split('\n')
     for i, line in enumerate(lines):
-        if future(dates_in(line)):
+        if future(dates_in(line)) and not re.search(r'(?i)next review|last (updated|reviewed)|close this panel|published|copyright', line):
             ctx = line if len(line) > 25 else ' · '.join(x for x in lines[max(0, i - 2):i + 2] if x)[:300]
             prev = lines[i - 1] if i else ''
             if prev and len(prev) < 90 and not dates_in(prev) and prev not in ctx:
@@ -477,7 +487,7 @@ def discover_council(events):
                  'https://www.walthamforest.gov.uk/children-young-people-and-families/family-activities-and-events'):
         for p in range(0, 12):
             url = f'{base}?page={p}' if p else base
-            status, final, html, how = fetch(url)
+            status, final, html, how = fetch(url, need_browser=True)   # the listing is drawn by JavaScript
             if status != 200:
                 break
             got = set(re.findall(r'href="(?:https://www\.walthamforest\.gov\.uk)?(/events/[a-z0-9][a-z0-9\-]{3,})"', html))
@@ -612,6 +622,8 @@ def main():
     # 1. event pages we list
     todo = []
     for url, rows in by_link.items():
+        if any(h in host(url) for h in SKIP_HOSTS):
+            continue
         council = 'walthamforest.gov.uk/events/' in url
         soon = any(re.match(r'\d{4}-\d\d-\d\d$', r.get('next_date', '')) and
                    0 <= (dt.date.fromisoformat(r['next_date']) - TODAY).days <= 10 for r in rows)
@@ -624,7 +636,7 @@ def main():
     source_urls = set()
     for s in sources:
         url = (s.get('url') or '').strip()
-        if not url.startswith('http') or url in source_urls:
+        if not url.startswith('http') or url in source_urls or any(h in host(url) for h in SKIP_HOSTS):
             continue
         source_urls.add(url)
         diff = (s.get('scrape_difficulty') or '').lower()
