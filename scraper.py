@@ -518,7 +518,7 @@ def check_source(src, events, known_names):
              source=name, lines=fresh[:15], more=max(0, len(fresh) - 15), first_look=first_look)
 
 
-def discover_council(events):
+def discover_council(events, known_names):
     """New council event pages for children in our areas."""
     known = {e['link'].split('?')[0].rstrip('/') for e in events if 'walthamforest.gov.uk/events/' in (e.get('link') or '')}
     slugs = set()
@@ -545,7 +545,8 @@ def discover_council(events):
     kid = re.compile(r'\b(baby|babies|toddler|under ?[1-8]s?|0 ?(?:to|-|–) ?\d|children|child|kids|family|families|'
                      r'parents? and|years? old|months|nursery|stay and play|rhyme|story ?time|half term|holiday)\b', re.I)
     adult = re.compile(r'\b(adults? only|18\+|over 18s|for adults|over 50s|older people|seniors|job|careers?|employment|'
-                       r'pregnan|antenatal|youth|teen|young people aged 1[1-9]|aged 1[3-9])\b', re.I)
+                       r'pregnan|antenatal|youth|teen|young people aged 1[1-9]|aged 1[3-9]|clinic|vaccination|childminder|'
+                       r'violence|vawg|coffee and chat|volunteer|biodiversity|drop[- ]in for adults|support group|invitation only)\b', re.I)
     for s in todo[:40]:
         url = 'https://www.walthamforest.gov.uk' + s
         status, final, html, how = fetch(url)
@@ -554,7 +555,11 @@ def discover_council(events):
         f = council_fields(html)
         text = page_text(html)
         pcs = set(re.findall(r'\b(E1[01]|E17|E4)\s?\d[A-Z]{2}\b', text))
-        is_kid = bool(kid.search(f.get('title', '') + ' ' + text[:3000])) and not adult.search(f.get('title', '') + ' ' + (f.get('suitable for') or ''))
+        is_kid = bool(kid.search(f.get('title', '') + ' ' + text[:3000])) and \
+            not adult.search(f.get('title', '') + ' ' + (f.get('suitable for') or '') + ' ' + (f.get('cost') or ''))
+        tl = (f.get('title') or '').lower()
+        if any(n and n in tl for names in known_names.values() for n in names):
+            is_kid = False   # an event we already list under another link
         in_area = bool(pcs & set(OUR_AREAS)) or not re.search(r'\b[A-Z]{1,2}\d{1,2}\s?\d[A-Z]{2}\b', text)
         fut = future(dates_in(text))
         seen[s] = {'first': TODAY.isoformat(), 'kids': is_kid, 'area': in_area, 'title': f.get('title', '')[:120]}
@@ -716,7 +721,7 @@ def main():
         if u in by_link and u not in done and u in page_cache:
             check_event_page(u, by_link[u], 7)
     if time.time() - START < MAX_MINUTES * 60:
-        discover_council(events)
+        discover_council(events, known_names)
 
     # forget reports about things that have been quiet for 60 days, so they can be reported again
     for fp in [k for k, v in reported.items() if fp_old(v)]:
