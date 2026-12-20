@@ -1,0 +1,423 @@
+{
+ "_about": "Closed dates for regular sessions. Event id -> date ranges the website leaves out. Past ranges do nothing.",
+ "211": {
+  "name": "Stay and Play (Morning Session)",
+  "closed": [
+   [
+    "2026-12-24",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Toy Library: closed Christmas Eve to Boxing Day (Google holiday hours, Emma 20 Dec); week after not confirmed"
+ },
+ "213": {
+  "name": "Stay and Play (Afternoon Session)",
+  "closed": [
+   [
+    "2026-12-24",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Toy Library: closed Christmas Eve to Boxing Day (Google holiday hours, Emma 20 Dec); week after not confirmed"
+ },
+ "216": {
+  "name": "Stay and Play – Morning Session",
+  "closed": [
+   [
+    "2026-12-24",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Toy Library: closed Christmas Eve to Boxing Day (Google holiday hours, Emma 20 Dec); week after not confirmed"
+ },
+ "217": {
+  "name": "Stay and Play – Monday Afternoon Session",
+  "closed": [
+   [
+    "2026-12-24",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Toy Library: closed Christmas Eve to Boxing Day (Google holiday hours, Emma 20 Dec); week after not confirmed"
+ },
+ "218": {
+  "name": "Stay and Play – Tue & Fri Afternoon Session",
+  "closed": [
+   [
+    "2026-12-24",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Toy Library: closed Christmas Eve to Boxing Day (Google holiday hours, Emma 20 Dec); week after not confirmed"
+ },
+ "219": {
+  "name": "Stay and Play – First Saturday Session",
+  "closed": [
+   [
+    "2026-12-24",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Toy Library: closed Christmas Eve to Boxing Day (Google holiday hours, Emma 20 Dec); week after not confirmed"
+ },
+ "220": {
+  "name": "Stay and Play – Wednesday Afternoon (Referral)",
+  "closed": [
+   [
+    "2026-12-24",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Toy Library: closed Christmas Eve to Boxing Day (Google holiday hours, Emma 20 Dec); week after not confirmed"
+ },
+ "425": {
+  "name": "LM The Collective — Monday",
+  "closed": [
+   [
+    "2026-12-22",
+    "2027-01-04"
+   ]
+  ],
+  "why": "LM The Collective: no sessions on Bookwhen 22 Dec - 4 Jan"
+ },
+ "426": {
+  "name": "LM The Collective — Tuesday",
+  "closed": [
+   [
+    "2026-12-22",
+    "2027-01-04"
+   ]
+  ],
+  "why": "LM The Collective: no sessions on Bookwhen 22 Dec - 4 Jan"
+ },
+ "427": {
+  "name": "LM The Collective — Wednesday",
+  "closed": [
+   [
+    "2026-12-22",
+    "2027-01-04"
+   ]
+  ],
+  "why": "LM The Collective: no sessions on Bookwhen 22 Dec - 4 Jan"
+ },
+ "428": {
+  "name": "LM The Collective — Thursday",
+  "closed": [
+   [
+    "2026-12-22",
+    "2027-01-04"
+   ]
+  ],
+  "why": "LM The Collective: no sessions on Bookwhen 22 Dec - 4 Jan"
+ },
+ "66": {
+  "name": "You and Your New Baby, Stay and Play",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Family hub baby stay & play: family hubs close over Christmas"
+ },
+ "67": {
+  "name": "You and Your New Baby, Stay and Play",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Family hub baby stay & play: family hubs close over Christmas"
+ },
+ "68": {
+  "name": "You and Your New Baby, Stay and Play",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Family hub baby stay & play: family hubs close over Christmas"
+ },
+ "119": {
+  "name": "Mini Morris (regular toddler programme)",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Mini Morris: no session listed in the holidays"
+ },
+ "166": {
+  "name": "Together Space Family Play Morning",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Together Space: no play mornings listed in the holidays"
+ },
+ "395": {
+  "name": "Swim School – Swimbies Splashers (13–24 months)",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Swim school: Christmas lessons not confirmed (centre closed 21 and 26 Dec, 1 Jan)"
+ },
+ "396": {
+  "name": "Swim School – Swimbies Paddlers (2–3 years)",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Swim school: Christmas lessons not confirmed (centre closed 21 and 26 Dec, 1 Jan)"
+ },
+ "397": {
+  "name": "Swim School – Pre School 3–5yrs",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Swim school: Christmas lessons not confirmed (centre closed 21 and 26 Dec, 1 Jan)"
+ },
+ "398": {
+  "name": "Swim School – Foundation (4yrs+)",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Swim school: Christmas lessons not confirmed (centre closed 21 and 26 Dec, 1 Jan)"
+ },
+ "399": {
+  "name": "Swim School – Foundation SEND (4yrs+)",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Swim school: Christmas lessons not confirmed (centre closed 21 and 26 Dec, 1 Jan)"
+ },
+ "113": {
+  "name": "Postnatal Yoga with Baby",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "East of Eden: Christmas timetable not confirmed"
+ },
+ "403": {
+  "name": "Postnatal Reformer Pilates (Tuesday)",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "East of Eden: Christmas timetable not confirmed"
+ },
+ "404": {
+  "name": "Postnatal Strength & Conditioning with Baby (Tuesday)",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "East of Eden: Christmas timetable not confirmed"
+ },
+ "405": {
+  "name": "Postnatal Barre Fit with Baby",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "East of Eden: Christmas timetable not confirmed"
+ },
+ "453": {
+  "name": "Postnatal Reformer Pilates (Wednesday)",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "East of Eden: Christmas timetable not confirmed"
+ },
+ "454": {
+  "name": "Postnatal Strength & Conditioning with Baby (Thursday)",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "East of Eden: Christmas timetable not confirmed"
+ },
+ "111": {
+  "name": "Mama & Baby Yoga",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Happity classes: Christmas timetable not confirmed"
+ },
+ "172": {
+  "name": "Wee Movers Creative Dance and Yoga",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Happity classes: Christmas timetable not confirmed"
+ },
+ "184": {
+  "name": "Flying Sycamores Forest School",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Happity classes: Christmas timetable not confirmed"
+ },
+ "294": {
+  "name": "Postnatal Yoga with Your Baby",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Happity classes: Christmas timetable not confirmed"
+ },
+ "443": {
+  "name": "Postnatal Yoga with Your Baby",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Happity classes: Christmas timetable not confirmed"
+ },
+ "177": {
+  "name": "Mini Athletics – Didee Athletes (2–3.5 yrs)",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Mini Athletics: Christmas timetable not confirmed"
+ },
+ "178": {
+  "name": "Mini Athletics – Little Athletes (3–5 yrs)",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Mini Athletics: Christmas timetable not confirmed"
+ },
+ "445": {
+  "name": "Pro Star Elite Football Development – Saturday (all levels)",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Pro Star: Christmas timetable not confirmed"
+ },
+ "446": {
+  "name": "Pro Star Elite Football Development – Tuesday (experienced players)",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Pro Star: Christmas timetable not confirmed"
+ },
+ "170": {
+  "name": "The Kids’ Table at CRATE (Saturday)",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "CRATE Kids' Table: Christmas weekends not confirmed"
+ },
+ "450": {
+  "name": "The Kids’ Table at CRATE (Sunday)",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "CRATE Kids' Table: Christmas weekends not confirmed"
+ },
+ "165": {
+  "name": "Morning Worship with Children's Groups",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "St Mary's children's groups: not confirmed over Christmas (office closed 24/12 - 4/1)"
+ },
+ "288": {
+  "name": "Leyton Orient Trust Community Gardening",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Volunteer gardening: Christmas sessions not confirmed"
+ },
+ "441": {
+  "name": "Our Pastures Community Garden – Gardening Sessions",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Volunteer gardening: Christmas sessions not confirmed"
+ },
+ "442": {
+  "name": "Volunteer Gardening at St Mary's Church",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Volunteer gardening: Christmas sessions not confirmed"
+ }
+}
