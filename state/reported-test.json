@@ -17,6 +17,12 @@
   "last": "2026-12-20",
   "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-walthamstow-library"
  },
+ "11a555982d3c6ad1": {
+  "first": "2026-12-20",
+  "kind": "check",
+  "last": "2026-12-20",
+  "url": "https://www.walthamforest.gov.uk/events/dads-coffee-morning-stay-and-play-lea-bridge-library"
+ },
  "1ee2e79c7cda29da": {
   "first": "2026-12-20",
   "kind": "changed",
@@ -35,17 +41,41 @@
   "last": "2026-12-20",
   "url": "https://www.walthamforest.gov.uk/events/story-time-leytonstone-library"
  },
+ "2fc6287bd68470fc": {
+  "first": "2026-12-20",
+  "kind": "check",
+  "last": "2026-12-20",
+  "url": "https://www.walthamforest.gov.uk/events/kids-knitting-club-wood-street-library"
+ },
  "3a5c67953345f7a9": {
   "first": "2026-12-20",
   "kind": "changed",
   "last": "2026-12-20",
   "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-walthamstow-library"
  },
+ "3a6e040174c5f520": {
+  "first": "2026-12-20",
+  "kind": "check",
+  "last": "2026-12-20",
+  "url": "https://www.walthamforest.gov.uk/events/story-time-leytonstone-library"
+ },
  "3f1de807a94330b6": {
   "first": "2026-12-20",
   "kind": "changed",
   "last": "2026-12-20",
   "url": "https://www.walthamforest.gov.uk/events/stay-and-play-leytonstone-library-wednesday"
+ },
+ "400685c797001038": {
+  "first": "2026-12-20",
+  "kind": "check",
+  "last": "2026-12-20",
+  "url": "https://www.walthamforest.gov.uk/events/dads-stay-and-play-leyton-library"
+ },
+ "53f626bc9abd36d9": {
+  "first": "2026-12-20",
+  "kind": "check",
+  "last": "2026-12-20",
+  "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-leytonstone-library"
  },
  "55e7f7d64b60bb90": {
   "first": "2026-12-20",
@@ -59,9 +89,33 @@
   "last": "2026-12-20",
   "url": "https://www.walthamforest.gov.uk/events/kids-crafts-lea-bridge-library-saturday"
  },
+ "57dfe0de295937e7": {
+  "first": "2026-12-20",
+  "kind": "check",
+  "last": "2026-12-20",
+  "url": "https://www.walthamforest.gov.uk/events/baby-massage-best-start-family-hub-leytonstone"
+ },
+ "601e0eb2786dfeb9": {
+  "first": "2026-12-20",
+  "kind": "check",
+  "last": "2026-12-20",
+  "url": "https://www.walthamforest.gov.uk/events/family-festive-fun-day"
+ },
  "612b054c92b97b58": {
   "first": "2026-12-20",
   "kind": "changed",
+  "last": "2026-12-20",
+  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-parkside-primary-school"
+ },
+ "6501fa36c490cc5c": {
+  "first": "2026-12-20",
+  "kind": "check",
+  "last": "2026-12-20",
+  "url": "https://www.walthamforest.gov.uk/events/kids-film-club-wood-street-library"
+ },
+ "6e958cb23788e542": {
+  "first": "2026-12-20",
+  "kind": "check",
   "last": "2026-12-20",
   "url": "https://www.walthamforest.gov.uk/events/stay-and-play-parkside-primary-school"
  },
@@ -70,6 +124,12 @@
   "kind": "changed",
   "last": "2026-12-20",
   "url": "https://www.walthamforest.gov.uk/events/play-and-learn-under-2s-best-start-family-hub-chingford"
+ },
+ "802cbc227165a87f": {
+  "first": "2026-12-20",
+  "kind": "blocked",
+  "last": "2026-12-20",
+  "url": "tickettailor.com"
  },
  "82b18d0f5c83722b": {
   "first": "2026-12-20",
@@ -83,11 +143,35 @@
   "last": "2026-12-20",
   "url": "https://www.walthamforest.gov.uk/events/kids-knitting-club-wood-street-library"
  },
+ "91e4ccaf6e86ad45": {
+  "first": "2026-12-20",
+  "kind": "check",
+  "last": "2026-12-20",
+  "url": "https://www.walthamforest.gov.uk/events/kids-crafts-wood-street-library-saturday"
+ },
+ "9406cf2326011b17": {
+  "first": "2026-12-20",
+  "kind": "check",
+  "last": "2026-12-20",
+  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-leytonstone-library-wednesday"
+ },
+ "969de74d88c1e24f": {
+  "first": "2026-12-20",
+  "kind": "check",
+  "last": "2026-12-20",
+  "url": "https://www.walthamforest.gov.uk/events/kids-crafts-leytonstone-library-monday-and-wednesday-afternoon"
+ },
  "9d4db07103065f16": {
   "first": "2026-12-20",
   "kind": "changed",
   "last": "2026-12-20",
   "url": "https://www.walthamforest.gov.uk/events/kids-crafts-leyton-library-saturday"
+ },
+ "a07638551fd39576": {
+  "first": "2026-12-20",
+  "kind": "check",
+  "last": "2026-12-20",
+  "url": "https://www.walthamforest.gov.uk/events/story-time-leytonstone-library"
  },
  "a1f606b0745a8fd1": {
   "first": "2026-12-20",
@@ -95,11 +179,29 @@
   "last": "2026-12-20",
   "url": "https://www.walthamforest.gov.uk/events/kids-crafts-wood-street-library-saturday"
  },
+ "b1c347c6db2862ed": {
+  "first": "2026-12-20",
+  "kind": "check",
+  "last": "2026-12-20",
+  "url": "https://www.walthamforest.gov.uk/events/story-time-leytonstone-library"
+ },
  "b20d6b406a0b4fab": {
   "first": "2026-12-20",
   "kind": "changed",
   "last": "2026-12-20",
   "url": "https://www.walthamforest.gov.uk/events/kids-film-club-wood-street-library"
+ },
+ "b404d04929f84e1c": {
+  "first": "2026-12-20",
+  "kind": "check",
+  "last": "2026-12-20",
+  "url": "https://www.walthamforest.gov.uk/events/kids-crafts-lea-bridge-library-saturday"
+ },
+ "b9db31ece9ce559b": {
+  "first": "2026-12-20",
+  "kind": "check",
+  "last": "2026-12-20",
+  "url": "https://www.walthamforest.gov.uk/events/dads-stay-and-play-leytonstone-library"
  },
  "cb31d75a89a6aeb9": {
   "first": "2026-12-20",
@@ -112,6 +214,12 @@
   "kind": "changed",
   "last": "2026-12-20",
   "url": "https://www.walthamforest.gov.uk/events/story-time-leytonstone-library"
+ },
+ "d084bb492bbf9448": {
+  "first": "2026-12-20",
+  "kind": "check",
+  "last": "2026-12-20",
+  "url": "https://www.walthamforest.gov.uk/events/kids-crafts-leyton-library-saturday"
  },
  "d3936370e82af2a5": {
   "first": "2026-12-20",

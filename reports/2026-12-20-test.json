@@ -1,215 +1,127 @@
 [
  {
-  "detail": "Council page says Wednesday And Sundays; we have \"Every Saturday\"",
-  "event": "Stories and Rhymes (#391)",
-  "field": "recurrence_detail",
-  "kind": "changed",
-  "row": "391",
-  "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-walthamstow-library"
- },
- {
-  "detail": "Council page says Wednesday And Sundays; we have \"Every Thursday\"",
-  "event": "Stories and Rhymes (#389)",
-  "field": "recurrence_detail",
-  "kind": "changed",
-  "row": "389",
-  "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-walthamstow-library"
- },
- {
-  "detail": "Council page says Wednesday And Sundays; we have \"Every Friday\"",
-  "event": "Stories and Rhymes (#390)",
-  "field": "recurrence_detail",
-  "kind": "changed",
-  "row": "390",
-  "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-walthamstow-library"
- },
- {
-  "detail": "Council page says term time only; we show it in the school holidays too",
-  "event": "Play and Learn for Under-2s (#14)",
-  "field": "term_time",
-  "kind": "changed",
-  "new": "YES – term time only",
-  "row": "14",
-  "url": "https://www.walthamforest.gov.uk/events/play-and-learn-under-2s-best-start-family-hub-chingford"
- },
- {
-  "detail": "Start time on the council page is 11:30; we have 09:30",
+  "detail": "Council page says: \"Ended on Wednesday 16 December 2026 at 11:30am\" – it may come back with a new page",
   "event": "Stay and Play (#202)",
-  "field": "start_time",
-  "kind": "changed",
-  "new": "11:30",
+  "kind": "check",
   "row": "202",
   "url": "https://www.walthamforest.gov.uk/events/stay-and-play-leytonstone-library-wednesday"
  },
  {
-  "detail": "Start time on the council page is 12:00; we have 11:00",
+  "detail": "Council page says: \"Ended on Saturday 19 December 2026 at 12pm\" – it may come back with a new page",
   "event": "Dads' Stay and Play (#230)",
-  "field": "start_time",
-  "kind": "changed",
-  "new": "12:00",
+  "kind": "check",
   "row": "230",
   "url": "https://www.walthamforest.gov.uk/events/dads-stay-and-play-leyton-library"
  },
  {
-  "detail": "Start time on the council page is 10:15; we have 08:45",
+  "detail": "Council page says: \"Ended on Friday 11 December 2026 at 10:15am\" – it may come back with a new page",
   "event": "Stay and Play (#227)",
-  "field": "start_time",
-  "kind": "changed",
-  "new": "10:15",
+  "kind": "check",
   "row": "227",
   "url": "https://www.walthamforest.gov.uk/events/stay-and-play-parkside-primary-school"
  },
  {
-  "detail": "End time on the council page is 14:00; we have 13:00",
-  "event": "Lloyd Park Volunteer Gardening (#289)",
-  "field": "end_time",
-  "kind": "changed",
-  "new": "14:00",
-  "row": "289",
-  "url": "https://www.walthamforest.gov.uk/events/lloyd-park-volunteer-gardening"
+  "detail": "This site turns away automated visits (403); its pages need checking by hand",
+  "event": "tickettailor.com",
+  "kind": "blocked",
+  "url": "tickettailor.com"
  },
  {
-  "detail": "Start time on the council page is 15:00; we have 14:00",
+  "detail": "Council page says: \"Ended on Sunday 20 December 2026 at 3pm\" – it may come back with a new page",
   "event": "Dads' Stay and Play (#232)",
-  "field": "start_time",
-  "kind": "changed",
-  "new": "15:00",
+  "kind": "check",
   "row": "232",
   "url": "https://www.walthamforest.gov.uk/events/dads-stay-and-play-leytonstone-library"
  },
  {
-  "detail": "Start time on the council page is 17:00; we have 16:30",
+  "detail": "Council page says: \"Ended on Friday 18 December 2026 at 5pm\" – it may come back with a new page",
   "event": "Story Time at Leytonstone Library (Monday) (#494)",
-  "field": "start_time",
-  "kind": "changed",
-  "new": "17:00",
+  "kind": "check",
   "row": "494",
   "url": "https://www.walthamforest.gov.uk/events/story-time-leytonstone-library"
  },
  {
-  "detail": "Start time on the council page is 17:00; we have 16:30",
+  "detail": "Council page says: \"Ended on Friday 18 December 2026 at 5pm\" – it may come back with a new page",
   "event": "Story Time at Leytonstone Library (Friday) (#496)",
-  "field": "start_time",
-  "kind": "changed",
-  "new": "17:00",
+  "kind": "check",
   "row": "496",
   "url": "https://www.walthamforest.gov.uk/events/story-time-leytonstone-library"
  },
  {
-  "detail": "Start time on the council page is 17:00; we have 16:30",
+  "detail": "Council page says: \"Ended on Friday 18 December 2026 at 5pm\" – it may come back with a new page",
   "event": "Story Time at Leytonstone Library (Wednesday) (#495)",
-  "field": "start_time",
-  "kind": "changed",
-  "new": "17:00",
+  "kind": "check",
   "row": "495",
   "url": "https://www.walthamforest.gov.uk/events/story-time-leytonstone-library"
  },
  {
-  "detail": "Start time on the council page is 12:00; we have 10:00",
+  "detail": "Council page says: \"Ended on Saturday 19 December 2026 at 12pm\" – it may come back with a new page",
   "event": "Dads' Coffee Morning Stay and Play (#92)",
-  "field": "start_time",
-  "kind": "changed",
-  "new": "12:00",
+  "kind": "check",
   "row": "92",
   "url": "https://www.walthamforest.gov.uk/events/dads-coffee-morning-stay-and-play-lea-bridge-library"
  },
  {
-  "detail": "Start time on the council page is 13:00; we have 12:00",
+  "detail": "Council page says: \"Ended on Saturday 19 December 2026 at 1pm\" – it may come back with a new page",
   "event": "Kids Crafts at Leyton Library: Saturday (#477)",
-  "field": "start_time",
-  "kind": "changed",
-  "new": "13:00",
+  "kind": "check",
   "row": "477",
   "url": "https://www.walthamforest.gov.uk/events/kids-crafts-leyton-library-saturday"
  },
  {
-  "detail": "Start time on the council page is 14:30; we have 13:30",
+  "detail": "Council page says: \"Ended on Monday 16 November 2026 at 2:30pm\" – it may come back with a new page",
   "event": "Baby Massage Course (#72)",
-  "field": "start_time",
-  "kind": "changed",
-  "new": "14:30",
+  "kind": "check",
   "row": "72",
   "url": "https://www.walthamforest.gov.uk/events/baby-massage-best-start-family-hub-leytonstone"
  },
  {
-  "detail": "Start time on the council page is 17:00; we have 16:00",
+  "detail": "Council page says: \"Ended on Wednesday 16 December 2026 at 5pm\" – it may come back with a new page",
   "event": "Kids knitting club at Wood Street library (#488)",
-  "field": "start_time",
-  "kind": "changed",
-  "new": "17:00",
+  "kind": "check",
   "row": "488",
   "url": "https://www.walthamforest.gov.uk/events/kids-knitting-club-wood-street-library"
  },
  {
-  "detail": "Start time on the council page is 16:00; we have 14:00",
+  "detail": "Council page says: \"Ended on Saturday 19 December 2026 at 4pm\" – it may come back with a new page",
   "event": "Kids Crafts at Wood Street library: Saturday (#481)",
-  "field": "start_time",
-  "kind": "changed",
-  "new": "16:00",
+  "kind": "check",
   "row": "481",
   "url": "https://www.walthamforest.gov.uk/events/kids-crafts-wood-street-library-saturday"
  },
  {
-  "detail": "Start time on the council page is 14:30; we have 13:30",
+  "detail": "Council page says: \"Ended on Saturday 19 December 2026 at 2:30pm\" – it may come back with a new page",
   "event": "Kids Crafts at Lea Bridge Library: Saturday (#475)",
-  "field": "start_time",
-  "kind": "changed",
-  "new": "14:30",
+  "kind": "check",
   "row": "475",
   "url": "https://www.walthamforest.gov.uk/events/kids-crafts-lea-bridge-library-saturday"
  },
  {
-  "detail": "Start time on the council page is 16:30; we have 15:30",
+  "detail": "Council page says: \"Ended on Wednesday 16 December 2026 at 4:30pm\" – it may come back with a new page",
   "event": "Kids' Crafts Club (#99)",
-  "field": "start_time",
-  "kind": "changed",
-  "new": "16:30",
+  "kind": "check",
   "row": "99",
   "url": "https://www.walthamforest.gov.uk/events/kids-crafts-leytonstone-library-monday-and-wednesday-afternoon"
  },
  {
-  "detail": "Council page says term time only; we show it in the school holidays too",
-  "event": "Stay and play at Greenleaf Primary School (#464)",
-  "field": "term_time",
-  "kind": "changed",
-  "new": "YES – term time only",
-  "row": "464",
-  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-greenleaf-primary-school"
- },
- {
-  "detail": "Start time on the council page is 11:30; we have 11:00",
+  "detail": "Council page says: \"Ended on Friday 18 December 2026 at 11:30am\" – it may come back with a new page",
   "event": "Stories and Rhymes (#15)",
-  "field": "start_time",
-  "kind": "changed",
-  "new": "11:30",
+  "kind": "check",
   "row": "15",
   "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-leytonstone-library"
  },
  {
-  "detail": "Start time on the council page is 16:00; we have 14:00",
+  "detail": "Council page says: \"Ended on Tuesday 15 December 2026 at 4pm\" – it may come back with a new page",
   "event": "Family Festive Fun Day (#408)",
-  "field": "start_time",
-  "kind": "changed",
-  "new": "16:00",
+  "kind": "check",
   "row": "408",
   "url": "https://www.walthamforest.gov.uk/events/family-festive-fun-day"
  },
  {
-  "detail": "Start time on the council page is 15:00; we have 13:00",
+  "detail": "Council page says: \"Ended on Sunday 20 December 2026 at 3pm\" – it may come back with a new page",
   "event": "Kids film club at Wood Street library (#493)",
-  "field": "start_time",
-  "kind": "changed",
-  "new": "15:00",
+  "kind": "check",
   "row": "493",
   "url": "https://www.walthamforest.gov.uk/events/kids-film-club-wood-street-library"
- },
- {
-  "detail": "Council page says term time only; we show it in the school holidays too",
-  "event": "Infant Feeding Group (#137)",
-  "field": "term_time",
-  "kind": "changed",
-  "new": "YES – term time only",
-  "row": "137",
-  "url": "https://www.walthamforest.gov.uk/events/infant-feeding-group-session-best-start-family-hub-leytonstone"
  }
 ]

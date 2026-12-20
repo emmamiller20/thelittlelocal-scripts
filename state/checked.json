@@ -1285,6 +1285,13 @@
   "last": "2026-12-18",
   "status": 403
  },
+ "https://www.tickettailor.com/events/craftyrafty1": {
+  "fail_days": [],
+  "fails": 0,
+  "how": "browser",
+  "last": "2026-12-20",
+  "status": 403
+ },
  "https://www.tickettailor.com/events/thetogetherspace": {
   "fails": 0,
   "how": "plain",
