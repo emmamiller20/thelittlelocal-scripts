@@ -61,7 +61,9 @@ def save(name, data):
 
 
 checked = load('state/checked.json', {})      # url -> {last, fails, status, lines}
-reported = load('state/reported.json', {})    # fingerprint -> {first, last}
+# fingerprint -> {first, last}. Test runs keep their own list, so a test never hides a real report.
+REPORTED_FILE = 'state/reported-test.json' if TEST else 'state/already-reported.json'
+reported = load(REPORTED_FILE, {})
 photos = load('state/photos.json', {})        # url -> og:image
 
 
@@ -245,11 +247,21 @@ def has_time(text, hhmm):
     return any(re.search(r'(?<![\d:.])' + re.escape(f) + r'(?![\d])', t) for f in time_forms(hhmm))
 
 
+def council_main(html):
+    """Just this event's part of a council page: drop the "More events filed under…" cards below it."""
+    for cut in ('More events filed under', 'View all events', 'Was this page useful'):
+        i = html.find(cut)
+        if i > 0:
+            html = html[:i]
+    return html
+
+
 def council_fields(html):
-    """WF Council event pages keep their details in <dt>/<dd> pairs."""
+    """WF Council event pages keep their details as label/value pairs (<dt>/<dd> or plain lines)."""
+    html = council_main(html)
     out = {}
     for k, v in re.findall(r'(?is)<dt[^>]*>(.*?)</dt>\s*<dd[^>]*>(.*?)</dd>', html):
-        out[page_text(k).strip().lower().rstrip(':')] = page_text(v).replace('\n', ' ').strip()
+        out.setdefault(page_text(k).strip().lower().rstrip(':'), page_text(v).replace('\n', ' ').strip())
     text = page_text(html)
     for lab in ('status', 'next up', 'event date', 'how often', 'time', 'location', 'cost', 'suitable for', 'filed under'):
         if lab not in out:
@@ -367,7 +379,7 @@ def check_event_page(url, rows, every=1):
         flag('blocked', host(url), f'This site turns away automated visits ({status}); its pages need checking by hand',
              key_extra=host(url), event=host(url))
         return
-    text = page_text(html)
+    text = page_text(council_main(html) if council else html)
     low = text.lower()
 
     if council:
@@ -392,7 +404,7 @@ def check_event_page(url, rows, every=1):
             if page_days and our_day and our_day not in page_days:
                 flag('changed', url, f"Council page says {page_day.title()}s; we have \"{r.get('recurrence_detail')}\"",
                      key_extra=f"{r.get('id')}|day|{page_day}", event=label(r), row=r.get('id'), field='recurrence_detail')
-            if cost:
+            if cost and re.search(r'(?i)^free|£|\bpaid\b|donation', cost):
                 page_free = cost.lower().startswith('free')
                 our_free = (r.get('cost', '') or '').lower().startswith('free')
                 if page_free != our_free and r.get('cost'):
@@ -698,7 +710,11 @@ def main():
         browser.close()
     report_path, text = write_report(n_ev + n_src, n_src, n_ev, skipped)
     save('state/checked.json', checked)
-    save('state/reported.json', reported)
+    save(REPORTED_FILE, reported)
+    try:
+        os.remove(os.path.join(STATE, 'state/reported.json'))   # old name, written only by test runs
+    except FileNotFoundError:
+        pass
     save('state/photos.json', photos)
     write_notification(report_path)
     print('\n' + text)
