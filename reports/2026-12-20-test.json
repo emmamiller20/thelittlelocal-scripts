@@ -1,0 +1,970 @@
+[
+ {
+  "detail": "Our start time 13:30 doesn't appear on the page any more",
+  "event": "LM The Collective — Friday (#429)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "429",
+  "url": "https://bookwhen.com/the-collective"
+ },
+ {
+  "detail": "We have Mon 21 Dec 2026; the page shows Sun 20 Dec 2026",
+  "event": "Christmas Party at The Collective (#393)",
+  "field": "next_date",
+  "kind": "changed",
+  "row": "393",
+  "url": "https://bookwhen.com/the-collective"
+ },
+ {
+  "detail": "Our start time 13:30 doesn't appear on the page any more",
+  "event": "LM The Collective — Monday (#425)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "425",
+  "url": "https://bookwhen.com/the-collective"
+ },
+ {
+  "detail": "Our start time 10:00 doesn't appear on the page any more",
+  "event": "Create Your Own 'Stained Glass' Christmas Art (#382)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "382",
+  "url": "https://www.eventbrite.co.uk/o/109953527421"
+ },
+ {
+  "detail": "Our start time 10:00 doesn't appear on the page any more",
+  "event": "Create Your Own Christmas Card House (#383)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "383",
+  "url": "https://www.eventbrite.co.uk/o/109953527421"
+ },
+ {
+  "detail": "Our start time 13:00 doesn't appear on the page any more",
+  "event": "Wonderful Wildlife Weekends (#121)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "121",
+  "url": "https://www.wildlondon.org.uk/nature-reserves/walthamstow-wetlands/events"
+ },
+ {
+  "detail": "Can't see a dated 2026/27 session on the page any more",
+  "event": "Yule Craft (#359)",
+  "kind": "check",
+  "row": "359",
+  "url": "https://www.eventbrite.co.uk/e/yule-craft-wood-street-library-tickets-2004659554692"
+ },
+ {
+  "detail": "Can't see a dated 2026/27 session on the page any more",
+  "event": "Yule Kids' Craft (#361)",
+  "kind": "check",
+  "row": "361",
+  "url": "https://www.eventbrite.co.uk/e/yule-kids-craft-hale-end-library-tickets-2004659953886"
+ },
+ {
+  "detail": "Our start time 10:00 doesn't appear on the page any more",
+  "event": "Epping Forest Family Lino Print Workshop (#370)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "370",
+  "url": "https://www.eventbrite.co.uk/e/epping-forest-inspired-lino-print-workshop-tickets-2003458790173"
+ },
+ {
+  "detail": "Our start time 12:00 doesn't appear on the page any more",
+  "event": "Church Lane Community Garden (#287)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "287",
+  "url": "https://www.transitionleytonstone.org.uk/church-lane-community-garden"
+ },
+ {
+  "detail": "Can't see a dated 2026/27 session on the page any more",
+  "event": "Carol Service with Christingles (#329)",
+  "kind": "check",
+  "row": "329",
+  "url": "https://www.achurchnearyou.com/church/6475/service-and-events/advent-christmas"
+ },
+ {
+  "detail": "Our start time 10:00 doesn't appear on the page any more",
+  "event": "Stay and Play (Morning Session) (#211)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "211",
+  "url": "https://www.walthamstowtoylibrary.org/services/#play"
+ },
+ {
+  "detail": "Our start time 13:30 doesn't appear on the page any more",
+  "event": "Stay and Play – Monday Afternoon Session (#217)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "217",
+  "url": "https://www.walthamstowtoylibrary.org/services/#play"
+ },
+ {
+  "detail": "Our start time 13:00 doesn't appear on the page any more",
+  "event": "Stay and Play – Wednesday Afternoon (Referral) (#220)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "220",
+  "url": "https://www.walthamstowtoylibrary.org/services/#play"
+ },
+ {
+  "detail": "Our start time 10:00 doesn't appear on the page any more",
+  "event": "Stay and Play – First Saturday Session (#219)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "219",
+  "url": "https://www.walthamstowtoylibrary.org/services/#play"
+ },
+ {
+  "detail": "Our start time 10:00 doesn't appear on the page any more",
+  "event": "Stay and Play – Morning Session (#216)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "216",
+  "url": "https://www.walthamstowtoylibrary.org/services/#play"
+ },
+ {
+  "detail": "Our start time 13:00 doesn't appear on the page any more",
+  "event": "Stay and Play (Afternoon Session) (#213)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "213",
+  "url": "https://www.walthamstowtoylibrary.org/services/#play"
+ },
+ {
+  "detail": "Our start time 09:30 doesn't appear on the page any more",
+  "event": "Magical Sensory Room — Thursday (#414)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "414",
+  "url": "https://www.walthamstowtoylibrary.org/book"
+ },
+ {
+  "detail": "Our start time 11:30 doesn't appear on the page any more",
+  "event": "Magical Sensory Room — Wednesday (#413)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "413",
+  "url": "https://www.walthamstowtoylibrary.org/book"
+ },
+ {
+  "detail": "Our start time 11:30 doesn't appear on the page any more",
+  "event": "Magical Sensory Room — Friday (#415)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "415",
+  "url": "https://www.walthamstowtoylibrary.org/book"
+ },
+ {
+  "detail": "Our start time 11:30 doesn't appear on the page any more",
+  "event": "Magical Sensory Room — Monday (#411)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "411",
+  "url": "https://www.walthamstowtoylibrary.org/book"
+ },
+ {
+  "detail": "Our start time 09:30 doesn't appear on the page any more",
+  "event": "Magical Sensory Room — Tuesday (#412)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "412",
+  "url": "https://www.walthamstowtoylibrary.org/book"
+ },
+ {
+  "detail": "Our start time 12:00 doesn't appear on the page any more",
+  "event": "The Kids’ Table at CRATE (Sunday) (#450)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "450",
+  "url": "https://www.17andcentral.co.uk/news-events/the-kids-table-crate-walthamstow-every-weekend/"
+ },
+ {
+  "detail": "Our start time 12:00 doesn't appear on the page any more",
+  "event": "The Kids’ Table at CRATE (Saturday) (#170)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "170",
+  "url": "https://www.17andcentral.co.uk/news-events/the-kids-table-crate-walthamstow-every-weekend/"
+ },
+ {
+  "detail": "Can't see a dated 2026/27 session on the page any more",
+  "event": "Christingle Service at St John's (#527)",
+  "kind": "check",
+  "row": "527",
+  "url": "https://www.stjohns.ws/christmas"
+ },
+ {
+  "detail": "Can't see a dated 2026/27 session on the page any more",
+  "event": "Christmas Day Family Celebration (#528)",
+  "kind": "check",
+  "row": "528",
+  "url": "https://www.stjohns.ws/christmas"
+ },
+ {
+  "detail": "Can't see a dated 2026/27 session on the page any more",
+  "event": "Family Service: The Adventure of the Wise Men (#526)",
+  "kind": "check",
+  "row": "526",
+  "url": "https://www.stjohns.ws/christmas"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "event": "Flying Sycamores Forest School (#184)",
+  "kind": "blocked",
+  "url": "https://www.happity.co.uk/flying-sycamores-forest-school"
+ },
+ {
+  "detail": "Our start time 10:15 doesn't appear on the page any more",
+  "event": "Baby Massage Course with Sian Haestier (Tuesdays) (#401)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "401",
+  "url": "https://tidycal.com/sian5/baby-massage-course"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "event": "Baby Sensory (#122)",
+  "kind": "blocked",
+  "url": "https://www.happity.co.uk/venues/baby-groups-walthamstow-shern-hall-methodist-church"
+ },
+ {
+  "detail": "Can't see a dated 2026/27 session on the page any more",
+  "event": "Family Disco: NYE Special (#293)",
+  "kind": "check",
+  "row": "293",
+  "url": "https://dice.fm/event/x9vnrl-family-disco-nye-special-31st-dec-big-penny-social-london-tickets"
+ },
+ {
+  "detail": "Can't see a dated 2026/27 session on the page any more",
+  "event": "Family Disco: NYE Special (#292)",
+  "kind": "check",
+  "row": "292",
+  "url": "https://dice.fm/event/x9vnrl-family-disco-nye-special-31st-dec-big-penny-social-london-tickets"
+ },
+ {
+  "detail": "Can't see a dated 2026/27 session on the page any more",
+  "event": "Family Disco: NYE Special (#152)",
+  "kind": "check",
+  "row": "152",
+  "url": "https://dice.fm/event/x9vnrl-family-disco-nye-special-31st-dec-big-penny-social-london-tickets"
+ },
+ {
+  "detail": "Could not read the page (429)",
+  "event": "FOLP Festive Fayre (#308)",
+  "kind": "blocked",
+  "url": "https://www.instagram.com/folpe17/"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "event": "Bach to Baby Christmas Family Concert (#316)",
+  "kind": "blocked",
+  "url": "https://happity.co.uk/schedules/bach-to-baby-london-st-michael-all-angels-walthamstow-bach-to-baby-christmas-family-concerts-tuesdays-11-00-11-45"
+ },
+ {
+  "detail": "The page now says \"cancelled\"",
+  "event": "Christmas Day Family Communion (#347)",
+  "kind": "check",
+  "row": "347",
+  "url": "https://www.stmaryswalthamstow.org/christmas/"
+ },
+ {
+  "detail": "The page now says \"cancelled\"",
+  "event": "Carols on The Drive (#156)",
+  "kind": "check",
+  "row": "156",
+  "url": "https://www.stmaryswalthamstow.org/christmas/"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "event": "Wee Movers Creative Dance and Yoga (#172)",
+  "kind": "blocked",
+  "url": "https://www.happity.co.uk/wee-movers"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "event": "Mother Hubbard and the Haunted Castle – family panto (Saturday) (#521), Mother Hubbard and the Haunted Castle – family panto (Friday) (#520), Mother Hubbard and the Haunted Castle – family panto (Sunday) (#522)",
+  "kind": "blocked",
+  "url": "https://www.ticketsource.com/wadham-players/mother-hubbard-and-the-haunted-castle/e-qbejbdx"
+ },
+ {
+  "detail": "The page now says \"cancelled\"",
+  "event": "Morning Worship with Children's Groups (#165)",
+  "kind": "check",
+  "row": "165",
+  "url": "https://www.stmaryswalthamstow.org"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "event": "Postnatal Yoga with Your Baby (#443), Postnatal Yoga with Your Baby (#294), Postnatal Yoga with Your Baby (#444)",
+  "kind": "blocked",
+  "url": "https://www.happity.co.uk/pause-yoga-studio"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "event": "Baby Broadway Christmas Family Concert (#151)",
+  "kind": "blocked",
+  "url": "https://www.happity.co.uk/venues/baby-groups-london-big-penny-social"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "event": "Zip Zap Toddlers (Sensory) (#126)",
+  "kind": "blocked",
+  "url": "https://www.happity.co.uk/schedules/zip-zap-london-orford-house-zip-zap-toddlers"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "event": "Zip Zap Babies (Sensory) (#125)",
+  "kind": "blocked",
+  "url": "https://happity.co.uk/schedules/zip-zap-london-orford-house-zip-zap-babies"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "event": "Mama & Baby Yoga (#111)",
+  "kind": "blocked",
+  "url": "https://happity.co.uk/schedules/soul-sisters-fitness-london-crate-walthamstow-mama-baby-yoga-unwind-flow-with-soul-sisters"
+ },
+ {
+  "detail": "Can't see a dated 2026/27 session on the page any more",
+  "event": "Carols by Candlelight at the Rose & Crown (#543)",
+  "kind": "check",
+  "row": "543",
+  "url": "https://www.facebook.com/photo?fbid=1769276225203227&set=a.129755215822011"
+ },
+ {
+  "detail": "The page now says \"sold out\"",
+  "event": "Baby Knees Up Christmas Family Concert (#318)",
+  "kind": "check",
+  "row": "318",
+  "url": "https://www.babybroadway.co.uk/baby-knees-up"
+ },
+ {
+  "detail": "Can't see a dated 2026/27 session on the page any more",
+  "event": "The Nutcracker and the Mouse King (#320)",
+  "kind": "check",
+  "row": "320",
+  "url": "https://sohotheatre.com/events/the-nutcracker-and-the-mouse-king/"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "event": "After-School with Santa (#366)",
+  "kind": "blocked",
+  "url": "https://www.harvester.co.uk/restaurants/london/harvesterchingfordlondon/breakfast-with-santa-menu"
+ },
+ {
+  "detail": "Could not read the page (429)",
+  "event": "Walthamstow Village Winter Trail (#306)",
+  "kind": "blocked",
+  "url": "https://www.instagram.com/walthamstow_village/"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "event": "Adventure Babies (#130)",
+  "kind": "blocked",
+  "url": "https://happity.co.uk/schedules/adventure-babies-london-trinity-urc-adventure-babies-mixed-ages"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "event": "Hartbeeps Baby Bells (Baby Massage) (#123)",
+  "kind": "blocked",
+  "url": "https://happity.co.uk/schedules/hartbeeps-london-walthamstow-toy-library-baby-bells"
+ },
+ {
+  "detail": "The page now says \"sold out\"",
+  "event": "SHABBA New Year's Eve Family Party (#343)",
+  "kind": "check",
+  "row": "343",
+  "url": "https://www.ents24.com/london-events/walthamstow-trades-hall-1/shabba-new-years-eve-family-party-26/7563156"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "event": "The Snow Queen – Christmas Pantomime (#298)",
+  "kind": "blocked",
+  "url": "https://www.ticketsource.com/yeolderoseandcrowntheatrepub/the-snow-queen/e-evggpg"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "event": "Move with Confidence – Mums and Bubs (#406)",
+  "kind": "blocked",
+  "url": "https://www.happity.co.uk/schedules/move-with-confidence-mums-and-bubs-london-crate-walthamstow-ruby-tuttlebee-move-with-confidence-mums-and-bubs-edition"
+ },
+ {
+  "detail": "Can't see a dated 2026/27 session on the page any more",
+  "event": "Freds in the Forest Christmas Camp (#542)",
+  "kind": "check",
+  "row": "542",
+  "url": "https://www.myfreds.com/copy-of-bookings-info"
+ },
+ {
+  "detail": "Can't see a dated 2026/27 session on the page any more",
+  "event": "Freds Kids Christmas Multi Camp (#541)",
+  "kind": "check",
+  "row": "541",
+  "url": "https://www.myfreds.com/copy-of-bookings-info"
+ },
+ {
+  "detail": "Could not read the page (429)",
+  "event": "Community Gardening & Outdoor Events at Leyton Boundary Garden (#168)",
+  "kind": "blocked",
+  "url": "https://www.instagram.com/leytonboundarygarden/"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "event": "ShowKids Walthamstow Theatre School (#176)",
+  "kind": "blocked",
+  "url": "https://www.happity.co.uk/waltham-forest-3e77c209-d39d-43c4-8e55-29efaf4059a6/baby-toddler-classes"
+ },
+ {
+  "detail": "The page now says \"sold out\"",
+  "event": "Baby Massage Course (#70)",
+  "kind": "check",
+  "row": "70",
+  "url": "https://tlpcc.org.uk/babymassagebooking"
+ },
+ {
+  "detail": "The page now says \"sold out\"",
+  "event": "Baby Massage Course (#71)",
+  "kind": "check",
+  "row": "71",
+  "url": "https://tlpcc.org.uk/babymassagebooking"
+ },
+ {
+  "detail": "Can't see a dated 2026/27 session on the page any more",
+  "event": "Langthorne Winter Craft and Create (#515)",
+  "kind": "check",
+  "row": "515",
+  "url": "https://www.eventbrite.co.uk/e/langthorne-winter-craft-and-create-tickets-2004945532058"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "event": "Christmas with Mrs H and the Sing-along Band (#387)",
+  "kind": "blocked",
+  "url": "https://www.happity.co.uk/schedules/the-castle-play-space-cic-london-the-castle-play-space-christmas-with-mrs-h-and-the-singalong-band"
+ },
+ {
+  "detail": "Could not read the page (405)",
+  "event": "Junior parkrun (#65)",
+  "kind": "blocked",
+  "url": "https://www.parkrun.org.uk/leytonjubilee-juniors/"
+ },
+ {
+  "detail": "Our start time 13:00 doesn't appear on the page any more",
+  "event": "KukooLaLa Christmas Magic (#356)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "356",
+  "url": "https://www.facebook.com/kukoolala/posts/a-little-update-the-christmas-event-planned-for-this-saturday-5th-december-has-b/1798319502296453/"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "event": "Jingle Bell Rescue (#375)",
+  "kind": "blocked",
+  "url": "https://www.happity.co.uk/"
+ },
+ {
+  "detail": "Our start time 12:00 doesn't appear on the page any more",
+  "event": "Wellbeing in the Garden (#440)",
+  "field": "start_time",
+  "kind": "check",
+  "row": "440",
+  "url": "https://www.organiclea.org.uk/"
+ },
+ {
+  "detail": "Could not read the page (401)",
+  "event": "North Chingford Christmas Market (#325)",
+  "kind": "blocked",
+  "url": "https://chingfordmarket.com/"
+ },
+ {
+  "detail": "Could not read the page (405)",
+  "event": "Walthamstow parkrun (#133)",
+  "kind": "blocked",
+  "url": "https://www.parkrun.org.uk/walthamstow/"
+ },
+ {
+  "detail": "The page now says \"cancelled\"",
+  "event": "All Age Carols (#377)",
+  "kind": "check",
+  "row": "377",
+  "url": "https://stmaryswalthamstow.org/christmas"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Ye Olde Rose & Crown Theatre – TicketSource",
+  "url": "https://www.ticketsource.com/yeolderoseandcrowntheatrepub"
+ },
+ {
+  "detail": "1 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "September to December 2026 · Sat 5th September 2026 - Sun 20th December 2026"
+  ],
+  "more": 0,
+  "source": "SoccerDays Walthamstow",
+  "url": "https://soccerdays-walthamstow.classforkids.io/"
+ },
+ {
+  "detail": "1 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "The Together Troupe - Drama Club · Sat 16 Jan 2027 10:00 AM - Sat 20 Mar 2027 11:15 AM"
+  ],
+  "more": 0,
+  "source": "TicketTailor – The Together Space",
+  "url": "https://www.tickettailor.com/events/thetogetherspace"
+ },
+ {
+  "detail": "11 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "40 min · Parent & Me Ballet · Starts 9 Jan 2027 · 18 Months - 3 Years · Miss Tessa Nicholls · Woodside Primary School",
+   "40 min · Ballet Bunnies · Starts 9 Jan 2027 · 3-4 Years · Miss Tessa Nicholls · Woodside Primary School",
+   "40 min · Reception & Year 1 Ballet · Starts 9 Jan 2027 · 4-7 Years · Miss Tessa Nicholls · Woodside Primary School",
+   "44 min · Ballet Bunnies · Starts 10 Jan 2027 · 3-4 Years · Miss Ruth Jay · Orford House",
+   "40 min · Parent & Me Ballet · Starts 10 Jan 2027 · 18 Months - 3 Years · Miss Joanna Gradinariu 1 · Walthamstow School for Girls",
+   "40 min · Parent & Me Ballet · Starts 10 Jan 2027 · 18 Months - 3 Years · Miss Hope Brown King · Walthamstow School for Girls",
+   "40 min · Reception Ballet · Starts 10 Jan 2027 · 4-7 Years · Miss Ruth Jay · Orford House",
+   "40 min · Ballet Bunnies · Starts 10 Jan 2027 · 3-4 Years · Miss Hope Brown King · Walthamstow School for Girls",
+   "40 min · Ballet Bunnies · Starts 10 Jan 2027 · 3-4 Years · Miss Joanna Gradinariu 1 · Walthamstow School for Girls",
+   "40 min · Reception Ballet · Starts 10 Jan 2027 · 4-7 Years · Miss Joanna Gradinariu 1 · Walthamstow School for Girls",
+   "40 min · Year 1 & 2 Ballet · Starts 10 Jan 2027 · 4-7 Years · Miss Ruth Jay · Orford House"
+  ],
+  "more": 0,
+  "source": "Little Dance Academy – Walthamstow",
+  "url": "https://thelittledanceacademy.com/walthamstow/"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Happity venue – Holy Family School",
+  "url": "https://www.happity.co.uk/venues/baby-groups-walthamstow-holy-family-catholic-school-walthamstow"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Happity – The Castle Play Space",
+  "url": "https://www.happity.co.uk/the-castle-play-space-cic"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Happity venue – Walthamstow Quaker Meeting House",
+  "url": "https://www.happity.co.uk/venues/baby-groups-london-walthamstow-quaker-meeting-house"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Happity venue – The Mill",
+  "url": "https://www.happity.co.uk/venues/baby-groups-london-the-mill-community-centre"
+ },
+ {
+  "detail": "1 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "Winter Term Jan-Feb 27 · Tue 5th January 2027 - Fri 12th February 2027"
+  ],
+  "more": 0,
+  "source": "Tumble Tots Waltham Forest",
+  "url": "https://tumbletotswalthamforest.classforkids.io/"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Happity venue – Christ Church Wanstead",
+  "url": "https://www.happity.co.uk/venues/baby-groups-wanstead-christ-church-wanstead"
+ },
+ {
+  "detail": "1 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "September - December 2026 · Fri 4th September 2026 - Sun 20th December 2026"
+  ],
+  "more": 0,
+  "source": "SoccerDays Woodford",
+  "url": "https://soccerdayswoodford.classforkids.io/"
+ },
+ {
+  "detail": "1 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "Next review: 15 January 2027"
+  ],
+  "more": 0,
+  "source": "WF Council – Gardening and nature",
+  "url": "https://www.walthamforest.gov.uk/never-million-years/gardening-and-nature"
+ },
+ {
+  "detail": "4 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "Occurring · 24 Dec 2026, 3 p.m. for 45 mins",
+   "Close this panel · 24 Dec 2026, 3 p.m. for 45 mins",
+   "Occurring · 24 Dec 2026, 11 p.m. for 1 hour, 30 mins",
+   "Close this panel · 24 Dec 2026, 11 p.m. for 1 hour, 30 mins"
+  ],
+  "more": 0,
+  "source": "St Michael & All Angels Walthamstow",
+  "url": "https://www.achurchnearyou.com/church/6683/service-and-events/events-all/"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Happity venue – Good Shepherd Studios",
+  "url": "https://www.happity.co.uk/venues/baby-groups-london-good-shepherd-studios"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Happity – Zip Zap",
+  "url": "https://happity.co.uk/zip-zap"
+ },
+ {
+  "detail": "6 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "LONDON: Walthamstow Trades Hall · Saturday 13th February, 2027",
+   "LONDON: Walthamstow Trades Hall · Thursday 31st December, 2026",
+   "CNN Karaoke · LONDON: Walthamstow Trades Hall · Friday 15th January, 2027 · Door time: 8:00pm, start time: 8:00pm",
+   "LONDON: Walthamstow Trades Hall · Saturday 23rd January, 2027",
+   "Line Dancing with The Double Dollys! · LONDON: Walthamstow Trades Hall · Sunday 24th January, 2027 · Door time: 2:00pm, start time: 3:00pm",
+   "Grief Surfing Book Launch · LONDON: Walthamstow Trades Hall · Sunday 7th February, 2027 · Door time: 1:30pm, start time: 2:00pm"
+  ],
+  "more": 0,
+  "source": "Walthamstow Trades Hall – WeGotTickets",
+  "url": "https://wegottickets.com/walthamstowtradeshall"
+ },
+ {
+  "detail": "10 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "£45.00 · POTTERY TASTER CLASS | SATURDAY 30TH JANUARY 2027 | 1:00-3:30PM | E17 STUDIO",
+   "£45.00 · WHEEL THROWING TASTER | SATURDAY 9TH JANUARY 2027 | 1:00-3:30PM | E17 STUDIO",
+   "£45.00 · PLATE MAKING TASTER CLASS | SATURDAY 27TH FEBRUARY 2027 | 1:00-3:30PM | E17 STUDIO",
+   "£60.00 · WHEEL THROWING TASTER CLASS | SUNDAY 28TH FEBRUARY 2027 | 4:30-7:00PM | E17 STUDIO",
+   "£90.00 · WEE WHEEL TASTER | SATURDAY 23RD JANUARY 2027 | 1:30-3:30PM | E17 STUDIO",
+   "£45.00 · WHEEL THROWING TASTER CLASS | SUNDAY 31ST JANUARY 2027 | 4:30-7:00PM | E17 STUDIO",
+   "Only 2 available · WEE WHEEL TASTER | SATURDAY 6TH FEBRUARY 2027 | 1:00-3:30PM | E17 STUDIO",
+   "£60.00 · POTTERY TASTER CLASS | SUNDAY 7TH FEBRUARY 2027 | 4:30-7:00PM | E17 STUDIO",
+   "£45.00 · WHEEL THROWING TASTER | SATURDAY 20TH FEBRUARY 2027 | 1:00-3:30PM | E17 STUDIO",
+   "£90.00 · POTTERY TASTER CLASS | SUNDAY 21ST FEBRUARY 2027 | 4:30-7:00PM | E17 STUDIO"
+  ],
+  "more": 0,
+  "source": "Skandihus – Walthamstow classes",
+  "url": "https://www.skandihus.co.uk/walthamstow-taster-classes"
+ },
+ {
+  "detail": "9 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "Guided Bird Walk · Sunday 11 October 2026 · - Saturday 27 March 2027 · Location:",
+   "Exhibition: 'Wild Flora' by Sixto-Juan Zavala · Saturday 21 November 2026 · - Sunday 28 February 2027 · Open every day - 9.30am - 3.30pm (last entry to see exhibition 3pm)",
+   "Discover Walthamstow Wetlands Guided Tour · Thursday 3 December 2026 · - Thursday 18 March 2027 · Thursdays: 3rd December, 14th January, 18th February, 18th March 11am - 12.30pm",
+   "- Wednesday 23 December 2026",
+   "More info · New Year's Day Guided Tour at Walthamstow Wetlands · Friday 1 January 2027 · Location:",
+   "More info · Stargazing at Walthamstow: The Moon · Tuesday 5 January 2027 · Location:",
+   "More info · Winter Tree Folklore & Bookbinding Workshop · Thursday 28 January 2027 · Location:",
+   "More info · Biodiversity Walk of Walthamstow Wetlands · Saturday 20 February 2027 · Location:",
+   "More info · Buzz Map: Insect DNA Mapping · Thursday 11 March 2027 · Thursday 11th March, 10.30am - 2pm"
+  ],
+  "more": 0,
+  "source": "Walthamstow Wetlands – events",
+  "url": "https://www.wildlondon.org.uk/nature-reserves/walthamstow-wetlands/events"
+ },
+ {
+  "detail": "1 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "September to December 2026 · Sat 5th September 2026 - Sun 20th December 2026"
+  ],
+  "more": 0,
+  "source": "SoccerDays Snaresbrook",
+  "url": "https://soccerdays-snaresbrook.classforkids.io/"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Happity – Sian Haestier Yoga",
+  "url": "https://www.happity.co.uk/sian-haestier-yoga"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Happity – Olive Kane Dance",
+  "url": "https://happity.co.uk/olive-kane-dance"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Happity venue – Walthamstow School for Girls",
+  "url": "https://www.happity.co.uk/venues/baby-groups-london-walthamstow-school-for-girls"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Happity – E17 7HG area",
+  "url": "https://www.happity.co.uk/e17-7hg/baby-toddler-classes"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Happity – Toddler Sense Redbridge",
+  "url": "https://www.happity.co.uk/toddler-sense/redbridge"
+ },
+ {
+  "detail": "9 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "WORKSHOPS · Thursday 14 - Sunday 17 January 2027",
+   "Accompanying FREE activities · School workshops are planned for Friday 15 January 2027 with students taking part in a palmyra craft demonstration and a practical activity making simple puzzles from areca palm leaves. Sessions are planned to last 30 minutes and are aimed at pupils in Years 3 to 5. Th",
+   "Drop in children’s activities workshops take place on Saturday 16 January 2027 offering the same activities for visitors. From 2.30-4.30pm. Choose a 2.30pm or 3.30pm slot – reserve a place using the ‘book’ button.",
+   "Timings · Thursday 14 - Sunday 17 January 2027",
+   "Until Sunday 28 March 2027",
+   "Special · WORKSHOPS · Thursday 21 January 2027 · Home",
+   "Image: Flowerpot embroidered panel (c.1885-1900). Designed by William Morris. Made by May Morris. · Timings · Thursday 21 January 2027 · 10:00am to 11:00am",
+   "Landscapes · WORKSHOPS · Saturday 23 January 2027 · Home",
+   "Image: The garden at Prospect Cottage by Karen Roe 2012, Creative Commons · Timings · Saturday 23 January 2027 · 1:00pm to 4:00pm."
+  ],
+  "more": 0,
+  "source": "William Morris Gallery – families",
+  "url": "https://wmgallery.org.uk/event-category/families"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Happity venue – The Lammas School",
+  "url": "https://www.happity.co.uk/venues/baby-groups-london-the-lammas-school"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Happity venue – Orford House",
+  "url": "https://www.happity.co.uk/venues/baby-groups-london-orford-house"
+ },
+ {
+  "detail": "1 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "Schedule · --> · From 20 Dec 2026 · January, 2027"
+  ],
+  "more": 0,
+  "source": "Bookwhen – Singing Mamas (Jen)",
+  "url": "https://bookwhen.com/singingmamasjen"
+ },
+ {
+  "detail": "16 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "From £10.81 · World Darts Championship Final Screening Sun, 3 Jan 2027",
+   "£7.50 · EVE X Marvelous: Joshi London Takeover! Sat, 9 Jan 2027",
+   "From £25 · Burns Night Ceilidh - Wednesday Wed, 20 Jan 2027",
+   "£15.50 · Burns Night Ceilidh - Thursday Thu, 21 Jan 2027",
+   "£15.50 · Burns Night Ceilidh & Party - Friday Fri, 22 Jan 2027",
+   "£20.50 · Family Burns Night Ceilidh - Saturday Sat, 23 Jan 2027",
+   "£8.50 · Burns Night Ceilidh & Party - Saturday Sat, 23 Jan 2027",
+   "From £10 · Family Burns Night Ceilidh - Sunday Sun, 24 Jan 2027",
+   "£8.50 · Burns Night Ceilidh - Sunday Sun, 24 Jan 2027",
+   "£15.50 · Burns Night Supper & Ceilidh Mon, 25 Jan 2027",
+   "£35 · Big Penny's Indie Beer Fest: Thursday Thu, 4 Feb 2027",
+   "Big Penny Social London · Big Penny's Indie Beer Fest: Friday Fri, 5 Feb 2027",
+   "£7.50 · Big Penny's Indie Beer Fest Family Day Sat, 6 Feb 2027",
+   "From £5 · Big Penny's Indie Beer Fest: Saturday Evening Sat, 6 Feb 2027",
+   "£10 · Super Bowl LXI Sun, 14 Feb 2027"
+  ],
+  "more": 1,
+  "source": "Big Penny Social – DICE",
+  "url": "https://dice.fm/venue/big-penny-social-ayxd"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Happity – Little Sing Song",
+  "url": "https://www.happity.co.uk/little-sing-song"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Happity venue – CRATE Walthamstow",
+  "url": "https://www.happity.co.uk/venues/baby-groups-london-crate-walthamstow"
+ },
+ {
+  "detail": "1 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "Schedule · --> · From 20 Dec 2026 · January, 2027"
+  ],
+  "more": 0,
+  "source": "Bookwhen – TinyTalk (Rose V)",
+  "url": "https://bookwhen.com/rosevtinytalk"
+ },
+ {
+  "detail": "4 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "Occurring · 24 Dec 2026, 4 a.m. for 2 hours",
+   "Close this panel · 24 Dec 2026, 4 a.m. for 2 hours",
+   "Break · Please note that this event will not be taking place on the following dates: 23 Dec 2026, 6 Jan 2027",
+   "Break · Please note that this event will not be taking place on the following dates: 22 Dec 2026, 29 Dec 2026, 5 Jan 2027"
+  ],
+  "more": 0,
+  "source": "St John's Leytonstone",
+  "url": "https://www.achurchnearyou.com/church/6474/service-and-events/events-all/"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Happity – E17Español",
+  "url": "https://www.happity.co.uk/e17espanol"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Happity venue – The Winns Primary",
+  "url": "https://www.happity.co.uk/venues/baby-groups-london-the-winns-primary-school"
+ },
+ {
+  "detail": "2 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "Service updates are available at this location · Customer Notice | Festive Hours | 21 December 2026 - 3 January 2027",
+   "Tickets now on sale for The Addams Family On Ice · The Addams Family On Ice comes to Lee Valley Ice Centre from 16–18 July 2027, combining musical theatre with spectacular ice skating."
+  ],
+  "more": 0,
+  "source": "Lee Valley Ice Centre – news & events",
+  "url": "https://www.better.org.uk/leisure-centre/lee-valley/ice-centre/news"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Happity venue – Leyton Sports Ground",
+  "url": "https://happity.co.uk/venues/baby-groups-london-leyton-sports-ground"
+ },
+ {
+  "detail": "14 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "Openings · Zinc Panto · 20th December 2026 · Funky Monk New Years Party",
+   "Openings · New Years Party · 31st December 2026 · Nuclear Fit July",
+   "Openings · Nuclear Fit · 10th July 2027 · Nuclear Fallout",
+   "Openings · Nuclear Fallout · 6th November 2027 · Nuclear Fit September",
+   "Openings · Nuclear Fit · 18th September 2027 · Santa Claus Experience",
+   "Lee Valley Farms' Santa Claus Experience · 28th November 2026 - 24th December 2026",
+   "Winter Lights · 28th November 2026 - 31st December 2026",
+   "Openings · Easter Scavenger Hunt · 31st March 2027 · Nuclear Rush Weekend",
+   "Nuclear Rush · 8th May 2027 - 9th May 2027",
+   "Openings · Christmas Treasure Hunt · 23rd December 2026 · Winter Wonderland at The Squadron",
+   "Father Christmas at Rosey Lea · 6th December 2026 - 20th December 2026",
+   "Present Arts · 8th November 2026 - 20th December 2026",
+   "Openings · Nuclear Fit · 9th May 2027 · Nuclear Races - Mud Tribe",
+   "Openings · Mud Tribe · 4th September 2027 · Prev"
+  ],
+  "more": 0,
+  "source": "Epping Forest – what's on",
+  "url": "https://www.visiteppingforest.org/events/whats-on"
+ },
+ {
+  "detail": "1 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "Schedule · --> · From 20 Dec 2026 · December, 2026"
+  ],
+  "more": 0,
+  "source": "Bookwhen – The Collective",
+  "url": "https://bookwhen.com/the-collective"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Happity – Little Mischief",
+  "url": "https://www.happity.co.uk/little-mischief-stay-and-play"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Happity – Boggle Beats",
+  "url": "https://www.happity.co.uk/boggle-beats/east-london"
+ },
+ {
+  "detail": "1 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "Vouchers · --> · From 20 Dec 2026 · January, 2027"
+  ],
+  "more": 0,
+  "source": "Bookwhen – Musical Miniatures",
+  "url": "https://bookwhen.com/musicalminiatures"
+ },
+ {
+  "detail": "8 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "NORTH LONDON AND HERTS KICK OFF 2027 · Sun 3 Jan 2027 9:15 AM - 1:00 PM GMT",
+   "TrackPlay - Walthamstow · Fri 19 Mar 2027 9:30 AM - 4:50 PM GMT",
+   "TrackPlay -Biggleswade · Sat 23 Jan 2027 9:30 AM - 10:30 PM GMT",
+   "TrackPlay - Amersham · Sun 28 Feb 2027 9:30 AM - 3:00 PM GMT",
+   "TrackPlay -Biggleswade · Sat 20 Mar 2027 9:30 AM - 3:00 PM GMT",
+   "TrackPlay - Amersham · Sun 4 Apr 2027 9:30 AM - 3:00 PM BST",
+   "TrackPlay - Walthamstow · Fri 16 Apr 2027 9:30 AM - 4:50 PM BST",
+   "TrackPlay -Biggleswade · Sat 24 Apr 2027 9:30 AM - 3:30 PM BST"
+  ],
+  "more": 0,
+  "source": "TrackPlay – TicketTailor",
+  "url": "https://www.tickettailor.com/events/trackplay"
+ },
+ {
+  "detail": "1 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "Vouchers · --> · From 20 Dec 2026 · January, 2027"
+  ],
+  "more": 0,
+  "source": "Bookwhen – Musical Giants",
+  "url": "https://bookwhen.com/musicalgiants"
+ },
+ {
+  "detail": "7 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "Occurring · 24 Dec 2026, 3 p.m. for 1 hour",
+   "Close this panel · 24 Dec 2026, 3 p.m. for 1 hour",
+   "Occurring · 24 Dec 2026, 11:30 p.m. for 29 mins",
+   "Close this panel · 24 Dec 2026, 11:30 p.m. for 29 mins",
+   "Occurring · 25 Dec 2026, 10 a.m. for 1 hour",
+   "Close this panel · 25 Dec 2026, 10 a.m. for 1 hour",
+   "Break · Please note that this event will not be taking place on the following dates: 23 Dec 2026, 30 Dec 2026"
+  ],
+  "more": 0,
+  "source": "St Andrew's Walthamstow",
+  "url": "https://www.achurchnearyou.com/church/6680/service-and-events/events-all/"
+ },
+ {
+  "detail": "Could not read the page (403)",
+  "kind": "blocked",
+  "source": "Happity venue – Leytonstone Leisure Centre",
+  "url": "https://www.happity.co.uk/venues/baby-groups-london-leytonstone-leisure-centre"
+ }
+]
