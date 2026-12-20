@@ -139,6 +139,12 @@ if os.path.exists(out): shutil.rmtree(out)
 shutil.copytree(os.path.join(HERE, 'static'), out)
 json.dump(events, open(os.path.join(out, 'events.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 tpl = open(os.path.join(HERE, 'page.html'), encoding='utf-8').read()
+# Put a short fingerprint on the stylesheet and script addresses, so a browser can never keep using an old copy after they change.
+import hashlib
+def _fp(name): return hashlib.md5(open(os.path.join(HERE, 'static', name), 'rb').read()).hexdigest()[:8]
+for _n in ('style.css', 'app.js'):
+    assert tpl.count('/' + _n + '"') == 1, _n
+    tpl = tpl.replace('/' + _n + '"', '/' + _n + '?v=' + _fp(_n) + '"')
 esc = lambda s: html.escape(str(s or ''), quote=True)
 DAYN = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 nice = lambda s: (lambda x: f"{DAYN[x.weekday()][:3]} {x.day} {x.strftime('%b')}")(d(s))
