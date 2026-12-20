@@ -20,9 +20,9 @@
   "status": 200
  },
  "https://bogglebeats.co.uk/boggle-beats/": {
-  "fails": 1,
+  "fails": 2,
   "how": "plain",
-  "last": "2026-12-15",
+  "last": "2026-12-20",
   "status": "error: RemoteDisconnected"
  },
  "https://book.minimozart.com/4dd1032f-bbce-4723-909a-2b12b9d38083": {
@@ -500,15 +500,15 @@
   "status": 200
  },
  "https://whatsonwalthamstow.co.uk/events/wood-street-wonderland-festive-market/": {
-  "fails": 1,
+  "fails": 2,
   "how": "plain",
   "last": "2026-12-20",
   "status": 404
  },
  "https://whatsonwalthamstow.co.uk/events/zip-zap-christmas-special/": {
-  "fails": 1,
+  "fails": 2,
   "how": "plain",
-  "last": "2026-12-16",
+  "last": "2026-12-20",
   "status": 404
  },
  "https://whatsonwalthamstow.co.uk/whats-on/": {
@@ -634,9 +634,9 @@
   "status": 200
  },
  "https://www.allsaintshp.org.uk/events": {
-  "fails": 1,
+  "fails": 2,
   "how": "plain",
-  "last": "2026-12-16",
+  "last": "2026-12-20",
   "status": 404
  },
  "https://www.babybroadway.co.uk/baby-knees-up": {
@@ -647,7 +647,7 @@
   "status": 200
  },
  "https://www.bachtobaby.com/walthamstow-music-concerts-for-baby-and-family": {
-  "fails": 1,
+  "fails": 2,
   "how": "plain",
   "last": "2026-12-20",
   "status": "error: RemoteDisconnected"
@@ -802,7 +802,7 @@
   "status": 200
  },
  "https://www.goodshepherdstudios.co.uk/": {
-  "fails": 1,
+  "fails": 2,
   "how": "plain",
   "last": "2026-12-20",
   "status": "error: URLError"
@@ -995,15 +995,15 @@
   "status": 403
  },
  "https://www.hartbeeps.com/north-east-london": {
-  "fails": 1,
+  "fails": 2,
   "how": "plain",
-  "last": "2026-11-25",
+  "last": "2026-12-20",
   "status": 404
  },
  "https://www.hartbeeps.com/north-east-london/venues/st-marys-welcome-centre": {
-  "fails": 1,
+  "fails": 2,
   "how": "plain",
-  "last": "2026-12-18",
+  "last": "2026-12-20",
   "status": 404
  },
  "https://www.harvester.co.uk/restaurants/london/harvesterchingfordlondon/breakfast-with-santa-menu": {
@@ -1202,7 +1202,7 @@
   "status": 200
  },
  "https://www.thisisyonder.com/studiobooking": {
-  "fails": 1,
+  "fails": 2,
   "how": "plain",
   "last": "2026-12-20",
   "status": 404
@@ -1280,9 +1280,9 @@
   "status": 200
  },
  "https://www.walthamforest.gov.uk/children-young-people-and-families": {
-  "fails": 1,
+  "fails": 2,
   "how": "plain",
-  "last": "2026-12-18",
+  "last": "2026-12-20",
   "status": 404
  },
  "https://www.walthamforest.gov.uk/events/123-mini-chefs-best-start-family-hub-queens-road": {
@@ -1352,7 +1352,7 @@
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/christmas-square": {
-  "fails": 1,
+  "fails": 2,
   "how": "plain",
   "last": "2026-12-20",
   "status": 404
@@ -1784,7 +1784,7 @@
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/starting-solids-workshop-best-start-family-hub-chingford": {
-  "fails": 1,
+  "fails": 2,
   "how": "plain",
   "last": "2026-12-20",
   "status": 404
