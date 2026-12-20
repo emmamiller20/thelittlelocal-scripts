@@ -1,33 +1,73 @@
-name: Daily WF Council Scraper
+name: Daily scraper
 
+# Checks the Sources table pages and the pages of events we list, then writes a report.
+# It only reads: it never changes Airtable or the website. Its memory and reports are kept on
+# the `scraper-state` branch. On days with something new, it opens a GitHub Issue, which
+# notifies Emma; Claude turns the findings into review cards, and only Emma's Merge makes changes.
 on:
   schedule:
-    - cron: '0 18 * * *'   # 6pm UTC daily (6pm London in winter)
-  workflow_dispatch:         # allow manual runs from GitHub UI
+    - cron: '43 17 * * *'   # about 5:45pm London in winter (6:45pm in summer)
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'Test run (the notification is marked TEST)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # to save the scraper's memory on the scraper-state branch (never main)
+  issues: write     # to notify Emma
+
+concurrency:
+  group: scraper
 
 jobs:
   scrape:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 60
     steps:
-      - name: Check out repo
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
-          python-version: '3.11'
+          python-version: '3.12'
 
-      - name: Run scraper
+      - name: Get the scraper's memory
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git fetch --depth=1 origin scraper-state; then
+            git worktree add memory FETCH_HEAD
+            git -C memory switch -c scraper-state
+          else
+            git worktree add --orphan -b scraper-state memory
+          fi
+
+      - name: Install a headless browser (for pages drawn by JavaScript)
+        run: |
+          pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Check pages
         env:
           AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+          STATE_DIR: memory
+          TEST: ${{ inputs.test }}
         run: python scraper.py
-        continue-on-error: true
 
-      - name: Upload results
+      - name: Save memory and report
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: scraper-results-${{ github.run_id }}
-          path: pending_changes.json
-          if-no-files-found: ignore
+        run: |
+          cd memory
+          git add -A
+          git commit -q -m "Scraper run $(date -u +%F)" || { echo "Nothing to save"; exit 0; }
+          git push origin HEAD:scraper-state
+
+      - name: Tell Emma (only when there is something new)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f "$RUNNER_TEMP/notify.md" ]; then echo "Nothing new today - no notification."; exit 0; fi
+          gh label create scraper --color 0E8A16 --description 'Daily scraper findings' 2>/dev/null || true
+          # Assigned to Emma, so the GitHub app sends her a push notification
+          gh issue create --title "$(cat "$RUNNER_TEMP/notify_title.txt")" --body-file "$RUNNER_TEMP/notify.md" --label scraper --assignee emmamiller20

@@ -1,621 +1,750 @@
 #!/usr/bin/env python3
 """
-The Little Local — WF Council event scraper
-Fetches all WF Council event pages, compares to Airtable, reports changes.
-Also monitors other third-party event pages (wildlondon, etc.) for new/changed events.
-Run daily via GitHub Actions.
-"""
+The Little Local - daily scraper.
 
+Reads the Airtable Sources and Events tables once per run, checks the pages that are due,
+and writes a plain-English report of anything new:
+  * pages that have gone (dead links, on two different days)
+  * changes to events we list (time, day, price, term time, cancelled, sold out, date moved)
+  * possibly new events on source pages (new lines with a future date that has a year)
+  * new council events for children in E4/E10/E11/E17
+
+It never writes to Airtable or the website. Its memory (what it checked, what it already
+reported, page photos) lives on the `scraper-state` branch, in the folder given by STATE_DIR.
+Each finding is reported once. Claude turns findings into review cards; Emma approves; changes
+go live only when she merges a pull request (see claude/how-changes-go-live.md).
+
+Rules followed: claude/scraper-rules.md (future dates with a year, kids only, our areas).
+"""
+import datetime as dt
+import hashlib
+import html as htmllib
+import json
 import os
 import re
-import json
+import sys
 import time
-import urllib.request
 import urllib.error
-from datetime import datetime
-from html.parser import HTMLParser
+import urllib.parse
+import urllib.request
 
-AIRTABLE_TOKEN = os.environ['AIRTABLE_TOKEN']
-AIRTABLE_BASE  = 'appG42DbKfRJqFOLS'
-AIRTABLE_TABLE = 'tbl3LCDYBHSR1gp17'
-
-# All WF Council event URLs — sourced directly from database
-WF_URLS = [
-    "https://www.walthamforest.gov.uk/events/stay-and-play-walthamstow-library-friday",
-    "https://www.walthamforest.gov.uk/events/sensory-play-and-learn-leytonstone-family-hub",
-    "https://www.walthamforest.gov.uk/events/sensory-play-and-learn-best-start-family-hub-walthamstow",
-    "https://www.walthamforest.gov.uk/events/under-2s-play-session-best-start-family-hub-leytonstone",
-    "https://www.walthamforest.gov.uk/events/bambinis-music-and-play-0-1-queens-road-family-hub",
-    "https://www.walthamforest.gov.uk/events/little-ballers-queens-road-family-hub",
-    "https://www.walthamforest.gov.uk/events/outdoor-dads-club-grow-wild",
-    "https://www.walthamforest.gov.uk/events/grow-wild-explorer-first-session",
-    "https://www.walthamforest.gov.uk/events/123-mini-chefs-best-start-family-hub-queens-road",
-    "https://www.walthamforest.gov.uk/events/play-and-learn-under-2s-seddon-centre-leyton",
-    "https://www.walthamforest.gov.uk/events/lets-create-seddon-centre-leyton",
-    "https://www.walthamforest.gov.uk/events/lets-create-best-start-family-hub-leytonstone",
-    "https://www.walthamforest.gov.uk/events/stay-and-play-leytonstone-library",
-    "https://www.walthamforest.gov.uk/events/leytonstone-library-kids-film-club",
-    "https://www.walthamforest.gov.uk/events/stay-and-play-barclay-primary-school-hoe-street",
-    "https://www.walthamforest.gov.uk/events/sensory-play-and-learn-best-start-family-hub-chingford",
-    "https://www.walthamforest.gov.uk/events/dads-stay-and-play-chingford-library",
-    "https://www.walthamforest.gov.uk/events/little-ballers-chingford-library",
-    "https://www.walthamforest.gov.uk/events/stay-and-play-chingford-library-tuesday",
-    "https://www.walthamforest.gov.uk/events/stay-and-play-chingford-library-thursday",
-    "https://www.walthamforest.gov.uk/events/stay-and-play-parkside-primary-school",
-    "https://www.walthamforest.gov.uk/events/grandparents-group-best-start-family-hub-chingford",
-    "https://www.walthamforest.gov.uk/events/stay-and-play-leyton-library-tuesday",
-    "https://www.walthamforest.gov.uk/events/dads-stay-and-play-leyton-library",
-    "https://www.walthamforest.gov.uk/events/stay-and-play-downsell-primary",
-    "https://www.walthamforest.gov.uk/events/dads-stay-and-play-leytonstone-library",
-    "https://www.walthamforest.gov.uk/events/under-2s-play-session-best-start-family-hub-leytonstone",
-    "https://www.walthamforest.gov.uk/events/lets-create-best-start-family-hub-leytonstone",
-    "https://www.walthamforest.gov.uk/events/play-and-learn-0-4-best-start-family-hub-leytonstone",
-    "https://www.walthamforest.gov.uk/events/childrens-film-club-walthamstow-library",
-    "https://www.walthamforest.gov.uk/events/stories-and-rhymes-walthamstow-library",
-    "https://www.walthamforest.gov.uk/events/stories-and-rhymes-hale-end-library-wednesday",
-    "https://www.walthamforest.gov.uk/events/stay-and-play-lea-bridge-library",
-]
-
-# WF Council listing pages to crawl for event discovery
-# The scraper checks these for /events/<slug> links not already in WF_URLS or Airtable
-WF_DISCOVERY_PAGES = [
-    "https://www.walthamforest.gov.uk/events",
-    "https://www.walthamforest.gov.uk/children-young-people-and-families",
-    "https://www.walthamforest.gov.uk/children-young-people-and-families/family-activities-and-events",
-]
-
-# Third-party event pages to monitor for new/changed events
-THIRD_PARTY_MONITORS = [
-    {
-        "name": "Walthamstow Wetlands (London Wildlife Trust)",
-        "url": "https://www.wildlondon.org.uk/nature-reserves/walthamstow-wetlands/events",
-        "parser": "wildlondon",
-        "db_link_match": "wildlondon.org.uk",  # matches Airtable records by this string in link field
-    },
-]
+BASE = 'appG42DbKfRJqFOLS'
+EVENTS_TABLE = 'tbl3LCDYBHSR1gp17'
+SOURCES_TABLE = os.environ.get('SOURCES_TABLE', 'Sources')
+STATE = os.environ.get('STATE_DIR', 'memory')
+TEST = os.environ.get('TEST', '').lower() in ('1', 'true', 'yes')
+TODAY = dt.date.fromisoformat(os.environ['TODAY']) if os.environ.get('TODAY') else dt.datetime.now(dt.timezone.utc).date()
+REPO_URL = 'https://github.com/' + os.environ.get('GITHUB_REPOSITORY', 'emmamiller20/thelittlelocal-scripts')
+MAX_MINUTES = float(os.environ.get('MAX_MINUTES', '40'))
+HOST_GAP = 2.5          # seconds between two visits to the same site
+UA = 'Mozilla/5.0 (compatible; TheLittleLocalBot/1.0; +https://www.thelittlelocal.org/about/)'
+BROWSER_HOSTS = ('happity.co.uk', 'classforkids.io', 'tidycal.com', 'bookwhen.com', 'churchsuite.com', 'eventbrite.co.uk',
+                 'eventbrite.com', 'dice.fm', 'tickettailor.com', 'skiddle.com', 'ents24.com')
+SKIP_HOSTS = ('facebook.com', 'instagram.com', 'fb.me', 'linktr.ee')   # can't be read: Emma forwards these
+OUR_AREAS = ('E4', 'E10', 'E11', 'E17')
+START = time.time()
 
 
-# ── WF Council parser ──────────────────────────────────────────────────────────
-
-class WFPageParser(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.data = {}
-        self._current_label = None
-        self._in_label = False
-        self._in_value = False
-        self._label_text = ''
-        self._value_text = ''
-        self._in_h1 = False
-        self._h1_text = ''
-
-    def handle_starttag(self, tag, attrs):
-        if tag == 'h1':
-            self._in_h1 = True
-            self._h1_text = ''
-        if tag == 'dt':
-            self._in_label = True
-            self._label_text = ''
-        if tag == 'dd':
-            self._in_value = True
-            self._value_text = ''
-
-    def handle_endtag(self, tag):
-        if tag == 'h1':
-            self._in_h1 = False
-            if self._h1_text.strip():
-                self.data['event_name'] = self._h1_text.strip()
-        if tag == 'dt':
-            self._in_label = False
-            self._current_label = self._label_text.strip().lower()
-        if tag == 'dd':
-            self._in_value = False
-            if self._current_label:
-                self.data[self._current_label] = self._value_text.strip()
-
-    def handle_data(self, data):
-        if self._in_h1:
-            self._h1_text += data
-        if self._in_label:
-            self._label_text += data
-        if self._in_value:
-            self._value_text += data
-
-
-# ── Wild London parser ─────────────────────────────────────────────────────────
-
-class WildLondonEventsParser(HTMLParser):
-    """
-    Parses the London Wildlife Trust nature reserve events listing page.
-    Extracts event name, date, and time from the event cards.
-    """
-    def __init__(self):
-        super().__init__()
-        self.events = []
-        self._in_event = False
-        self._in_title = False
-        self._in_date = False
-        self._in_time = False
-        self._current = {}
-        self._depth = 0
-        self._event_start_depth = None
-        # Tag/class heuristics — may need tuning if LWT changes their template
-        self._title_tags = {'h2', 'h3', 'h4'}
-        self._collecting_title = False
-        self._title_text = ''
-        self._date_text = ''
-        self._time_text = ''
-        self._in_article = False
-        self._article_depth = 0
-
-    def handle_starttag(self, tag, attrs):
-        attr_dict = dict(attrs)
-        classes = attr_dict.get('class', '')
-        self._depth += 1
-
-        # Treat <article> or divs with 'event' in class as event containers
-        if tag == 'article' or (tag == 'div' and 'event' in classes.lower()):
-            self._in_article = True
-            self._article_depth = self._depth
-            self._current = {}
-            self._title_text = ''
-            self._date_text = ''
-            self._time_text = ''
-
-        if self._in_article:
-            if tag in self._title_tags:
-                self._collecting_title = True
-                self._title_text = ''
-            # Look for time/date elements
-            if tag == 'time' or 'date' in classes.lower():
-                self._in_date = True
-                self._date_text = ''
-                # datetime attribute is reliable if present
-                dt = attr_dict.get('datetime', '')
-                if dt:
-                    self._current['datetime_attr'] = dt
-            if 'time' in classes.lower() and tag not in ('article', 'section'):
-                self._in_time = True
-                self._time_text = ''
-
-    def handle_endtag(self, tag):
-        if self._in_article:
-            if tag in self._title_tags and self._collecting_title:
-                self._collecting_title = False
-                if self._title_text.strip():
-                    self._current['name'] = self._title_text.strip()
-            if tag == 'time' or self._in_date:
-                self._in_date = False
-                if self._date_text.strip():
-                    self._current['date'] = self._date_text.strip()
-            if self._in_time:
-                self._in_time = False
-                if self._time_text.strip():
-                    self._current['time'] = self._time_text.strip()
-
-        if (tag == 'article') and self._in_article and self._depth <= self._article_depth:
-            self._in_article = False
-            if self._current.get('name'):
-                self.events.append(dict(self._current))
-            self._current = {}
-
-        self._depth -= 1
-
-    def handle_data(self, data):
-        if self._in_article:
-            if self._collecting_title:
-                self._title_text += data
-            if self._in_date:
-                self._date_text += data
-            if self._in_time:
-                self._time_text += data
-
-
-def parse_wildlondon_events(html):
-    """
-    Parse a Wild London events listing page.
-    Falls back to regex extraction if the structural parser finds nothing.
-    """
-    parser = WildLondonEventsParser()
-    parser.feed(html)
-
-    if parser.events:
-        return parser.events
-
-    # Fallback: regex-based extraction of event titles and date strings
-    events = []
-    # Match headings followed by date-like text
-    blocks = re.findall(
-        r'<h[2-4][^>]*>(.*?)</h[2-4]>.*?'
-        r'(\d{1,2}\s+\w+\s+\d{4}(?:\s+to\s+\d{1,2}\s+\w+\s+\d{4})?)',
-        html, re.DOTALL | re.IGNORECASE
-    )
-    for title_html, date_str in blocks:
-        title = re.sub(r'<[^>]+>', '', title_html).strip()
-        if title and len(title) > 3:
-            events.append({'name': title, 'date': date_str.strip()})
-
-    return events
-
-
-# ── Shared utilities ───────────────────────────────────────────────────────────
-
-def fetch_page(url):
+# ---------------------------------------------------------------- memory
+def load(name, default):
     try:
-        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            return resp.read().decode('utf-8', errors='replace'), resp.status
-    except urllib.error.HTTPError as e:
-        return None, e.code
-    except Exception as e:
-        return None, str(e)
+        with open(os.path.join(STATE, name), encoding='utf-8') as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
 
 
-def parse_wf_page(html):
-    parser = WFPageParser()
-    parser.feed(html)
-    return parser.data
+def save(name, data):
+    os.makedirs(os.path.dirname(os.path.join(STATE, name)) or STATE, exist_ok=True)
+    with open(os.path.join(STATE, name), 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=1, sort_keys=True)
 
 
-def parse_times(date_str):
-    if not date_str:
-        return None, None
-    m = re.search(r'(\d{1,2}(?::\d{2})?(?:am|pm))\s+to\s+(\d{1,2}(?::\d{2})?(?:am|pm))', date_str, re.I)
-    if m:
-        return m.group(1), m.group(2)
-    return None, None
+checked = load('state/checked.json', {})      # url -> {last, fails, status, lines}
+# fingerprint -> {first, last}. Test runs keep their own list, so a test never hides a real report.
+REPORTED_FILE = 'state/reported-test.json' if TEST else 'state/already-reported.json'
+reported = load(REPORTED_FILE, {})
+photos = load('state/photos.json', {})        # url -> og:image
 
 
-def normalize_time(t):
-    if not t:
-        return None
-    t = t.strip().lower()
-    try:
-        fmt = '%I:%M%p' if ':' in t else '%I%p'
-        return datetime.strptime(t, fmt).strftime('%H:%M')
-    except:
-        return t
+# ---------------------------------------------------------------- Airtable (read only)
+api_calls = 0
 
 
-# ── Airtable ───────────────────────────────────────────────────────────────────
-
-def airtable_request(method, path, body=None):
-    url = f'https://api.airtable.com/v0/{AIRTABLE_BASE}/{AIRTABLE_TABLE}{path}'
-    data = json.dumps(body).encode() if body else None
-    req = urllib.request.Request(url, data=data, method=method)
-    req.add_header('Authorization', f'Bearer {AIRTABLE_TOKEN}')
-    req.add_header('Content-Type', 'application/json')
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        return json.loads(resp.read())
-
-
-def get_all_airtable_records():
-    """Fetch all records from Airtable, handling pagination."""
-    records = []
-    offset = None
+def airtable(table, fields=None):
+    global api_calls
+    tok = os.environ.get('AIRTABLE_TOKEN')
+    if not tok:
+        sys.exit('AIRTABLE_TOKEN is not set')
+    rows, offset = [], None
     while True:
-        path = '?pageSize=100'
+        q = [('pageSize', '100')] + [('fields[]', f) for f in (fields or [])]
         if offset:
-            path += f'&offset={offset}'
-        result = airtable_request('GET', path)
-        records.extend(result.get('records', []))
-        offset = result.get('offset')
+            q.append(('offset', offset))
+        url = f'https://api.airtable.com/v0/{BASE}/{urllib.parse.quote(table)}?' + urllib.parse.urlencode(q)
+        req = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + tok})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            data = json.load(r)
+        api_calls += 1
+        for rec in data['records']:
+            rows.append({k: (', '.join(map(str, v)) if isinstance(v, list) else str(v)) for k, v in rec['fields'].items()})
+        offset = data.get('offset')
         if not offset:
-            break
-    return records
+            return rows
 
 
-def find_matching_records(airtable_records, url):
-    """Find all Airtable records whose link matches the given URL."""
-    matches = []
-    for r in airtable_records:
-        fields = r.get('fields', {})
-        link = fields.get('link', '') or fields.get('Link', '') or fields.get('URL', '') or fields.get('url', '')
-        if link and url in link:
-            matches.append(r)
-    return matches
+# ---------------------------------------------------------------- fetching
+last_visit = {}
+browser = None
 
 
-def detect_changes(fields, fetched):
-    """Compare Airtable fields with freshly scraped values. Return dict of changes."""
-    changes = {}
-
-    date_field = fetched.get('event date', '') or fetched.get('date', '')
-    how_often  = fetched.get('how often', '') or fetched.get('frequency', '')
-    cost       = fetched.get('cost', '')
-
-    start_raw, end_raw = parse_times(date_field)
-    start_norm = normalize_time(start_raw)
-    end_norm   = normalize_time(end_raw)
-
-    # Time changes
-    for key_at, key_local, val in [
-        ('Start Time', 'start_time', start_norm),
-        ('End Time',   'end_time',   end_norm),
-    ]:
-        stored = fields.get(key_at, '')
-        if val and stored and val != stored:
-            changes[key_at] = {'from': stored, 'to': val}
-
-    # Cost changes
-    if cost:
-        stored_cost = fields.get('Cost', '') or ''
-        cost_is_free = cost.strip().lower().startswith('free')
-        stored_is_free = stored_cost.lower() in ('free', 'free – just turn up', 'free, just turn up')
-        if cost_is_free and not stored_is_free and stored_cost:
-            changes['Cost'] = {'from': stored_cost, 'to': cost.strip()}
-        elif not cost_is_free and stored_is_free:
-            changes['Cost'] = {'from': stored_cost, 'to': cost.strip()}
-
-    # Recurrence / day changes
-    if how_often:
-        stored_rec = fields.get('Recurrence Detail', '') or ''
-        days = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday']
-        stored_day = next((d for d in days if d in stored_rec.lower()), None)
-        fetched_day = next((d for d in days if d in how_often.lower()), None)
-        if stored_day and fetched_day and stored_day != fetched_day:
-            changes['Recurrence Detail'] = {'from': stored_rec, 'to': how_often}
-
-    return changes
+def host(url):
+    return urllib.parse.urlparse(url).netloc.lower().removeprefix('www.')
 
 
-def apply_changes(record_id, changes):
-    """Push approved changes to Airtable."""
-    fields = {k: v['to'] for k, v in changes.items()}
-    airtable_request('PATCH', f'/{record_id}', {'fields': fields})
+def polite(url):
+    h = host(url)
+    wait = HOST_GAP - (time.time() - last_visit.get(h, 0))
+    if wait > 0:
+        time.sleep(wait)
+    last_visit[h] = time.time()
 
 
-# ── Third-party monitor ────────────────────────────────────────────────────────
+def fetch_plain(url):
+    polite(url)
+    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'en-GB,en'})
+    try:
+        with urllib.request.urlopen(req, timeout=25) as r:
+            return r.status, r.geturl(), r.read(3_000_000).decode('utf-8', 'replace')
+    except urllib.error.HTTPError as e:
+        return e.code, url, ''
+    except Exception as e:  # DNS, timeout, TLS
+        return 'error: ' + type(e).__name__, url, ''
 
-def scrape_third_party(monitor, airtable_records, results):
-    """
-    Fetch a third-party events page, parse it, and report what's found.
-    Flags new events (not in Airtable) for manual review.
-    """
-    name = monitor['name']
-    url  = monitor['url']
-    parser_type = monitor['parser']
-    db_match = monitor.get('db_link_match', '')
 
-    print(f"\nMonitoring: {name}")
-    print(f"  URL: {url}")
+class Browser:
+    """Headless Chromium through Playwright, started only when a page needs it."""
 
-    html, status = fetch_page(url)
-    if html is None:
-        print(f"  ❌ DEAD ({status})")
-        results['dead'].append({'url': url, 'status': status, 'source': name})
-        return
+    def __init__(self):
+        from playwright.sync_api import sync_playwright
+        self.pw = sync_playwright().start()
+        self.b = self.pw.chromium.launch()
+        self.ctx = self.b.new_context(user_agent=UA.replace('compatible; ', ''), locale='en-GB')
 
-    # Parse
-    if parser_type == 'wildlondon':
-        events = parse_wildlondon_events(html)
-    else:
-        print(f"  ⚠️  Unknown parser type: {parser_type}")
-        return
+    def get(self, url):
+        polite(url)
+        page = self.ctx.new_page()
+        try:
+            resp = page.goto(url, wait_until='domcontentloaded', timeout=45000)
+            try:
+                page.wait_for_load_state('networkidle', timeout=15000)
+            except Exception:
+                pass
+            return (resp.status if resp else 'error: no response'), page.url, page.content()
+        except Exception as e:
+            return 'error: ' + type(e).__name__, url, ''
+        finally:
+            page.close()
 
-    if not events:
-        print(f"  ⚠️  No events found — page structure may have changed")
-        results['third_party_warnings'].append({
-            'source': name, 'url': url,
-            'issue': 'No events parsed — check page structure'
-        })
-        return
+    def close(self):
+        self.b.close()
+        self.pw.stop()
 
-    print(f"  Found {len(events)} events on page")
 
-    # Find Airtable records linked to this source
-    db_records = [
-        r for r in airtable_records
-        if db_match and db_match in (
-            r.get('fields', {}).get('link', '') or
-            r.get('fields', {}).get('Link', '') or ''
-        )
-    ]
-    db_names = {r.get('fields', {}).get('Event Name', '').lower() for r in db_records}
+page_cache = {}
 
-    new_events = []
-    for ev in events:
-        ev_name = ev.get('name', '')
-        ev_date = ev.get('date', ev.get('datetime_attr', ''))
-        ev_time = ev.get('time', '')
-        label = f"{ev_name} ({ev_date})" if ev_date else ev_name
 
-        # Rough name match against DB
-        matched = any(
-            ev_name.lower()[:20] in db_name or db_name[:20] in ev_name.lower()
-            for db_name in db_names
-        ) if db_names else False
+def fetch(url, need_browser=False):
+    """One visit per page per run: a page that is both a source and an event page is fetched once."""
+    if url not in page_cache:
+        page_cache[url] = _fetch(url, need_browser)
+    return page_cache[url]
 
-        if not matched:
-            print(f"  🆕 Possibly new: {label}")
-            new_events.append({'name': ev_name, 'date': ev_date, 'time': ev_time, 'source': name, 'url': url})
+
+def _fetch(url, need_browser=False):
+    global browser
+    if not need_browser:
+        status, final, html = fetch_plain(url)
+        if status in (403, 405, 429) or (isinstance(status, str) and status.startswith('error')) or (status == 200 and len(page_text(html)) < 200 and '<script' in html):
+            need_browser = True   # blocked or a page drawn by JavaScript: try a real browser
         else:
-            print(f"  ✓ Known: {label}")
+            return status, final, html, 'plain'
+    try:
+        if browser is None:
+            browser = Browser()
+        status, final, html = browser.get(url)
+        return status, final, html, 'browser'
+    except ImportError:
+        return 'error: no browser installed', url, '', 'browser'
 
-    if new_events:
-        results['third_party_new'].extend(new_events)
+
+# ---------------------------------------------------------------- reading pages
+MONTHS = {m: i for i, m in enumerate(
+    'january february march april may june july august september october november december'.split(), 1)}
+MONTHS.update({m[:3]: i for m, i in list(MONTHS.items())})
+MONTHS['sept'] = 9
+MON = r'(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec)'
+DATE_RES = [
+    (re.compile(r'\b(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?' + MON + r'\.?,?\s+(20\d\d)\b', re.I), ('d', 'm', 'y')),
+    (re.compile(r'\b' + MON + r'\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d\d)\b', re.I), ('m', 'd', 'y')),
+    (re.compile(r'\b(20\d\d)-(\d\d)-(\d\d)\b'), ('y', 'm', 'd')),
+    (re.compile(r'\b(\d{1,2})/(\d{1,2})/(20\d\d)\b'), ('d', 'm', 'y')),
+]
+TIME_ANY = re.compile(r'\b\d{1,2}(?:[:.]\d{2})?\s?(?:am|pm)\b|\b\d{1,2}:\d{2}\b', re.I)
 
 
-# ── WF Council discovery ───────────────────────────────────────────────────────
+def page_text(html):
+    # Event pages often keep the date in structured data (JSON-LD) rather than in visible text.
+    extra = []
+    for blob in re.findall(r'(?is)<script[^>]+ld\+json[^>]*>(.*?)</script>', html)[:5]:
+        for m in re.finditer(r'"(?:startDate|endDate)"\s*:\s*"(\d{4}-\d\d-\d\d)(?:T(\d\d:\d\d))?', blob):
+            extra.append(m.group(1) + (' ' + m.group(2) if m.group(2) else ''))
+    h = re.sub(r'(?is)<(script|style|noscript|svg|template)[^>]*>.*?</\1>', ' ', html)
+    h = re.sub(r'(?i)<br\s*/?>|</?(p|div|li|tr|td|th|h[1-6]|dt|dd|section|article|header|footer|ul|ol|table|option)\b[^>]*>', '\n', h)
+    h = htmllib.unescape(re.sub(r'<[^>]+>', ' ', h))
+    lines = [re.sub(r'\s+', ' ', l).strip() for l in h.split('\n')] + extra
+    return '\n'.join(l for l in lines if len(l) > 2)
 
-def discover_new_wf_events(known_urls, airtable_records):
-    """
-    Crawl WF Council event listing pages to find event URLs not already tracked.
 
-    Builds a known-URL set from WF_URLS + any walthamforest.gov.uk/events/ links
-    in Airtable, then fetches WF_DISCOVERY_PAGES (with up to 10 pages of pagination
-    each) to harvest every /events/<slug> link.  Returns a sorted list of full URLs
-    that are in neither source.
-    """
-    # Build the set of all event URLs we already know about
-    known = set()
-    for u in known_urls:
-        known.add(u.rstrip('/'))
-
-    for r in airtable_records:
-        fields = r.get('fields', {})
-        for key in ('link', 'Link', 'URL', 'url'):
-            link = (fields.get(key) or '').strip().rstrip('/').split('?')[0]
-            if 'walthamforest.gov.uk/events/' in link:
-                known.add(link)
-                break
-
+def dates_in(text):
     found = set()
-
-    for base_url in WF_DISCOVERY_PAGES:
-        prev_found_count = len(found)
-
-        for page_num in range(0, 10):  # max 10 pages per listing URL
-            url = f"{base_url}?page={page_num}" if page_num > 0 else base_url
-            print(f"  Crawling: {url}")
-            html, status = fetch_page(url)
-
-            if html is None or status == 404:
-                print(f"    ↳ skipped ({status})")
-                break
-
-            # Extract all /events/<slug> hrefs — slug must be at least 4 chars
-            # and use only lowercase letters, digits and hyphens (no bare /events)
-            slugs = re.findall(r'href="(/events/[a-z0-9][a-z0-9\-]{3,})"', html)
-            new_on_page = set()
-            for slug in slugs:
-                full_url = f"https://www.walthamforest.gov.uk{slug}"
-                if full_url not in known:
-                    new_on_page.add(full_url)
-
-            found |= new_on_page
-
-            # Stop paginating if this page added nothing new
-            if not new_on_page and page_num > 0:
-                break
-
-            time.sleep(0.5)
-
-        newly_added = len(found) - prev_found_count
-        if newly_added:
-            print(f"  → {newly_added} new URL(s) from {base_url}")
-
-    return sorted(found)
+    for rx, order in DATE_RES:
+        for m in rx.finditer(text):
+            parts = dict(zip(order, m.groups()))
+            try:
+                mo = MONTHS[parts['m'].lower()] if not parts['m'].isdigit() else int(parts['m'])
+                found.add(dt.date(int(parts['y']), mo, int(parts['d'])))
+            except (ValueError, KeyError):
+                pass
+    return found
 
 
-# ── Main ───────────────────────────────────────────────────────────────────────
+def future(dates):
+    return {d for d in dates if TODAY <= d <= TODAY + dt.timedelta(days=450)}
 
-def main():
-    print(f"The Little Local — Scraper")
-    print(f"Run at: {datetime.now().strftime('%Y-%m-%d %H:%M')}")
-    print("=" * 60)
 
-    # Fetch all Airtable records once
-    print("Fetching Airtable records...")
-    airtable_records = get_all_airtable_records()
-    print(f"  {len(airtable_records)} records loaded")
+def og_image(html):
+    m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', html, re.I) or \
+        re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', html, re.I)
+    return htmllib.unescape(m.group(1)) if m else ''
 
-    results = {
-        'ok': [],
-        'changed': [],
-        'dead': [],
-        'not_in_db': [],
-        'new_wf_urls': [],
-        'third_party_new': [],
-        'third_party_warnings': [],
-    }
-    seen_urls = {}
 
-    # ── WF Council pages ──
-    print("\n── WF Council pages ──")
-    for url in WF_URLS:
-        event_name = url.split('/')[-1].replace('-', ' ').title()
+def time_forms(hhmm):
+    """'09:30' -> every way a page might write it."""
+    m = re.match(r'^(\d{1,2}):(\d{2})$', (hhmm or '').strip())
+    if not m:
+        return set()
+    h, mi = int(m.group(1)), m.group(2)
+    h12, ap = (h % 12 or 12), ('am' if h < 12 else 'pm')
+    forms = {f'{h}:{mi}', f'{h:02d}:{mi}', f'{h12}:{mi}{ap}', f'{h12}.{mi}{ap}', f'{h12}:{mi} {ap}', f'{h12}.{mi} {ap}'}
+    if mi == '00':
+        forms |= {f'{h12}{ap}', f'{h12} {ap}'}
+    return forms
 
-        if url not in seen_urls:
-            print(f"\nFetching: {event_name[:50]}")
-            html, status = fetch_page(url)
-            seen_urls[url] = (html, status)
-            time.sleep(0.5)
-        else:
-            html, status = seen_urls[url]
 
-        if html is None:
-            print(f"  ❌ DEAD ({status})")
-            results['dead'].append({'url': url, 'status': status})
+def has_time(text, hhmm):
+    t = ' ' + text.lower().replace('\u2009', ' ').replace('\u202f', ' ') + ' '
+    return any(re.search(r'(?<![\d:.])' + re.escape(f) + r'(?![\d])', t) for f in time_forms(hhmm))
+
+
+def council_main(html):
+    """Just this event's part of a council page: drop the "More events filed under…" cards below it."""
+    for cut in ('More events filed under', 'View all events', 'Was this page useful'):
+        i = html.find(cut)
+        if i > 0:
+            html = html[:i]
+    return html
+
+
+def council_fields(html):
+    """WF Council event pages keep their details as label/value pairs (<dt>/<dd> or plain lines)."""
+    html = council_main(html)
+    out = {}
+    for k, v in re.findall(r'(?is)<dt[^>]*>(.*?)</dt>\s*<dd[^>]*>(.*?)</dd>', html):
+        out.setdefault(page_text(k).strip().lower().rstrip(':'), page_text(v).replace('\n', ' ').strip())
+    text = page_text(html)
+    for lab in ('status', 'next up', 'event date', 'how often', 'time', 'location', 'cost', 'suitable for', 'filed under'):
+        if lab not in out:
+            m = re.search(r'(?im)^' + lab + r':?\s*$\n^(.+)$', text) or re.search(r'(?im)^' + lab + r':\s*(.+)$', text)
+            if m:
+                out[lab] = m.group(1).strip()
+    h1 = re.search(r'(?is)<h1[^>]*>(.*?)</h1>', html)
+    out['title'] = page_text(h1.group(1)).strip() if h1 else ''
+    return out
+
+
+def to24(t):
+    m = re.match(r'(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)', t.strip(), re.I)
+    if not m:
+        return ''
+    h = int(m.group(1)) % 12 + (12 if m.group(3).lower() == 'pm' else 0)
+    return f'{h:02d}:{m.group(2) or "00"}'
+
+
+DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
+
+
+# ---------------------------------------------------------------- findings
+findings = []      # new this run (not reported before)
+seen_now = set()
+
+
+def flag(kind, url, detail, key_extra='', **info):
+    fp = hashlib.sha1(f'{kind}|{url}|{key_extra or detail}'.encode()).hexdigest()[:16]
+    seen_now.add(fp)
+    if fp in reported:
+        reported[fp]['last'] = TODAY.isoformat()
+        return
+    reported[fp] = {'first': TODAY.isoformat(), 'last': TODAY.isoformat(), 'kind': kind, 'url': url}
+    findings.append(dict(kind=kind, url=url, detail=detail, **info))
+
+
+def label(row):
+    return f"{row.get('event_name', '?')} (#{row.get('id', '?')})"
+
+
+# ---------------------------------------------------------------- what is due today
+def days_for(check_every):
+    c = (check_every or '').lower()
+    if 'daily' in c:
+        return 1
+    if 'weekly in dec' in c:
+        return 7 if TODAY.month == 12 else 30
+    if 'week' in c:
+        return 7
+    if 'term' in c:
+        return 42
+    if 'quarter' in c:
+        return 90
+    return 30   # monthly and anything unknown
+
+
+def due(url, every):
+    c = checked.get(url)
+    if not c:
+        return True
+    if c.get('fails'):
+        return True   # recheck a failing page the next day before calling it dead
+    return (TODAY - dt.date.fromisoformat(c['last'])).days >= every
+
+
+# ---------------------------------------------------------------- checks
+def record_visit(url, status, html, how, every=1):
+    c = checked.setdefault(url, {})
+    first = 'last' not in c
+    # On a page's first visit, back-date it by a few days so that weekly and monthly checks
+    # are spread over the following days instead of all landing on the same one.
+    offset = int(hashlib.md5(url.encode()).hexdigest(), 16) % every if (first and every > 1) else 0
+    c['last'] = (TODAY - dt.timedelta(days=offset)).isoformat()
+    c['status'] = status
+    c['how'] = how
+    if html:
+        img = og_image(html)
+        if img:
+            photos[url] = img
+
+
+dead_counted = {}
+
+
+def is_dead(url, status, final):
+    if url in dead_counted:
+        return dead_counted[url]
+    c = checked.setdefault(url, {})
+    gone = status in (404, 410) or (isinstance(status, str) and status.startswith('error') and 'browser' not in status)
+    if gone:
+        days = set(c.get('fail_days', [])) | {TODAY.isoformat()}
+        c['fail_days'] = sorted(days)[-5:]
+        c['fails'] = len(days)          # failures on different days, so one bad night isn't "dead"
+    else:
+        c['fails'] = 0
+        c['fail_days'] = []
+    dead_counted[url] = (gone, c['fails'])
+    return dead_counted[url]
+
+
+council_links = set()   # other council events linked from the pages we read ("More events filed under…")
+SLUG_RE = re.compile(r'href=["\'](?:https?://(?:www\.)?walthamforest\.gov\.uk)?(/events/[a-z0-9][a-z0-9\-]{3,})["\'?#]')
+
+
+def check_event_page(url, rows, every=1):
+    council = 'walthamforest.gov.uk/events/' in url
+    need_browser = any(h in host(url) for h in BROWSER_HOSTS)
+    status, final, html, how = fetch(url, need_browser)
+    record_visit(url, status, html, how, every)
+    gone, fails = is_dead(url, status, final)
+    if gone:
+        if fails >= 2:
+            for r in rows:
+                flag('dead', url, f'Page not found ({status}) on two different days', key_extra=r.get('id', ''),
+                     event=label(r), row=r.get('id'))
+        return
+    if status != 200 or not html:
+        flag('blocked', host(url), f'This site turns away automated visits ({status}); its pages need checking by hand',
+             key_extra=host(url), event=host(url))
+        return
+    if council:
+        council_links.update(SLUG_RE.findall(html))
+    text = page_text(council_main(html) if council else html)
+    low = text.lower()
+
+    if council:
+        f = council_fields(html)
+        when = f.get('time') or f.get('event date') or f.get('date') or f.get('dates') or ''
+        ended = re.match(r'(?i)\s*ended\b', f.get('event date') or '') or re.search(r'(?i)\bended\b', f.get('status') or '')
+        pair = re.search(r'(\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm))\s*(?:to|-|–)\s*(\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm))', when, re.I)
+        times = [pair.group(1), pair.group(2)] if pair and not ended else []
+        if ended:
+            for r in rows:
+                flag('check', url, f"Council page says: \"{(f.get('event date') or f.get('status'))[:80]}\" – it may come back with a new page",
+                     key_extra=f"{r.get('id')}|ended", event=label(r), row=r.get('id'))
+        often = (f.get('how often') or '') + ' ' + (f.get('event date') or '')
+        cost = f.get('cost') or f.get('price') or ''
+        for r in rows:
+            if times:
+                st = to24(times[0])
+                en = to24(times[1]) if len(times) > 1 else ''
+                if r.get('start_time', '')[:5] not in ('', st) and re.match(r'\d\d:\d\d', r.get('start_time', '')) and st:
+                    flag('changed', url, f"Start time on the council page is {st}; we have {r['start_time']}",
+                         key_extra=f"{r.get('id')}|start|{st}", event=label(r), row=r.get('id'), field='start_time', new=st)
+                if en and re.match(r'\d\d:\d\d', r.get('end_time', '')) and r['end_time'][:5] != en:
+                    flag('changed', url, f"End time on the council page is {en}; we have {r['end_time']}",
+                         key_extra=f"{r.get('id')}|end|{en}", event=label(r), row=r.get('id'), field='end_time', new=en)
+            page_days = {d for d in DAYS if d in (f.get('how often') or '').lower()}
+            our_day = next((d for d in DAYS if d in (r.get('recurrence_detail', '') or '').lower()), None)
+            page_day = ' and '.join(d for d in DAYS if d in page_days)
+            if page_days and our_day and our_day not in page_days:
+                flag('changed', url, f"Council page says {page_day.title()}s; we have \"{r.get('recurrence_detail')}\"",
+                     key_extra=f"{r.get('id')}|day|{page_day}", event=label(r), row=r.get('id'), field='recurrence_detail')
+            if cost and re.search(r'(?i)^free|£|\bpaid\b|donation', cost):
+                page_free = cost.lower().startswith('free')
+                our_free = (r.get('cost', '') or '').lower().startswith('free')
+                if page_free != our_free and r.get('cost'):
+                    flag('changed', url, f"Cost on the council page: \"{cost[:80]}\"; we have \"{r.get('cost')}\"",
+                         key_extra=f"{r.get('id')}|cost|{page_free}", event=label(r), row=r.get('id'), field='cost')
+            st_txt = (f.get('status') or '').lower()
+            if any(w in st_txt for w in ('cancel', 'finished', 'postponed')):
+                flag('check', url, f"Council page status: {f.get('status')}", key_extra=f"{r.get('id')}|status|{st_txt}",
+                     event=label(r), row=r.get('id'))
+            if re.search(r'term[- ]time only', low) and not (r.get('term_time', '') or '').upper().startswith('YES'):
+                flag('changed', url, 'Council page says term time only; we show it in the school holidays too',
+                     key_extra=f"{r.get('id')}|term", event=label(r), row=r.get('id'), field='term_time', new='YES – term time only')
+    else:
+        page_dates = future(dates_in(text))
+        page_has_times = bool(TIME_ANY.search(text))
+        mem = checked[url].setdefault('rows', {})
+        for r in rows:
+            rid = str(r.get('id'))
+            was = mem.get(rid)          # what this page showed for this event last time (None = first look)
+            now = {}
+            one_off = (r.get('frequency', '') or '').lower().startswith('one')
+            nd = r.get('next_date', '')
+            if one_off and re.match(r'\d{4}-\d\d-\d\d$', nd) and dt.date.fromisoformat(nd) >= TODAY:
+                d = dt.date.fromisoformat(nd)
+                now['date'] = d in page_dates
+                if page_dates and d not in page_dates:
+                    shown = ', '.join(x.strftime('%a %d %b %Y') for x in sorted(page_dates)[:4])
+                    flag('changed', url, f"We have {d.strftime('%a %d %b %Y')}; the page shows {shown}",
+                         key_extra=f"{rid}|date|{nd}", event=label(r), row=rid, field='next_date')
+                elif was and was.get('date') and not page_dates:
+                    flag('check', url, "The page no longer shows a dated 2026/27 session",
+                         key_extra=f"{rid}|nodate", event=label(r), row=rid)
+            st = r.get('start_time', '')
+            if re.match(r'\d\d:\d\d', st) and page_has_times:
+                now['time'] = has_time(text, st[:5])
+                if was and was.get('time') and not now['time'] and not one_off:
+                    flag('check', url, f"Our start time {st[:5]} has disappeared from the page",
+                         key_extra=f"{rid}|time|{st[:5]}", event=label(r), row=rid, field='start_time')
+            name = re.split(r'[–(:|]', (r.get('event_name') or '').lower())[0].strip()[:25]
+            at = low.find(name) if len(name) > 5 else -1
+            window = low[at:at + 250] if at >= 0 else (low[:6000] if len(rows) == 1 and len(dated_lines(text)) <= 3 else '')
+            for kind in ('sold out', 'cancelled', 'postponed'):
+                now[kind] = bool(re.search(r'\b' + kind + r'\b', window))
+                if now[kind] and was is not None and not was.get(kind):
+                    if kind == 'sold out' and 'SOLD OUT' in (r.get('event_name', '') or '').upper():
+                        continue
+                    flag('check', url, f'The page now says "{kind}"', key_extra=f"{rid}|{kind}", event=label(r), row=rid)
+            mem[rid] = now
+
+
+def dated_lines(text):
+    """Lines (with a little context) that mention a future date with a year."""
+    out = {}
+    lines = text.split('\n')
+    for i, line in enumerate(lines):
+        if future(dates_in(line)) and not re.search(r'(?i)next review|last (updated|reviewed)|close this panel|published|copyright', line):
+            ctx = line if len(line) > 25 else ' · '.join(x for x in lines[max(0, i - 2):i + 2] if x)[:300]
+            prev = lines[i - 1] if i else ''
+            if prev and len(prev) < 90 and not dates_in(prev) and prev not in ctx:
+                ctx = prev + ' · ' + ctx   # usually the event's name, in the heading above its date
+            key = re.sub(r'\d', '#', re.sub(r'\s+', ' ', ctx.lower()))[:160]
+            key = re.sub('|'.join(DAYS + list(MONTHS)), '', key)
+            out[hashlib.sha1(key.encode()).hexdigest()[:12]] = ctx[:300]
+    return out
+
+
+def check_source(src, events, known_names):
+    url = src['url'].strip()
+    diff = (src.get('scrape_difficulty') or '').lower()
+    status, final, html, how = fetch(url, diff.startswith('needs browser') or any(h in host(url) for h in BROWSER_HOSTS))
+    record_visit(url, status, html, how, days_for(src.get('check_every')))
+    gone, fails = is_dead(url, status, final)
+    name = src.get('source_name') or url
+    if gone:
+        if fails >= 2:
+            flag('dead source', url, f'Source page not found ({status}) on two different days', source=name)
+        return
+    if status != 200 or not html:
+        flag('blocked', host(url), f'This site turns away automated visits ({status}); its pages need checking by hand',
+             key_extra=host(url), source=host(url))
+        return
+    text = page_text(html)
+    now = dated_lines(text)
+    before = checked[url].get('lines')
+    checked[url]['lines'] = sorted(now)
+    first_look = before is None
+    new = [now[k] for k in now if before is None or k not in before]
+    h = host(url)
+    fresh = []
+    for line in new:
+        low = line.lower()
+        if any(w in low for w in ('pregnan', 'antenatal', 'prenatal', 'hypnobirth', 'birth prep')):
             continue
+        if any(n and n in low for n in known_names.get(h, ())):
+            continue   # an event we already list from this site
+        fresh.append(line)
+    if fresh:
+        flag('possibly new', url, f'{len(fresh)} new dated line(s)', key_extra='|'.join(sorted(fresh))[:500],
+             source=name, lines=fresh[:15], more=max(0, len(fresh) - 15), first_look=first_look)
 
-        fetched = parse_wf_page(html)
-        page_name = fetched.get('event_name', event_name)
 
-        matching = find_matching_records(airtable_records, url)
-        if not matching:
-            print(f"  ⚠️  Not found in Airtable")
-            results['not_in_db'].append({'url': url, 'name': page_name})
+def discover_council(events, known_names):
+    """New council event pages for children in our areas."""
+    known = {e['link'].split('?')[0].rstrip('/') for e in events if 'walthamforest.gov.uk/events/' in (e.get('link') or '')}
+    slugs = set()
+    for base in ('https://www.walthamforest.gov.uk/events',
+                 'https://www.walthamforest.gov.uk/children-young-people-and-families/family-activities-and-events'):
+        for p in range(0, 12):
+            url = f'{base}?page={p}' if p else base
+            status, final, html, how = fetch(url, need_browser=True)   # the listing is drawn by JavaScript
+            if status != 200:
+                print(f'  listing {url}: {status} via {how}')
+                break
+            got = set(re.findall(r'href=["\'](?:https?://(?:www\.)?walthamforest\.gov\.uk)?(/events/[a-z0-9][a-z0-9\-]{3,})', html))
+            if p == 0:
+                print(f'  listing {url}: {status} via {how}, {len(html)} bytes, {len(got)} event links;',
+                      page_text(html)[:300].replace('\n', ' | '))
+            if not got - slugs and p:
+                break
+            slugs |= got
+    print(f'Council links found on the event pages we read: {len(council_links)}')
+    slugs |= council_links
+    seen = load('state/council_seen.json', {})
+    todo = [s for s in sorted(slugs) if 'https://www.walthamforest.gov.uk' + s not in known and s not in seen]
+    print(f'Council listing: {len(slugs)} event pages, {len(todo)} not seen before')
+    kid = re.compile(r'\b(baby|babies|toddler|under ?[1-8]s?|0 ?(?:to|-|–) ?\d|children|child|kids|family|families|'
+                     r'parents? and|years? old|months|nursery|stay and play|rhyme|story ?time|half term|holiday)\b', re.I)
+    adult = re.compile(r'\b(adults? only|18\+|over 18s|for adults|over 50s|older people|seniors|job|careers?|employment|'
+                       r'pregnan|antenatal|youth|teen|young people aged 1[1-9]|aged 1[3-9]|clinic|vaccination|childminder|'
+                       r'violence|vawg|coffee and chat|volunteer|biodiversity|drop[- ]in for adults|support group|invitation only)\b', re.I)
+    for s in todo[:40]:
+        url = 'https://www.walthamforest.gov.uk' + s
+        status, final, html, how = fetch(url)
+        if status != 200:
             continue
+        f = council_fields(html)
+        text = page_text(html)
+        pcs = set(re.findall(r'\b(E1[01]|E17|E4)\s?\d[A-Z]{2}\b', text))
+        is_kid = bool(kid.search(f.get('title', '') + ' ' + text[:3000])) and \
+            not adult.search(f.get('title', '') + ' ' + (f.get('suitable for') or '') + ' ' + (f.get('cost') or ''))
+        tl = (f.get('title') or '').lower()
+        if any(n and n in tl for names in known_names.values() for n in names):
+            is_kid = False   # an event we already list under another link
+        in_area = bool(pcs & set(OUR_AREAS)) or not re.search(r'\b[A-Z]{1,2}\d{1,2}\s?\d[A-Z]{2}\b', text)
+        fut = future(dates_in(text))
+        seen[s] = {'first': TODAY.isoformat(), 'kids': is_kid, 'area': in_area, 'title': f.get('title', '')[:120]}
+        if is_kid and in_area and fut:
+            when = f.get('event date') or f.get('date') or ''
+            flag('new council', url, f.get('title', s), title=f.get('title', ''), when=when[:120],
+                 often=(f.get('how often') or '')[:80], suitable=(f.get('suitable for') or '')[:80],
+                 where=(f.get('location') or f.get('venue') or f.get('address') or '')[:120], cost=(f.get('cost') or '')[:60])
+    save('state/council_seen.json', seen)
 
-        for record in matching:
-            rec_id = record['id']
-            fields = record.get('fields', {})
-            rec_name = fields.get('Event Name', '') or fields.get('event_name', page_name)
-            changes = detect_changes(fields, fetched)
 
-            if changes:
-                print(f"  ⚠️  CHANGES for '{rec_name}':")
-                for field, diff in changes.items():
-                    print(f"       {field}: '{diff['from']}' → '{diff['to']}'")
-                results['changed'].append({
-                    'record_id': rec_id,
-                    'name': rec_name,
-                    'url': url,
-                    'changes': changes
-                })
+# ---------------------------------------------------------------- report
+def write_report(n_pages, n_sources, n_events, skipped):
+    day = TODAY.strftime('%a %d %b %Y')
+    groups = [
+        ('dead', 'Pages that seem to have gone'),
+        ('dead source', 'Source pages that seem to have gone'),
+        ('changed', 'Changes to events we list'),
+        ('check', 'Worth a look'),
+        ('new council', 'New council events for children'),
+        ('possibly new', 'Possibly new events on source pages'),
+        ('blocked', "Pages the scraper couldn't read"),
+    ]
+    out = [f'# Scraper report – {day}', '',
+           f'Checked {n_pages} pages ({n_sources} source pages, {n_events} event pages). '
+           f'**{len(findings)} new thing(s) to look at.** Each item is reported once. '
+           'Nothing here is live: ask Claude to "check the scraper report" and it will turn these into review cards.', '']
+    for kind, title in groups:
+        items = [f for f in findings if f['kind'] == kind]
+        if not items:
+            continue
+        out += [f'## {title} ({len(items)})', '']
+        for f in items:
+            if kind == 'possibly new':
+                tag = ' (first look at this page)' if f.get('first_look') else ''
+                out.append(f"### {f['source']}{tag}\n{f['url']}\n")
+                out += [f'- {l}' for l in f['lines']]
+                if f.get('more'):
+                    out.append(f"- …and {f['more']} more")
+                out.append('')
+            elif kind == 'new council':
+                bits = ' · '.join(x for x in (f.get('when'), f.get('often'), f.get('suitable'), f.get('where'), f.get('cost')) if x)
+                out.append(f"- **{f['title']}** – {bits} – {f['url']}")
             else:
-                print(f"  ✓ OK: {rec_name}")
-                results['ok'].append(rec_name)
+                who = f.get('event') or f.get('source') or ''
+                out.append(f"- **{who}**: {f['detail']} – {f['url']}")
+        out.append('')
+    if skipped:
+        out += ['## Not checked automatically', ''] + [f'- {s}' for s in skipped] + ['']
+    out.append(f'_Airtable reads this run: {api_calls}._')
+    os.makedirs(os.path.join(STATE, 'reports'), exist_ok=True)
+    name = f'reports/{TODAY.isoformat()}' + ('-test' if TEST else '')
+    with open(os.path.join(STATE, name + '.md'), 'w', encoding='utf-8') as fh:
+        fh.write('\n'.join(out))
+    save(name + '.json', findings)
+    return name + '.md', '\n'.join(out)
 
-    # ── Third-party monitors ──
-    print("\n── Third-party monitors ──")
-    for monitor in THIRD_PARTY_MONITORS:
-        scrape_third_party(monitor, airtable_records, results)
-        time.sleep(1)
 
-    # ── WF Council discovery: find event pages not yet tracked ──
-    print("\n── WF Council event discovery ──")
-    new_wf_urls = discover_new_wf_events(WF_URLS, airtable_records)
-    if new_wf_urls:
-        print(f"\n  🔍 Found {len(new_wf_urls)} WF Council URL(s) not yet tracked:")
-        for url in new_wf_urls:
-            print(f"     {url}")
-        results['new_wf_urls'] = new_wf_urls
-    else:
-        print("  ✓ No new WF Council event URLs found")
+def write_notification(report_path):
+    tmp = os.environ.get('RUNNER_TEMP') or '/tmp'
+    for fn in ('notify.md', 'notify_title.txt'):
+        try:
+            os.remove(os.path.join(tmp, fn))
+        except FileNotFoundError:
+            pass
+    if not findings:
+        return
+    counts = {}
+    for f in findings:
+        counts[f['kind']] = counts.get(f['kind'], 0) + 1
+    words = {'dead': 'gone', 'dead source': 'source gone', 'changed': 'changed', 'check': 'worth a look',
+             'new council': 'new council', 'possibly new': 'possibly new', 'blocked': "couldn't read"}
+    summary = ', '.join(f'{n} {words.get(k, k)}' for k, n in counts.items())
+    title = ('[TEST] ' if TEST else '') + f'Scraper: {len(findings)} to check ({TODAY.strftime("%a %d %b")})'
+    link = f'{REPO_URL}/blob/scraper-state/{report_path}'
+    body = '\n'.join([
+        f'@emmamiller20 the daily check found **{summary}**.', '',
+        f'**Read the report:** {link}', '',
+        'Nothing has changed on the website or in Airtable. Next step: tell Claude "check the scraper report" – '
+        "it'll turn these into review cards for you to approve. You can close this issue when that's done.",
+    ] + (['', '_This is a test run._'] if TEST else []))
+    with open(os.path.join(tmp, 'notify.md'), 'w', encoding='utf-8') as f:
+        f.write(body)
+    with open(os.path.join(tmp, 'notify_title.txt'), 'w', encoding='utf-8') as f:
+        f.write(title)
 
-    # ── Summary ──
-    print("\n" + "=" * 60)
-    print("SUMMARY")
-    print(f"  ✓ No changes:              {len(results['ok'])}")
-    print(f"  ⚠️  Changes found:           {len(results['changed'])}")
-    print(f"  ❌ Dead pages:              {len(results['dead'])}")
-    print(f"  🔍 Not in Airtable:        {len(results['not_in_db'])}")
-    print(f"  🔍 New WF URLs discovered: {len(results['new_wf_urls'])}")
-    print(f"  🆕 New third-party events: {len(results['third_party_new'])}")
-    print(f"  ⚠️  Monitor warnings:       {len(results['third_party_warnings'])}")
 
-    with open('pending_changes.json', 'w') as f:
-        json.dump(results, f, indent=2)
-    print("\nResults saved to pending_changes.json")
+# ---------------------------------------------------------------- main
+def main():
+    print(f'The Little Local scraper – {TODAY}' + (' (TEST)' if TEST else ''))
+    sources = airtable(SOURCES_TABLE)
+    if sources:
+        print('Sources columns:', sorted({k for s in sources for k in s}))
+    events = airtable(EVENTS_TABLE, ['id', 'event_name', 'venue_name', 'status', 'link', 'start_time', 'end_time',
+                                     'recurrence_detail', 'frequency', 'next_date', 'term_time', 'cost'])
+    print(f'{len(sources)} sources, {len(events)} events ({api_calls} Airtable reads)')
 
-    if results['changed']:
-        print("\n⚠️  REVIEW REQUIRED — changes detected but NOT pushed to Airtable.")
-        print("Review pending_changes.json and run apply_changes.py to approve.")
-        exit(2)
-    elif results['dead']:
-        print("\n❌ Dead pages found — please check the URLs above.")
-        exit(1)
-    elif results['new_wf_urls']:
-        print("\n🔍 New WF Council event URLs found — review pending_changes.json.")
-        exit(2)
-    elif results['third_party_new']:
-        print("\n🆕 Possibly new third-party events found — review pending_changes.json.")
-        exit(2)
-    else:
-        print("\n✅ All good — no changes detected.")
-        exit(0)
+    live = [e for e in events if (e.get('status') or '').lower() == 'live' and (e.get('link') or '').startswith('http')]
+    by_link = {}
+    for e in live:
+        by_link.setdefault(e['link'].strip(), []).append(e)
+    known_names = {}
+    for e in events:
+        if (e.get('link') or '').startswith('http'):
+            n = (e.get('event_name') or '').lower()
+            n = re.split(r'[–(:|]', n)[0].strip()[:30]
+            if len(n) > 6:
+                known_names.setdefault(host(e['link']), set()).add(n)
+
+    # 1. event pages we list
+    todo = []
+    for url, rows in by_link.items():
+        if any(h in host(url) for h in SKIP_HOSTS):
+            continue
+        council = 'walthamforest.gov.uk/events/' in url
+        soon = any(re.match(r'\d{4}-\d\d-\d\d$', r.get('next_date', '')) and
+                   0 <= (dt.date.fromisoformat(r['next_date']) - TODAY).days <= 10 for r in rows)
+        one_off = any((r.get('frequency') or '').lower().startswith('one') for r in rows)
+        every = 1 if (council or soon) else (3 if one_off else 7)
+        if due(url, every) or (council and os.environ.get('RECHECK_COUNCIL')):
+            todo.append((url, rows, every))
+    # 2. source pages
+    src_todo, skipped = [], []
+    source_urls = set()
+    for s in sources:
+        url = (s.get('url') or '').strip()
+        if not url.startswith('http') or url in source_urls or any(h in host(url) for h in SKIP_HOSTS):
+            continue
+        source_urls.add(url)
+        diff = (s.get('scrape_difficulty') or '').lower()
+        if diff.startswith('hard') or 'walthamforest.gov.uk/events' == url.rstrip('/').split('://')[-1].removeprefix('www.'):
+            if diff.startswith('hard'):
+                skipped.append(f"{s.get('source_name') or url} – {s.get('scrape_difficulty')} ({url})")
+            continue
+        every = days_for(s.get('check_every'))
+        if due(url, every):
+            src_todo.append(s)
+    print(f'Due today: {len(todo)} event pages, {len(src_todo)} source pages')
+
+    n_ev = n_src = 0
+    for url, rows, every in todo:
+        if time.time() - START > MAX_MINUTES * 60:
+            print('Out of time – the rest wait for tomorrow')
+            break
+        print('event ', url)
+        check_event_page(url, rows, every)
+        n_ev += 1
+    for s in src_todo:
+        if time.time() - START > MAX_MINUTES * 60:
+            print('Out of time – the rest wait for tomorrow')
+            break
+        print('source', s['url'])
+        check_source(s, events, known_names)
+        n_src += 1
+    # a source page that is also an event's own page gets the event checks too (no second visit)
+    done = {u for u, _, _ in todo}
+    for s in src_todo:
+        u = s['url'].strip()
+        if u in by_link and u not in done and u in page_cache:
+            check_event_page(u, by_link[u], 7)
+    if time.time() - START < MAX_MINUTES * 60:
+        discover_council(events, known_names)
+
+    # forget reports about things that have been quiet for 60 days, so they can be reported again
+    for fp in [k for k, v in reported.items() if fp_old(v)]:
+        del reported[fp]
+    if browser:
+        browser.close()
+    report_path, text = write_report(n_ev + n_src, n_src, n_ev, skipped)
+    save('state/checked.json', checked)
+    save(REPORTED_FILE, reported)
+    try:
+        os.remove(os.path.join(STATE, 'state/reported.json'))   # old name, written only by test runs
+    except FileNotFoundError:
+        pass
+    save('state/photos.json', photos)
+    write_notification(report_path)
+    print('\n' + text)
+
+
+def fp_old(v):
+    try:
+        return (TODAY - dt.date.fromisoformat(v.get('last', v.get('first')))).days > 60
+    except Exception:
+        return False
 
 
 if __name__ == '__main__':
