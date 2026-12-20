@@ -154,8 +154,8 @@ DESC = 'Calendar of kids events, baby classes, stay-and-play sessions and family
 HOL_FROM, HOL_TO = dt.date(2026, 12, 20), dt.date(2027, 1, 4)
 def holiday_banner():
     if not (HOL_FROM <= TODAY <= HOL_TO): return ''
-    return ('<div class="wrap"><div class="hol" id="hol" role="note"><p><strong>School holidays:</strong> lots of groups pause or change times over '
-            'Christmas and New Year. Please check with the organiser before you go.</p>'
+    return ('<div class="wrap"><div class="hol" id="hol" role="note"><p>It\u2019s school holidays - <strong>double check</strong> with the organisers before heading out. '
+            'And enjoy this festive season \U0001F384\u2728\U0001F385</p>'
             f'<button type="button" class="hol-x" aria-label="Dismiss this notice" data-until="{HOL_TO.isoformat()}">&times;</button></div></div>')
 
 def static_list(view, h1, intro):
