@@ -385,7 +385,13 @@ def check_event_page(url, rows, every=1):
     if council:
         f = council_fields(html)
         when = f.get('time') or f.get('event date') or f.get('date') or f.get('dates') or ''
-        times = re.findall(r'\d{1,2}(?::\d{2})?\s*(?:am|pm)', when, re.I)
+        ended = re.match(r'(?i)\s*ended\b', f.get('event date') or '') or re.search(r'(?i)\bended\b', f.get('status') or '')
+        pair = re.search(r'(\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm))\s*(?:to|-|–)\s*(\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm))', when, re.I)
+        times = [pair.group(1), pair.group(2)] if pair and not ended else []
+        if ended:
+            for r in rows:
+                flag('check', url, f"Council page says: \"{(f.get('event date') or f.get('status'))[:80]}\" – it may come back with a new page",
+                     key_extra=f"{r.get('id')}|ended", event=label(r), row=r.get('id'))
         often = (f.get('how often') or '') + ' ' + (f.get('event date') or '')
         cost = f.get('cost') or f.get('price') or ''
         for r in rows:
@@ -411,7 +417,7 @@ def check_event_page(url, rows, every=1):
                     flag('changed', url, f"Cost on the council page: \"{cost[:80]}\"; we have \"{r.get('cost')}\"",
                          key_extra=f"{r.get('id')}|cost|{page_free}", event=label(r), row=r.get('id'), field='cost')
             st_txt = (f.get('status') or '').lower()
-            if any(w in st_txt for w in ('cancel', 'finished', 'ended', 'postponed')):
+            if any(w in st_txt for w in ('cancel', 'finished', 'postponed')):
                 flag('check', url, f"Council page status: {f.get('status')}", key_extra=f"{r.get('id')}|status|{st_txt}",
                      event=label(r), row=r.get('id'))
             if re.search(r'term[- ]time only', low) and not (r.get('term_time', '') or '').upper().startswith('YES'):
@@ -516,6 +522,7 @@ def discover_council(events):
             url = f'{base}?page={p}' if p else base
             status, final, html, how = fetch(url, need_browser=True)   # the listing is drawn by JavaScript
             if status != 200:
+                print(f'  listing {url}: {status} via {how}')
                 break
             got = set(re.findall(r'href=["\'](?:https?://(?:www\.)?walthamforest\.gov\.uk)?(/events/[a-z0-9][a-z0-9\-]{3,})', html))
             if p == 0:
