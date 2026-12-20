@@ -64,6 +64,16 @@ rows = [r for r in rows if str(g(r, 'id')) not in HIDDEN]
 def d(s):
     try: return dt.date.fromisoformat(s[:10])
     except Exception: return None
+# Closed dates for regular sessions (e.g. a Christmas break): site/closures.json maps our event id to
+# date ranges ["YYYY-MM-DD", "YYYY-MM-DD"]. Approved by Emma's Merge like any change; past ranges do nothing.
+try:
+    with open(os.path.join(os.path.dirname(__file__), 'closures.json'), encoding='utf-8') as _fh:
+        CLOSED = {str(k): [(dt.date.fromisoformat(a), dt.date.fromisoformat(b)) for a, b in v['closed']]
+                  for k, v in json.load(_fh).items() if not k.startswith('_')}
+except FileNotFoundError:
+    CLOSED = {}
+
+
 def occurrences(r):
     nd, ex = d(g(r, 'next_date')), d(g(r, 'expiry_date'))
     freq, rec, term = g(r, 'frequency').lower(), g(r, 'recurrence_detail'), 'yes' in g(r, 'term_time').lower()
@@ -83,8 +93,10 @@ def occurrences(r):
     if not wds:
         return [start + dt.timedelta(days=i) for i in range((end - start).days + 1)] if one_off and ex else [nd]
     out, cur = [], start
+    shut = CLOSED.get(g(r, 'id'), [])
     while cur <= end:
-        if cur.weekday() in wds and cur not in BANK and not (term and inhol(cur)): out.append(cur)
+        if cur.weekday() in wds and cur not in BANK and not (term and inhol(cur)) \
+                and not any(a <= cur <= b for a, b in shut): out.append(cur)
         cur += dt.timedelta(days=1)
     return out or [nd]
 
