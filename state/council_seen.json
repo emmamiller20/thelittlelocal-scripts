@@ -1,1 +1,68 @@
-{}
+{
+ "/events/biodiversity-action-team": {
+  "area": true,
+  "first": "2026-12-20",
+  "kids": true,
+  "title": "Biodiversity Action Team"
+ },
+ "/events/child-health-clinic-best-start-family-hub-queens-road": {
+  "area": true,
+  "first": "2026-12-20",
+  "kids": true,
+  "title": "Child Health Clinic at Best Start Family Hub: Queens Road"
+ },
+ "/events/childminder-drop-walthamstow": {
+  "area": true,
+  "first": "2026-12-20",
+  "kids": true,
+  "title": "Childminder drop in, Walthamstow"
+ },
+ "/events/community-coffee-and-chat-leytonstone-library": {
+  "area": true,
+  "first": "2026-12-20",
+  "kids": true,
+  "title": "Community coffee and chat at Leytonstone library"
+ },
+ "/events/flourish-post-natal-support-group-best-start-family-hub-chingford": {
+  "area": true,
+  "first": "2026-12-20",
+  "kids": true,
+  "title": "Flourish (post-natal support group) at Best Start Family Hub: Chingford"
+ },
+ "/events/flourish-post-natal-support-group-lloyd-park-centre": {
+  "area": true,
+  "first": "2026-12-20",
+  "kids": true,
+  "title": "Flourish (post-natal support group), at The Lloyd Park Centre"
+ },
+ "/events/homerton-vaccination-clinic-drop-best-start-family-hub-queens-road": {
+  "area": true,
+  "first": "2026-12-20",
+  "kids": true,
+  "title": "Homerton Vaccination Clinic Drop-in at Best Start Family Hub: Queens Road"
+ },
+ "/events/langthorne-winter-craft-and-create": {
+  "area": true,
+  "first": "2026-12-20",
+  "kids": true,
+  "title": "Langthorne Winter Craft and Create"
+ },
+ "/events/stay-and-play-barclay-primary-school-peterborough-road": {
+  "area": true,
+  "first": "2026-12-20",
+  "kids": true,
+  "title": "Stay and Play at Barclay Primary School: Peterborough Road"
+ },
+ "/events/violence-against-women-and-girls-vawg-drop-queens-road": {
+  "area": true,
+  "first": "2026-12-20",
+  "kids": true,
+  "title": "Violence against women and girls (VAWG) drop-in, Queens Road"
+ },
+ "/events/we-are-friends-walthamstow-library": {
+  "area": true,
+  "first": "2026-12-20",
+  "kids": true,
+  "title": "We Are Friends at Walthamstow Library"
+ }
+}
