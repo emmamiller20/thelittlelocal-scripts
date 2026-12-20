@@ -1,144 +1,466 @@
 [
  {
-  "detail": "Page not found (404) on two checks in a row",
-  "event": "Christmas on the Square (#373)",
-  "kind": "dead",
-  "row": "373",
-  "url": "https://www.walthamforest.gov.uk/events/christmas-square"
+  "detail": "Council page says Wednesday And Sundays; we have \"Every Saturday\"",
+  "event": "Stories and Rhymes (#391)",
+  "field": "recurrence_detail",
+  "kind": "changed",
+  "row": "391",
+  "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-walthamstow-library"
  },
  {
-  "detail": "Page not found (404) on two checks in a row",
-  "event": "Hartbeeps Baby Beeps (Sensory) (#124)",
-  "kind": "dead",
-  "row": "124",
-  "url": "https://www.hartbeeps.com/north-east-london/venues/st-marys-welcome-centre"
+  "detail": "Council page says Wednesday And Sundays; we have \"Every Thursday\"",
+  "event": "Stories and Rhymes (#389)",
+  "field": "recurrence_detail",
+  "kind": "changed",
+  "row": "389",
+  "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-walthamstow-library"
  },
  {
-  "detail": "Page not found (error: URLError) on two checks in a row",
-  "event": "Flying Sycamores: Clay Christmas Decorations (#350)",
-  "kind": "dead",
-  "row": "350",
-  "url": "https://www.goodshepherdstudios.co.uk/"
+  "detail": "Council page says Wednesday And Sundays; we have \"Every Friday\"",
+  "event": "Stories and Rhymes (#390)",
+  "field": "recurrence_detail",
+  "kind": "changed",
+  "row": "390",
+  "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-walthamstow-library"
  },
  {
-  "detail": "Page not found (error: URLError) on two checks in a row",
-  "event": "Stick & Play (#355)",
-  "kind": "dead",
-  "row": "355",
-  "url": "https://www.goodshepherdstudios.co.uk/"
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Play and Learn for Under-2s (#14)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "14",
+  "url": "https://www.walthamforest.gov.uk/events/play-and-learn-under-2s-best-start-family-hub-chingford"
  },
  {
-  "detail": "Page not found (error: URLError) on two checks in a row",
-  "event": "Magic Box: Interactive Christmas Storytelling (#353)",
-  "kind": "dead",
-  "row": "353",
-  "url": "https://www.goodshepherdstudios.co.uk/"
+  "detail": "Start time on the council page is 11:30; we have 09:30",
+  "event": "Stay and Play (#202)",
+  "field": "start_time",
+  "kind": "changed",
+  "new": "11:30",
+  "row": "202",
+  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-leytonstone-library-wednesday"
  },
  {
-  "detail": "Page not found (error: URLError) on two checks in a row",
-  "event": "Little Sing Song: Winter Warm-up (#351)",
-  "kind": "dead",
-  "row": "351",
-  "url": "https://www.goodshepherdstudios.co.uk/"
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Stay and Play (#202)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "202",
+  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-leytonstone-library-wednesday"
  },
  {
-  "detail": "Page not found (error: URLError) on two checks in a row",
-  "event": "Lovely & Local Winter Makers Market (#352)",
-  "kind": "dead",
-  "row": "352",
-  "url": "https://www.goodshepherdstudios.co.uk/"
+  "detail": "Start time on the council page is 12:00; we have 11:00",
+  "event": "Dads' Stay and Play (#230)",
+  "field": "start_time",
+  "kind": "changed",
+  "new": "12:00",
+  "row": "230",
+  "url": "https://www.walthamforest.gov.uk/events/dads-stay-and-play-leyton-library"
  },
  {
-  "detail": "Page not found (404) on two checks in a row",
-  "event": "Zip Zap Christmas Special (#374)",
-  "kind": "dead",
-  "row": "374",
-  "url": "https://whatsonwalthamstow.co.uk/events/zip-zap-christmas-special/"
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Stay and Play (#229)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "229",
+  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-leyton-library-tuesday"
  },
  {
-  "detail": "Page not found (404) on two checks in a row",
-  "event": "You and Your New Baby, Stay and Play (#68)",
-  "kind": "dead",
-  "row": "68",
-  "url": "https://www.walthamforest.gov.uk/children-young-people-and-families"
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Stay and play at Wood Street Library (Thursday) (#460)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "460",
+  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-wood-street-library"
  },
  {
-  "detail": "Page not found (404) on two checks in a row",
-  "event": "You and Your New Baby, Stay and Play (#67)",
-  "kind": "dead",
-  "row": "67",
-  "url": "https://www.walthamforest.gov.uk/children-young-people-and-families"
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Stay and play at Wood Street Library (Tuesday) (#459)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "459",
+  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-wood-street-library"
  },
  {
-  "detail": "Page not found (error: RemoteDisconnected) on two checks in a row",
-  "event": "Boggle Beats Music (Friday) (#452)",
-  "kind": "dead",
-  "row": "452",
-  "url": "https://bogglebeats.co.uk/boggle-beats/"
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Starting Solids Workshop at Best Start Family Hub: Walthamstow (#513)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "513",
+  "url": "https://www.walthamforest.gov.uk/events/starting-solids-workshop-best-start-family-hub-walthamstow"
  },
  {
-  "detail": "Page not found (error: RemoteDisconnected) on two checks in a row",
-  "event": "Boggle Beats Music (Monday) (#208)",
-  "kind": "dead",
-  "row": "208",
-  "url": "https://bogglebeats.co.uk/boggle-beats/"
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Stay and Play at Lea Bridge Library (#457)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "457",
+  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-lea-bridge-library"
  },
  {
-  "detail": "Page not found (404) on two checks in a row",
-  "event": "Wood Street Wonderland Festive Market (#157)",
-  "kind": "dead",
-  "row": "157",
-  "url": "https://whatsonwalthamstow.co.uk/events/wood-street-wonderland-festive-market/"
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Stay and Play (#45)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "45",
+  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-higham-hill-library"
  },
  {
-  "detail": "Page not found (404) on two checks in a row",
-  "event": "Postnatal Yoga with Baby (#131)",
-  "kind": "dead",
-  "row": "131",
-  "url": "https://www.thisisyonder.com/studiobooking"
+  "detail": "Start time on the council page is 10:15; we have 08:45",
+  "event": "Stay and Play (#227)",
+  "field": "start_time",
+  "kind": "changed",
+  "new": "10:15",
+  "row": "227",
+  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-parkside-primary-school"
  },
  {
-  "detail": "Page not found (error: RemoteDisconnected) on two checks in a row",
-  "event": "Bach to Baby: The New Year Swing (#146)",
-  "kind": "dead",
-  "row": "146",
-  "url": "https://www.bachtobaby.com/walthamstow-music-concerts-for-baby-and-family"
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Stay and Play (#226)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "226",
+  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-chingford-library-thursday"
  },
  {
-  "detail": "Page not found (404) on two checks in a row",
-  "event": "Starting Solids Workshop at Best Start Family Hub: Chingford (#512)",
-  "kind": "dead",
-  "row": "512",
-  "url": "https://www.walthamforest.gov.uk/events/starting-solids-workshop-best-start-family-hub-chingford"
+  "detail": "End time on the council page is 14:00; we have 13:00",
+  "event": "Lloyd Park Volunteer Gardening (#289)",
+  "field": "end_time",
+  "kind": "changed",
+  "new": "14:00",
+  "row": "289",
+  "url": "https://www.walthamforest.gov.uk/events/lloyd-park-volunteer-gardening"
  },
  {
-  "detail": "Source page not found (404) on two checks in a row",
-  "kind": "dead source",
-  "source": "Hartbeeps North East London",
-  "url": "https://www.hartbeeps.com/north-east-london"
+  "detail": "Cost on the council page: \"Find out more about Lloyd Park\"; we have \"Free\"",
+  "event": "Lloyd Park Volunteer Gardening (#289)",
+  "field": "cost",
+  "kind": "changed",
+  "row": "289",
+  "url": "https://www.walthamforest.gov.uk/events/lloyd-park-volunteer-gardening"
  },
  {
-  "detail": "Source page not found (error: RemoteDisconnected) on two checks in a row",
-  "kind": "dead source",
-  "source": "Bach to Baby – Walthamstow",
-  "url": "https://www.bachtobaby.com/walthamstow-music-concerts-for-baby-and-family"
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "HENRY Infant Feeding Group (#138)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "138",
+  "url": "https://www.walthamforest.gov.uk/events/henry-infant-feeding-group-queens-road"
  },
  {
-  "detail": "Source page not found (404) on two checks in a row",
-  "kind": "dead source",
-  "source": "All Saints Highams Park",
-  "url": "https://www.allsaintshp.org.uk/events"
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Baby feeding group at Walthamstow Library (#506)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "506",
+  "url": "https://www.walthamforest.gov.uk/events/baby-feeding-group-walthamstow-library"
  },
  {
-  "detail": "Source page not found (error: URLError) on two checks in a row",
-  "kind": "dead source",
-  "source": "Good Shepherd Studios",
-  "url": "https://www.goodshepherdstudios.co.uk/"
+  "detail": "Start time on the council page is 15:00; we have 14:00",
+  "event": "Dads' Stay and Play (#232)",
+  "field": "start_time",
+  "kind": "changed",
+  "new": "15:00",
+  "row": "232",
+  "url": "https://www.walthamforest.gov.uk/events/dads-stay-and-play-leytonstone-library"
  },
  {
-  "detail": "Source page not found (404) on two checks in a row",
-  "kind": "dead source",
-  "source": "Yonder (studio booking)",
-  "url": "https://www.thisisyonder.com/studiobooking"
+  "detail": "Start time on the council page is 17:00; we have 16:30",
+  "event": "Story Time at Leytonstone Library (Monday) (#494)",
+  "field": "start_time",
+  "kind": "changed",
+  "new": "17:00",
+  "row": "494",
+  "url": "https://www.walthamforest.gov.uk/events/story-time-leytonstone-library"
+ },
+ {
+  "detail": "Start time on the council page is 17:00; we have 16:30",
+  "event": "Story Time at Leytonstone Library (Friday) (#496)",
+  "field": "start_time",
+  "kind": "changed",
+  "new": "17:00",
+  "row": "496",
+  "url": "https://www.walthamforest.gov.uk/events/story-time-leytonstone-library"
+ },
+ {
+  "detail": "Start time on the council page is 17:00; we have 16:30",
+  "event": "Story Time at Leytonstone Library (Wednesday) (#495)",
+  "field": "start_time",
+  "kind": "changed",
+  "new": "17:00",
+  "row": "495",
+  "url": "https://www.walthamforest.gov.uk/events/story-time-leytonstone-library"
+ },
+ {
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "HENRY Infant Feeding Group Drop-in at Wood Street Library (#508)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "508",
+  "url": "https://www.walthamforest.gov.uk/events/henry-infant-feeding-group-drop-wood-street-library"
+ },
+ {
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "SEND Lego Club (#100)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "100",
+  "url": "https://www.walthamforest.gov.uk/events/send-lego-club-best-start-family-hub-queens-road"
+ },
+ {
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Stay and Play (#225)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "225",
+  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-chingford-library-tuesday"
+ },
+ {
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Books and Craft at Lea Bridge Library (#486)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "486",
+  "url": "https://www.walthamforest.gov.uk/events/books-and-craft-lea-bridge-library"
+ },
+ {
+  "detail": "Start time on the council page is 12:00; we have 10:00",
+  "event": "Dads' Coffee Morning Stay and Play (#92)",
+  "field": "start_time",
+  "kind": "changed",
+  "new": "12:00",
+  "row": "92",
+  "url": "https://www.walthamforest.gov.uk/events/dads-coffee-morning-stay-and-play-lea-bridge-library"
+ },
+ {
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "HENRY Infant Feeding Group Drop-in at Best start Family Hub: Walthamstow (#507)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "507",
+  "url": "https://www.walthamforest.gov.uk/events/henry-infant-feeding-group-drop-best-start-family-hub-walthamstow"
+ },
+ {
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Grandparents Group (#228)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "228",
+  "url": "https://www.walthamforest.gov.uk/events/grandparents-group-best-start-family-hub-chingford"
+ },
+ {
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Dads' Club at Best Start Family Hub: Leytonstone (#500)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "500",
+  "url": "https://www.walthamforest.gov.uk/events/dads-club-best-start-family-hub-leytonstone"
+ },
+ {
+  "detail": "Start time on the council page is 13:00; we have 12:00",
+  "event": "Kids Crafts at Leyton Library: Saturday (#477)",
+  "field": "start_time",
+  "kind": "changed",
+  "new": "13:00",
+  "row": "477",
+  "url": "https://www.walthamforest.gov.uk/events/kids-crafts-leyton-library-saturday"
+ },
+ {
+  "detail": "Start time on the council page is 14:30; we have 13:30",
+  "event": "Baby Massage Course (#72)",
+  "field": "start_time",
+  "kind": "changed",
+  "new": "14:30",
+  "row": "72",
+  "url": "https://www.walthamforest.gov.uk/events/baby-massage-best-start-family-hub-leytonstone"
+ },
+ {
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Baby Massage Course (#72)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "72",
+  "url": "https://www.walthamforest.gov.uk/events/baby-massage-best-start-family-hub-leytonstone"
+ },
+ {
+  "detail": "Start time on the council page is 17:00; we have 16:00",
+  "event": "Kids knitting club at Wood Street library (#488)",
+  "field": "start_time",
+  "kind": "changed",
+  "new": "17:00",
+  "row": "488",
+  "url": "https://www.walthamforest.gov.uk/events/kids-knitting-club-wood-street-library"
+ },
+ {
+  "detail": "Start time on the council page is 16:00; we have 14:00",
+  "event": "Kids Crafts at Wood Street library: Saturday (#481)",
+  "field": "start_time",
+  "kind": "changed",
+  "new": "16:00",
+  "row": "481",
+  "url": "https://www.walthamforest.gov.uk/events/kids-crafts-wood-street-library-saturday"
+ },
+ {
+  "detail": "Start time on the council page is 14:30; we have 13:30",
+  "event": "Kids Crafts at Lea Bridge Library: Saturday (#475)",
+  "field": "start_time",
+  "kind": "changed",
+  "new": "14:30",
+  "row": "475",
+  "url": "https://www.walthamforest.gov.uk/events/kids-crafts-lea-bridge-library-saturday"
+ },
+ {
+  "detail": "Start time on the council page is 16:30; we have 15:30",
+  "event": "Kids' Crafts Club (#99)",
+  "field": "start_time",
+  "kind": "changed",
+  "new": "16:30",
+  "row": "99",
+  "url": "https://www.walthamforest.gov.uk/events/kids-crafts-leytonstone-library-monday-and-wednesday-afternoon"
+ },
+ {
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Stay and play at Greenleaf Primary School (#464)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "464",
+  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-greenleaf-primary-school"
+ },
+ {
+  "detail": "Start time on the council page is 11:30; we have 11:00",
+  "event": "Stories and Rhymes (#15)",
+  "field": "start_time",
+  "kind": "changed",
+  "new": "11:30",
+  "row": "15",
+  "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-leytonstone-library"
+ },
+ {
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Stay and Play (#186)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "186",
+  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-leyton-library-monday-and-friday"
+ },
+ {
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Dads' Club (#84)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "84",
+  "url": "https://www.walthamforest.gov.uk/events/dads-club-chingford"
+ },
+ {
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "You and Your New Baby, Stay and Play (#69)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "69",
+  "url": "https://www.walthamforest.gov.uk/events/you-and-your-new-baby-stay-and-play-leyton-sports-ground"
+ },
+ {
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Outdoor Dads' Club at Grow Wild (#26)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "26",
+  "url": "https://www.walthamforest.gov.uk/events/outdoor-dads-club-grow-wild"
+ },
+ {
+  "detail": "Start time on the council page is 16:00; we have 14:00",
+  "event": "Family Festive Fun Day (#408)",
+  "field": "start_time",
+  "kind": "changed",
+  "new": "16:00",
+  "row": "408",
+  "url": "https://www.walthamforest.gov.uk/events/family-festive-fun-day"
+ },
+ {
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Family Festive Fun Day (#408)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "408",
+  "url": "https://www.walthamforest.gov.uk/events/family-festive-fun-day"
+ },
+ {
+  "detail": "Start time on the council page is 15:00; we have 13:00",
+  "event": "Kids film club at Wood Street library (#493)",
+  "field": "start_time",
+  "kind": "changed",
+  "new": "15:00",
+  "row": "493",
+  "url": "https://www.walthamforest.gov.uk/events/kids-film-club-wood-street-library"
+ },
+ {
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Infant Feeding Group (#137)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "137",
+  "url": "https://www.walthamforest.gov.uk/events/infant-feeding-group-session-best-start-family-hub-leytonstone"
+ },
+ {
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Play and Learn (0–4) (#236)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "236",
+  "url": "https://www.walthamforest.gov.uk/events/play-and-learn-0-4-best-start-family-hub-leytonstone"
+ },
+ {
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Play and Learn (0–4) (#12)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "12",
+  "url": "https://www.walthamforest.gov.uk/events/play-and-learn-0-4-years-chingford-family-hub"
+ },
+ {
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "HENRY Infant Feeding Café (#136)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "136",
+  "url": "https://www.walthamforest.gov.uk/events/henry-infant-feeding-cafe-women-only-chingford-family-hub"
+ },
+ {
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Kids Film Club (#204)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "204",
+  "url": "https://www.walthamforest.gov.uk/events/leytonstone-library-kids-film-club"
  }
 ]
