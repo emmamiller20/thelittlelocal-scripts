@@ -363,6 +363,10 @@ def is_dead(url, status, final):
     return dead_counted[url]
 
 
+council_links = set()   # other council events linked from the pages we read ("More events filed under…")
+SLUG_RE = re.compile(r'href=["\'](?:https?://(?:www\.)?walthamforest\.gov\.uk)?(/events/[a-z0-9][a-z0-9\-]{3,})["\'?#]')
+
+
 def check_event_page(url, rows, every=1):
     council = 'walthamforest.gov.uk/events/' in url
     need_browser = any(h in host(url) for h in BROWSER_HOSTS)
@@ -379,6 +383,8 @@ def check_event_page(url, rows, every=1):
         flag('blocked', host(url), f'This site turns away automated visits ({status}); its pages need checking by hand',
              key_extra=host(url), event=host(url))
         return
+    if council:
+        council_links.update(SLUG_RE.findall(html))
     text = page_text(council_main(html) if council else html)
     low = text.lower()
 
@@ -531,6 +537,8 @@ def discover_council(events):
             if not got - slugs and p:
                 break
             slugs |= got
+    print(f'Council links found on the event pages we read: {len(council_links)}')
+    slugs |= council_links
     seen = load('state/council_seen.json', {})
     todo = [s for s in sorted(slugs) if 'https://www.walthamforest.gov.uk' + s not in known and s not in seen]
     print(f'Council listing: {len(slugs)} event pages, {len(todo)} not seen before')
@@ -623,7 +631,7 @@ def write_notification(report_path):
     title = ('[TEST] ' if TEST else '') + f'Scraper: {len(findings)} to check ({TODAY.strftime("%a %d %b")})'
     link = f'{REPO_URL}/blob/scraper-state/{report_path}'
     body = '\n'.join([
-        f'The daily check found **{summary}**.', '',
+        f'@emmamiller20 the daily check found **{summary}**.', '',
         f'**Read the report:** {link}', '',
         'Nothing has changed on the website or in Airtable. Next step: tell Claude "check the scraper report" – '
         "it'll turn these into review cards for you to approve. You can close this issue when that's done.",

@@ -13,6 +13,8 @@ on:
         description: 'Test run (the notification is marked TEST)'
         type: boolean
         default: false
+  push:
+    branches: [scraper-upgrade]   # TEMPORARY test trigger - removed again before merging
 
 permissions:
   contents: write   # to save the scraper's memory on the scraper-state branch (never main)
@@ -52,7 +54,7 @@ jobs:
         env:
           AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
           STATE_DIR: memory
-          TEST: ${{ inputs.test }}
+          TEST: ${{ github.event_name == 'push' || inputs.test }}
         run: python scraper.py
 
       - name: Save memory and report
@@ -69,4 +71,5 @@ jobs:
         run: |
           if [ ! -f "$RUNNER_TEMP/notify.md" ]; then echo "Nothing new today - no notification."; exit 0; fi
           gh label create scraper --color 0E8A16 --description 'Daily scraper findings' 2>/dev/null || true
-          gh issue create --title "$(cat "$RUNNER_TEMP/notify_title.txt")" --body-file "$RUNNER_TEMP/notify.md" --label scraper
+          # Assigned to Emma, so the GitHub app sends her a push notification
+          gh issue create --title "$(cat "$RUNNER_TEMP/notify_title.txt")" --body-file "$RUNNER_TEMP/notify.md" --label scraper --assignee emmamiller20
