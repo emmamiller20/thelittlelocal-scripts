@@ -45,6 +45,21 @@ rows = list(csv.DictReader(open(A.csv, encoding='utf-8'))) if A.csv else from_ai
 g = lambda r, k: (r.get(k) or '').strip()
 rows = [r for r in rows if g(r, 'status') == 'Live']
 
+# Council series that have ended (Emma's standing rule, 20 Dec): the daily scraper lists them in
+# state/hidden.json on the scraper-state branch; the website leaves them out. Nothing in Airtable changes.
+# site/keep_showing.json lists ids Emma wants shown anyway.
+def _ids(path):
+    try:
+        with open(path, encoding='utf-8') as fh:
+            data = json.load(fh)
+        return {str(k) for k in (data.keys() if isinstance(data, dict) else data)}
+    except (FileNotFoundError, ValueError):
+        return set()
+HIDDEN = _ids(os.environ.get('HIDDEN_FILE', 'hidden.json')) - _ids(os.path.join(os.path.dirname(__file__), 'keep_showing.json'))
+if HIDDEN:
+    print('Left out (council says ended):', ', '.join(sorted(HIDDEN, key=lambda x: int(x) if x.isdigit() else 0)))
+rows = [r for r in rows if str(g(r, 'id')) not in HIDDEN]
+
 # ---------- dates ----------
 def d(s):
     try: return dt.date.fromisoformat(s[:10])
