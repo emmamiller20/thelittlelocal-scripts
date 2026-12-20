@@ -165,7 +165,7 @@ def _fetch(url, need_browser=False):
     global browser
     if not need_browser:
         status, final, html = fetch_plain(url)
-        if status in (403, 429) or (isinstance(status, str) and status.startswith('error')) or (status == 200 and len(page_text(html)) < 200 and '<script' in html):
+        if status in (403, 405, 429) or (isinstance(status, str) and status.startswith('error')) or (status == 200 and len(page_text(html)) < 200 and '<script' in html):
             need_browser = True   # blocked or a page drawn by JavaScript: try a real browser
         else:
             return status, final, html, 'plain'
