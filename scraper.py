@@ -4,7 +4,7 @@ The Little Local - daily scraper.
 
 Reads the Airtable Sources and Events tables once per run, checks the pages that are due,
 and writes a plain-English report of anything new:
-  * pages that have gone (dead links, on two checks in a row)
+  * pages that have gone (dead links, on two different days)
   * changes to events we list (time, day, price, term time, cancelled, sold out, date moved)
   * possibly new events on source pages (new lines with a future date that has a year)
   * new council events for children in E4/E10/E11/E17
@@ -163,7 +163,7 @@ def _fetch(url, need_browser=False):
     global browser
     if not need_browser:
         status, final, html = fetch_plain(url)
-        if status in (403, 429) or (status == 200 and len(page_text(html)) < 200 and '<script' in html):
+        if status in (403, 429) or (isinstance(status, str) and status.startswith('error')) or (status == 200 and len(page_text(html)) < 200 and '<script' in html):
             need_browser = True   # blocked or a page drawn by JavaScript: try a real browser
         else:
             return status, final, html, 'plain'
@@ -250,6 +250,12 @@ def council_fields(html):
     out = {}
     for k, v in re.findall(r'(?is)<dt[^>]*>(.*?)</dt>\s*<dd[^>]*>(.*?)</dd>', html):
         out[page_text(k).strip().lower().rstrip(':')] = page_text(v).replace('\n', ' ').strip()
+    text = page_text(html)
+    for lab in ('status', 'next up', 'event date', 'how often', 'time', 'location', 'cost', 'suitable for', 'filed under'):
+        if lab not in out:
+            m = re.search(r'(?im)^' + lab + r':?\s*$\n^(.+)$', text) or re.search(r'(?im)^' + lab + r':\s*(.+)$', text)
+            if m:
+                out[lab] = m.group(1).strip()
     h1 = re.search(r'(?is)<h1[^>]*>(.*?)</h1>', html)
     out['title'] = page_text(h1.group(1)).strip() if h1 else ''
     return out
@@ -335,9 +341,12 @@ def is_dead(url, status, final):
     c = checked.setdefault(url, {})
     gone = status in (404, 410) or (isinstance(status, str) and status.startswith('error') and 'browser' not in status)
     if gone:
-        c['fails'] = c.get('fails', 0) + 1
+        days = set(c.get('fail_days', [])) | {TODAY.isoformat()}
+        c['fail_days'] = sorted(days)[-5:]
+        c['fails'] = len(days)          # failures on different days, so one bad night isn't "dead"
     else:
         c['fails'] = 0
+        c['fail_days'] = []
     dead_counted[url] = (gone, c['fails'])
     return dead_counted[url]
 
@@ -351,20 +360,21 @@ def check_event_page(url, rows, every=1):
     if gone:
         if fails >= 2:
             for r in rows:
-                flag('dead', url, f'Page not found ({status}) on two checks in a row', key_extra=r.get('id', ''),
+                flag('dead', url, f'Page not found ({status}) on two different days', key_extra=r.get('id', ''),
                      event=label(r), row=r.get('id'))
         return
     if status != 200 or not html:
-        flag('blocked', url, f'Could not read the page ({status})', event=', '.join(label(r) for r in rows))
+        flag('blocked', host(url), f'This site turns away automated visits ({status}); its pages need checking by hand',
+             key_extra=host(url), event=host(url))
         return
     text = page_text(html)
     low = text.lower()
 
     if council:
         f = council_fields(html)
-        when = f.get('event date') or f.get('date') or f.get('dates') or ''
+        when = f.get('time') or f.get('event date') or f.get('date') or f.get('dates') or ''
         times = re.findall(r'\d{1,2}(?::\d{2})?\s*(?:am|pm)', when, re.I)
-        often = (f.get('how often') or '') + ' ' + when
+        often = (f.get('how often') or '') + ' ' + (f.get('event date') or '')
         cost = f.get('cost') or f.get('price') or ''
         for r in rows:
             if times:
@@ -376,10 +386,10 @@ def check_event_page(url, rows, every=1):
                 if en and re.match(r'\d\d:\d\d', r.get('end_time', '')) and r['end_time'][:5] != en:
                     flag('changed', url, f"End time on the council page is {en}; we have {r['end_time']}",
                          key_extra=f"{r.get('id')}|end|{en}", event=label(r), row=r.get('id'), field='end_time', new=en)
-            page_day = next((d for d in DAYS if d in often.lower()), None)
+            page_days = {d for d in DAYS if d in (f.get('how often') or '').lower()}
             our_day = next((d for d in DAYS if d in (r.get('recurrence_detail', '') or '').lower()), None)
-            weekly = 'every' in often.lower()
-            if weekly and page_day and our_day and page_day != our_day:
+            page_day = ' and '.join(d for d in DAYS if d in page_days)
+            if page_days and our_day and our_day not in page_days:
                 flag('changed', url, f"Council page says {page_day.title()}s; we have \"{r.get('recurrence_detail')}\"",
                      key_extra=f"{r.get('id')}|day|{page_day}", event=label(r), row=r.get('id'), field='recurrence_detail')
             if cost:
@@ -388,7 +398,11 @@ def check_event_page(url, rows, every=1):
                 if page_free != our_free and r.get('cost'):
                     flag('changed', url, f"Cost on the council page: \"{cost[:80]}\"; we have \"{r.get('cost')}\"",
                          key_extra=f"{r.get('id')}|cost|{page_free}", event=label(r), row=r.get('id'), field='cost')
-            if 'term time only' in low and not (r.get('term_time', '') or '').upper().startswith('YES'):
+            st_txt = (f.get('status') or '').lower()
+            if any(w in st_txt for w in ('cancel', 'finished', 'ended', 'postponed')):
+                flag('check', url, f"Council page status: {f.get('status')}", key_extra=f"{r.get('id')}|status|{st_txt}",
+                     event=label(r), row=r.get('id'))
+            if re.search(r'term[- ]time only', low) and not (r.get('term_time', '') or '').upper().startswith('YES'):
                 flag('changed', url, 'Council page says term time only; we show it in the school holidays too',
                      key_extra=f"{r.get('id')}|term", event=label(r), row=r.get('id'), field='term_time', new='YES – term time only')
     else:
@@ -454,10 +468,11 @@ def check_source(src, events, known_names):
     name = src.get('source_name') or url
     if gone:
         if fails >= 2:
-            flag('dead source', url, f'Source page not found ({status}) on two checks in a row', source=name)
+            flag('dead source', url, f'Source page not found ({status}) on two different days', source=name)
         return
     if status != 200 or not html:
-        flag('blocked', url, f'Could not read the page ({status})', source=name)
+        flag('blocked', host(url), f'This site turns away automated visits ({status}); its pages need checking by hand',
+             key_extra=host(url), source=host(url))
         return
     text = page_text(html)
     now = dated_lines(text)
@@ -490,7 +505,10 @@ def discover_council(events):
             status, final, html, how = fetch(url, need_browser=True)   # the listing is drawn by JavaScript
             if status != 200:
                 break
-            got = set(re.findall(r'href="(?:https://www\.walthamforest\.gov\.uk)?(/events/[a-z0-9][a-z0-9\-]{3,})"', html))
+            got = set(re.findall(r'href=["\'](?:https?://(?:www\.)?walthamforest\.gov\.uk)?(/events/[a-z0-9][a-z0-9\-]{3,})', html))
+            if p == 0:
+                print(f'  listing {url}: {status} via {how}, {len(html)} bytes, {len(got)} event links;',
+                      page_text(html)[:300].replace('\n', ' | '))
             if not got - slugs and p:
                 break
             slugs |= got
@@ -629,7 +647,7 @@ def main():
                    0 <= (dt.date.fromisoformat(r['next_date']) - TODAY).days <= 10 for r in rows)
         one_off = any((r.get('frequency') or '').lower().startswith('one') for r in rows)
         every = 1 if (council or soon) else (3 if one_off else 7)
-        if due(url, every):
+        if due(url, every) or (council and os.environ.get('RECHECK_COUNCIL')):
             todo.append((url, rows, every))
     # 2. source pages
     src_todo, skipped = [], []

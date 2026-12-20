@@ -55,6 +55,7 @@ jobs:
           AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
           STATE_DIR: memory
           TEST: ${{ github.event_name == 'push' || inputs.test }}
+          RECHECK_COUNCIL: ${{ github.event_name == 'push' && '1' || '' }}
         run: python scraper.py
 
       - name: Save memory and report
