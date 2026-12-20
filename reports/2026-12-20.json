@@ -1,0 +1,181 @@
+[
+ {
+  "detail": "Council page says Wednesday And Sundays; we have \"Every Saturday\"",
+  "event": "Stories and Rhymes (#391)",
+  "field": "recurrence_detail",
+  "kind": "changed",
+  "row": "391",
+  "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-walthamstow-library"
+ },
+ {
+  "detail": "Council page says Wednesday And Sundays; we have \"Every Thursday\"",
+  "event": "Stories and Rhymes (#389)",
+  "field": "recurrence_detail",
+  "kind": "changed",
+  "row": "389",
+  "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-walthamstow-library"
+ },
+ {
+  "detail": "Council page says Wednesday And Sundays; we have \"Every Friday\"",
+  "event": "Stories and Rhymes (#390)",
+  "field": "recurrence_detail",
+  "kind": "changed",
+  "row": "390",
+  "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-walthamstow-library"
+ },
+ {
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Play and Learn for Under-2s (#14)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "14",
+  "url": "https://www.walthamforest.gov.uk/events/play-and-learn-under-2s-best-start-family-hub-chingford"
+ },
+ {
+  "detail": "Hidden from the website automatically – the council page says \"Ended on Wednesday 16 December 2026 at 11:30am\"",
+  "event": "Stay and Play (#202)",
+  "kind": "hidden",
+  "row": "202",
+  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-leytonstone-library-wednesday"
+ },
+ {
+  "detail": "Hidden from the website automatically – the council page says \"Ended on Saturday 19 December 2026 at 12pm\"",
+  "event": "Dads' Stay and Play (#230)",
+  "kind": "hidden",
+  "row": "230",
+  "url": "https://www.walthamforest.gov.uk/events/dads-stay-and-play-leyton-library"
+ },
+ {
+  "detail": "Hidden from the website automatically – the council page says \"Ended on Friday 11 December 2026 at 10:15am\"",
+  "event": "Stay and Play (#227)",
+  "kind": "hidden",
+  "row": "227",
+  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-parkside-primary-school"
+ },
+ {
+  "detail": "End time on the council page is 14:00; we have 13:00",
+  "event": "Lloyd Park Volunteer Gardening (#289)",
+  "field": "end_time",
+  "kind": "changed",
+  "new": "14:00",
+  "row": "289",
+  "url": "https://www.walthamforest.gov.uk/events/lloyd-park-volunteer-gardening"
+ },
+ {
+  "detail": "Council page says: \"Ended on Sunday 20 December 2026 at 3pm\" – it may come back with a new page",
+  "event": "Dads' Stay and Play (#232)",
+  "kind": "check",
+  "row": "232",
+  "url": "https://www.walthamforest.gov.uk/events/dads-stay-and-play-leytonstone-library"
+ },
+ {
+  "detail": "Hidden from the website automatically – the council page says \"Ended on Friday 18 December 2026 at 5pm\"",
+  "event": "Story Time at Leytonstone Library (Monday) (#494)",
+  "kind": "hidden",
+  "row": "494",
+  "url": "https://www.walthamforest.gov.uk/events/story-time-leytonstone-library"
+ },
+ {
+  "detail": "Hidden from the website automatically – the council page says \"Ended on Friday 18 December 2026 at 5pm\"",
+  "event": "Story Time at Leytonstone Library (Friday) (#496)",
+  "kind": "hidden",
+  "row": "496",
+  "url": "https://www.walthamforest.gov.uk/events/story-time-leytonstone-library"
+ },
+ {
+  "detail": "Hidden from the website automatically – the council page says \"Ended on Friday 18 December 2026 at 5pm\"",
+  "event": "Story Time at Leytonstone Library (Wednesday) (#495)",
+  "kind": "hidden",
+  "row": "495",
+  "url": "https://www.walthamforest.gov.uk/events/story-time-leytonstone-library"
+ },
+ {
+  "detail": "Hidden from the website automatically – the council page says \"Ended on Saturday 19 December 2026 at 12pm\"",
+  "event": "Dads' Coffee Morning Stay and Play (#92)",
+  "kind": "hidden",
+  "row": "92",
+  "url": "https://www.walthamforest.gov.uk/events/dads-coffee-morning-stay-and-play-lea-bridge-library"
+ },
+ {
+  "detail": "Hidden from the website automatically – the council page says \"Ended on Saturday 19 December 2026 at 1pm\"",
+  "event": "Kids Crafts at Leyton Library: Saturday (#477)",
+  "kind": "hidden",
+  "row": "477",
+  "url": "https://www.walthamforest.gov.uk/events/kids-crafts-leyton-library-saturday"
+ },
+ {
+  "detail": "Hidden from the website automatically – the council page says \"Ended on Monday 16 November 2026 at 2:30pm\"",
+  "event": "Baby Massage Course (#72)",
+  "kind": "hidden",
+  "row": "72",
+  "url": "https://www.walthamforest.gov.uk/events/baby-massage-best-start-family-hub-leytonstone"
+ },
+ {
+  "detail": "Hidden from the website automatically – the council page says \"Ended on Wednesday 16 December 2026 at 5pm\"",
+  "event": "Kids knitting club at Wood Street library (#488)",
+  "kind": "hidden",
+  "row": "488",
+  "url": "https://www.walthamforest.gov.uk/events/kids-knitting-club-wood-street-library"
+ },
+ {
+  "detail": "Hidden from the website automatically – the council page says \"Ended on Saturday 19 December 2026 at 4pm\"",
+  "event": "Kids Crafts at Wood Street library: Saturday (#481)",
+  "kind": "hidden",
+  "row": "481",
+  "url": "https://www.walthamforest.gov.uk/events/kids-crafts-wood-street-library-saturday"
+ },
+ {
+  "detail": "Hidden from the website automatically – the council page says \"Ended on Saturday 19 December 2026 at 2:30pm\"",
+  "event": "Kids Crafts at Lea Bridge Library: Saturday (#475)",
+  "kind": "hidden",
+  "row": "475",
+  "url": "https://www.walthamforest.gov.uk/events/kids-crafts-lea-bridge-library-saturday"
+ },
+ {
+  "detail": "Hidden from the website automatically – the council page says \"Ended on Wednesday 16 December 2026 at 4:30pm\"",
+  "event": "Kids' Crafts Club (#99)",
+  "kind": "hidden",
+  "row": "99",
+  "url": "https://www.walthamforest.gov.uk/events/kids-crafts-leytonstone-library-monday-and-wednesday-afternoon"
+ },
+ {
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Stay and play at Greenleaf Primary School (#464)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "464",
+  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-greenleaf-primary-school"
+ },
+ {
+  "detail": "Hidden from the website automatically – the council page says \"Ended on Friday 18 December 2026 at 11:30am\"",
+  "event": "Stories and Rhymes (#15)",
+  "kind": "hidden",
+  "row": "15",
+  "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-leytonstone-library"
+ },
+ {
+  "detail": "Hidden from the website automatically – the council page says \"Ended on Tuesday 15 December 2026 at 4pm\"",
+  "event": "Family Festive Fun Day (#408)",
+  "kind": "hidden",
+  "row": "408",
+  "url": "https://www.walthamforest.gov.uk/events/family-festive-fun-day"
+ },
+ {
+  "detail": "Council page says: \"Ended on Sunday 20 December 2026 at 3pm\" – it may come back with a new page",
+  "event": "Kids film club at Wood Street library (#493)",
+  "kind": "check",
+  "row": "493",
+  "url": "https://www.walthamforest.gov.uk/events/kids-film-club-wood-street-library"
+ },
+ {
+  "detail": "Council page says term time only; we show it in the school holidays too",
+  "event": "Infant Feeding Group (#137)",
+  "field": "term_time",
+  "kind": "changed",
+  "new": "YES – term time only",
+  "row": "137",
+  "url": "https://www.walthamforest.gov.uk/events/infant-feeding-group-session-best-start-family-hub-leytonstone"
+ }
+]
