@@ -150,6 +150,14 @@ def page(path, title, desc, body, extra_head='', canonical=None):
     os.makedirs(os.path.dirname(full), exist_ok=True); open(full, 'w', encoding='utf-8').write(h)
 
 DESC = 'Calendar of kids events, baby classes, stay-and-play sessions and family activities across Waltham Forest — Walthamstow, Leyton, Leytonstone and Chingford, filtered by distance, age and cost.'
+# School-holiday notice at the top of Home and What's on. Shows itself between these dates (inclusive).
+HOL_FROM, HOL_TO = dt.date(2026, 12, 20), dt.date(2027, 1, 4)
+def holiday_banner():
+    if not (HOL_FROM <= TODAY <= HOL_TO): return ''
+    return ('<div class="wrap"><div class="hol" id="hol" role="note"><p>It\u2019s school holidays - <strong>double check</strong> with the organisers before heading out. '
+            'And enjoy this festive season \U0001F384\u2728\U0001F385</p>'
+            f'<button type="button" class="hol-x" aria-label="Dismiss this notice" data-until="{HOL_TO.isoformat()}">&times;</button></div></div>')
+
 def static_list(view, h1, intro):
     """Plain-HTML list of the next 7 days, so crawlers and AI tools that don't run JavaScript still see real events.
     app.js replaces everything inside #app as soon as it loads, so visitors never see this."""
@@ -167,8 +175,8 @@ def static_list(view, h1, intro):
     parts.append('</div>')
     return f'<main id="app" data-view="{view}">' + ''.join(parts) + '</main>'
 
-page('/', 'Kids Events Waltham Forest | Family Activities in E17, E10, E11 & E4', DESC, static_list("home", "Where are you taking your little local today?", "What's on for children in Waltham Forest in the next 7 days."))
-page('/whats-on/', "What's on for kids in Waltham Forest | The Little Local", DESC, static_list("whatson", "What's on near you?", "Kids events, baby classes and family activities in Waltham Forest over the next 7 days."))
+page('/', 'Kids Events Waltham Forest | Family Activities in E17, E10, E11 & E4', DESC, holiday_banner() + static_list("home", "Where are you taking your little local today?", "What's on for children in Waltham Forest in the next 7 days."))
+page('/whats-on/', "What's on for kids in Waltham Forest | The Little Local", DESC, holiday_banner() + static_list("whatson", "What's on near you?", "Kids events, baby classes and family activities in Waltham Forest over the next 7 days."))
 page('/about/', 'About | The Little Local', 'Why The Little Local exists, and how to get in touch.', open(os.path.join(HERE, 'about.html'), encoding='utf-8').read())
 
 for e in events:

@@ -1,6 +1,10 @@
 {
 const B = window.BASE || '';
 const app = document.getElementById('app');
+/* School-holiday notice: dismiss it, and stay dismissed on this device until the notice ends. */
+{ const hol = document.getElementById('hol'), x = hol && hol.querySelector('.hol-x');
+  if (hol && x) { try { if (localStorage.getItem('hol-x') === x.dataset.until) hol.hidden = true; } catch (e) {}
+    x.addEventListener('click', () => { hol.hidden = true; try { localStorage.setItem('hol-x', x.dataset.until); } catch (e) {} }); } }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad = n => String(n).padStart(2, '0');
 const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
