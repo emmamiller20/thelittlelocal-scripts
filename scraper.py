@@ -625,7 +625,15 @@ def write_notification(report_path):
             os.remove(os.path.join(tmp, fn))
         except FileNotFoundError:
             pass
-    if not findings:
+    if not findings and not TEST:
+        return
+    if not findings:   # a test run always notifies, so Emma can check notifications reach her phone
+        title = f'[TEST] Scraper notification test ({TODAY.strftime("%a %d %b")})'
+        body = ('@emmamiller20 this is a test notification from the daily scraper. Nothing new was found and nothing has '
+                'changed. If this reached your phone, notifications are working. You can close this issue.')
+        for fn, text in (('notify.md', body), ('notify_title.txt', title)):
+            with open(os.path.join(tmp, fn), 'w', encoding='utf-8') as f:
+                f.write(text)
         return
     counts = {}
     for f in findings:
