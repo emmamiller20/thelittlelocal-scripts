@@ -44,7 +44,7 @@ const away = mi => { if (mi < 0.1) return 'Nearby · 2 min walk'; const m = Math
   return mi.toFixed(1) + ' mi' + (m <= 60 ? ' · ' + m + ' min walk' : ''); };
 const card = (e, from) => { const n = nextOn(e, from), mi = miles(e);
   return `<a class="card" href="${url(e)}">${art(e, n)}<div class="body"><h3>${esc(e.name)}</h3><span class="m">${esc(e.venue)}</span>
-  <span class="m">${esc(e.area)}${e.bands.length ? ' · ' + esc(e.bands.join(', ')) : ''}</span>
+  <span class="m">${esc(e.area)}${(e.ages || e.bands.length) ? ' · ' + esc(e.ages || e.bands.join(', ')) : ''}</span>
   <span class="m">${esc(e.when)}${time(e) ? ' · ' + esc(time(e)) : ''}</span>
   <span class="c"><span>${esc(e.cost)}</span>${mi != null ? `<span class="dist">${away(mi)}</span>` : ''}</span></div></a>`; };
 
