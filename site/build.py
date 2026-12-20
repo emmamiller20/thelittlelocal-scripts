@@ -234,5 +234,6 @@ open(os.path.join(out, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding=
 open(os.path.join(out, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 if not B: open(os.path.join(out, 'CNAME'), 'w').write('www.thelittlelocal.org\n')
 for f in ('404.html',):
-    p = os.path.join(out, f); open(p, 'w').write(open(p).read().replace('{{BASE}}', B))
+    p = os.path.join(out, f); txt = open(p).read().replace('{{BASE}}', B)
+    open(p, 'w').write(txt)
 print(f'{len(rows)} live rows -> {len(events)} events with upcoming dates -> {out}/ ({len(urls)} pages)')
