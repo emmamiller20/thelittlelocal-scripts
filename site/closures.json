@@ -4,71 +4,71 @@
   "name": "Stay and Play (Morning Session)",
   "closed": [
    [
-    "2026-12-24",
+    "2026-12-21",
     "2027-01-03"
    ]
   ],
-  "why": "Toy Library: closed Christmas Eve to Boxing Day (Google holiday hours, Emma 20 Dec); week after not confirmed"
+  "why": "Toy Library: not open over Christmas (Emma checked 21 Dec); reopening date not confirmed"
  },
  "213": {
   "name": "Stay and Play (Afternoon Session)",
   "closed": [
    [
-    "2026-12-24",
+    "2026-12-21",
     "2027-01-03"
    ]
   ],
-  "why": "Toy Library: closed Christmas Eve to Boxing Day (Google holiday hours, Emma 20 Dec); week after not confirmed"
+  "why": "Toy Library: not open over Christmas (Emma checked 21 Dec); reopening date not confirmed"
  },
  "216": {
   "name": "Stay and Play – Morning Session",
   "closed": [
    [
-    "2026-12-24",
+    "2026-12-21",
     "2027-01-03"
    ]
   ],
-  "why": "Toy Library: closed Christmas Eve to Boxing Day (Google holiday hours, Emma 20 Dec); week after not confirmed"
+  "why": "Toy Library: not open over Christmas (Emma checked 21 Dec); reopening date not confirmed"
  },
  "217": {
   "name": "Stay and Play – Monday Afternoon Session",
   "closed": [
    [
-    "2026-12-24",
+    "2026-12-21",
     "2027-01-03"
    ]
   ],
-  "why": "Toy Library: closed Christmas Eve to Boxing Day (Google holiday hours, Emma 20 Dec); week after not confirmed"
+  "why": "Toy Library: not open over Christmas (Emma checked 21 Dec); reopening date not confirmed"
  },
  "218": {
   "name": "Stay and Play – Tue & Fri Afternoon Session",
   "closed": [
    [
-    "2026-12-24",
+    "2026-12-21",
     "2027-01-03"
    ]
   ],
-  "why": "Toy Library: closed Christmas Eve to Boxing Day (Google holiday hours, Emma 20 Dec); week after not confirmed"
+  "why": "Toy Library: not open over Christmas (Emma checked 21 Dec); reopening date not confirmed"
  },
  "219": {
   "name": "Stay and Play – First Saturday Session",
   "closed": [
    [
-    "2026-12-24",
+    "2026-12-21",
     "2027-01-03"
    ]
   ],
-  "why": "Toy Library: closed Christmas Eve to Boxing Day (Google holiday hours, Emma 20 Dec); week after not confirmed"
+  "why": "Toy Library: not open over Christmas (Emma checked 21 Dec); reopening date not confirmed"
  },
  "220": {
   "name": "Stay and Play – Wednesday Afternoon (Referral)",
   "closed": [
    [
-    "2026-12-24",
+    "2026-12-21",
     "2027-01-03"
    ]
   ],
-  "why": "Toy Library: closed Christmas Eve to Boxing Day (Google holiday hours, Emma 20 Dec); week after not confirmed"
+  "why": "Toy Library: not open over Christmas (Emma checked 21 Dec); reopening date not confirmed"
  },
  "425": {
   "name": "LM The Collective — Monday",
@@ -419,5 +419,105 @@
    ]
   ],
   "why": "Volunteer gardening: Christmas sessions not confirmed"
+ },
+ "138": {
+  "name": "HENRY Infant Feeding Group (Queens Road Family Hub)",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Family hub not running 21 Dec (Emma); restart date not confirmed"
+ },
+ "236": {
+  "name": "Play and Learn (0–4) at Best Start Family Hub: Leytonstone",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-10"
+   ]
+  ],
+  "why": "Council page: next session Mon 11 Jan 2027"
+ },
+ "69": {
+  "name": "You and Your New Baby, Stay and Play (Leyton Sports Ground)",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-04"
+   ]
+  ],
+  "why": "Council page: next session Tue 5 Jan 2027"
+ },
+ "169": {
+  "name": "Children's Playroom",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-04"
+   ]
+  ],
+  "why": "The Mill Community Centre: closed until the new year, probably reopening 5 Jan (not confirmed on their page; Emma 21 Dec)"
+ },
+ "416": {
+  "name": "The Mill Playroom — Tuesday",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-04"
+   ]
+  ],
+  "why": "The Mill Community Centre: closed until the new year, probably reopening 5 Jan (not confirmed on their page; Emma 21 Dec)"
+ },
+ "417": {
+  "name": "The Mill Playroom — Wednesday",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-04"
+   ]
+  ],
+  "why": "The Mill Community Centre: closed until the new year, probably reopening 5 Jan (not confirmed on their page; Emma 21 Dec)"
+ },
+ "418": {
+  "name": "The Mill Playroom — Thursday",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-04"
+   ]
+  ],
+  "why": "The Mill Community Centre: closed until the new year, probably reopening 5 Jan (not confirmed on their page; Emma 21 Dec)"
+ },
+ "419": {
+  "name": "The Mill Playroom — Friday",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-04"
+   ]
+  ],
+  "why": "The Mill Community Centre: closed until the new year, probably reopening 5 Jan (not confirmed on their page; Emma 21 Dec)"
+ },
+ "420": {
+  "name": "The Mill Playroom — Saturday",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-04"
+   ]
+  ],
+  "why": "The Mill Community Centre: closed until the new year, probably reopening 5 Jan (not confirmed on their page; Emma 21 Dec)"
+ },
+ "421": {
+  "name": "The Mill Playroom — Sunday",
+  "closed": [
+   [
+    "2026-12-21",
+    "2027-01-04"
+   ]
+  ],
+  "why": "The Mill Community Centre: closed until the new year, probably reopening 5 Jan (not confirmed on their page; Emma 21 Dec)"
  }
 }
