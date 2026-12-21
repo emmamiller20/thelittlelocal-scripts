@@ -96,7 +96,7 @@ function whatson() {
   <div class="filters"><input type="search" id="q" placeholder="Search activities" aria-label="Search activities" value="${esc(F.q)}">
   <input id="pc" placeholder="Postcode" aria-label="Your postcode, to sort by distance" value="${esc(F.pc)}" autocomplete="postal-code">
   <label class="sel" id="withinwrap" ${F.pc ? '' : 'hidden'}><select data-f="within" aria-label="Distance" class="${F.within ? 'on' : ''}">${opts([['1','Within 1 mile'],['2','Within 2 miles'],['3','Within 3 miles'],['5','Within 5 miles']], F.within, 'Any distance')}</select></label>
-  ${sel('day', [['today','Today'],['tomorrow','Tomorrow'],['weekend','This weekend'], ...[...Array(7)].map((_, i) => DAYS[(now.getDay() + i) % 7]).map(d => [d, d + ' ' + pd(nextDay(d)).getDate() + ' ' + MON[pd(nextDay(d)).getMonth()]])], 'Day')}
+  ${sel('day', [['today','Today'],['tomorrow','Tomorrow'], ...[...Array(5)].map((_, i) => DAYS[(now.getDay() + i + 2) % 7]).map(d => [d, d + ' ' + pd(nextDay(d)).getDate() + ' ' + MON[pd(nextDay(d)).getMonth()]])], 'Day')}
   ${sel('tod', [['Morning','Morning'],['Afternoon','Afternoon'],['Evening','Evening']], 'Time of day')}
   ${sel('area', [...Object.keys(AREAS), 'Various'].map(a => [a, AREAS[a] ? a + ' ' + AREAS[a] : a]), 'Area')}
   ${sel('band', ['Free','Under £10','£10–£20','£20+'].map(b => [b, b]), 'Cost band')}
