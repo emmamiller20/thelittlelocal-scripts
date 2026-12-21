@@ -23,11 +23,23 @@
   "kids": true,
   "title": "Community coffee and chat at Leytonstone library"
  },
+ "/events/community-drop-queens-road-family-hub": {
+  "area": true,
+  "first": "2026-12-21",
+  "kids": true,
+  "title": "Community Drop in at Queens Road Family Hub"
+ },
  "/events/flourish-post-natal-support-group-best-start-family-hub-chingford": {
   "area": true,
   "first": "2026-12-20",
   "kids": true,
   "title": "Flourish (post-natal support group) at Best Start Family Hub: Chingford"
+ },
+ "/events/flourish-post-natal-support-group-best-start-family-hub-queens-road": {
+  "area": true,
+  "first": "2026-12-21",
+  "kids": false,
+  "title": "Flourish (post-natal support group) at Best Start Family Hub: Queens Road"
  },
  "/events/flourish-post-natal-support-group-lloyd-park-centre": {
   "area": true,
@@ -58,6 +70,12 @@
   "first": "2026-12-20",
   "kids": true,
   "title": "Violence against women and girls (VAWG) drop-in, Queens Road"
+ },
+ "/events/we-are-friends-north-chingford-library": {
+  "area": true,
+  "first": "2026-12-21",
+  "kids": true,
+  "title": "We Are Friends at North Chingford Library"
  },
  "/events/we-are-friends-walthamstow-library": {
   "area": true,

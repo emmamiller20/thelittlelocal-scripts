@@ -1,0 +1,196 @@
+[
+ {
+  "detail": "This site turns away automated visits (403); its pages need checking by hand",
+  "event": "tickettailor.com",
+  "kind": "blocked",
+  "url": "tickettailor.com"
+ },
+ {
+  "detail": "Page not found (404) on two different days",
+  "event": "Christmas on the Square (#373)",
+  "kind": "dead",
+  "row": "373",
+  "url": "https://www.walthamforest.gov.uk/events/christmas-square"
+ },
+ {
+  "detail": "Council page says: \"Ended on Monday 21 December 2026 at 12pm\" – it may come back with a new page",
+  "event": "Langthorne Winter Woodland Storytime (#514)",
+  "kind": "check",
+  "row": "514",
+  "url": "https://www.walthamforest.gov.uk/events/langthorne-winter-woodland-storytime"
+ },
+ {
+  "detail": "Hidden from the website automatically – the council page says \"Ended on Sunday 20 December 2026 at 3pm\"",
+  "event": "Dads' Stay and Play (#232)",
+  "kind": "hidden",
+  "row": "232",
+  "url": "https://www.walthamforest.gov.uk/events/dads-stay-and-play-leytonstone-library"
+ },
+ {
+  "detail": "Page not found (404) on two different days",
+  "event": "Hartbeeps Baby Beeps (Sensory) (#124)",
+  "kind": "dead",
+  "row": "124",
+  "url": "https://www.hartbeeps.com/north-east-london/venues/st-marys-welcome-centre"
+ },
+ {
+  "detail": "Page not found (error: Error) on two different days",
+  "event": "Flying Sycamores: Clay Christmas Decorations (#350)",
+  "kind": "dead",
+  "row": "350",
+  "url": "https://www.goodshepherdstudios.co.uk/"
+ },
+ {
+  "detail": "Page not found (error: Error) on two different days",
+  "event": "Stick & Play (#355)",
+  "kind": "dead",
+  "row": "355",
+  "url": "https://www.goodshepherdstudios.co.uk/"
+ },
+ {
+  "detail": "Page not found (error: Error) on two different days",
+  "event": "Magic Box: Interactive Christmas Storytelling (#353)",
+  "kind": "dead",
+  "row": "353",
+  "url": "https://www.goodshepherdstudios.co.uk/"
+ },
+ {
+  "detail": "Page not found (error: Error) on two different days",
+  "event": "Little Sing Song: Winter Warm-up (#351)",
+  "kind": "dead",
+  "row": "351",
+  "url": "https://www.goodshepherdstudios.co.uk/"
+ },
+ {
+  "detail": "Page not found (error: Error) on two different days",
+  "event": "Lovely & Local Winter Makers Market (#352)",
+  "kind": "dead",
+  "row": "352",
+  "url": "https://www.goodshepherdstudios.co.uk/"
+ },
+ {
+  "detail": "This site turns away automated visits (403); its pages need checking by hand",
+  "event": "happity.co.uk",
+  "kind": "blocked",
+  "url": "happity.co.uk"
+ },
+ {
+  "detail": "Page not found (404) on two different days",
+  "event": "You and Your New Baby, Stay and Play (#68)",
+  "kind": "dead",
+  "row": "68",
+  "url": "https://www.walthamforest.gov.uk/children-young-people-and-families"
+ },
+ {
+  "detail": "Page not found (404) on two different days",
+  "event": "You and Your New Baby, Stay and Play (#67)",
+  "kind": "dead",
+  "row": "67",
+  "url": "https://www.walthamforest.gov.uk/children-young-people-and-families"
+ },
+ {
+  "detail": "This site turns away automated visits (403); its pages need checking by hand",
+  "event": "ticketsource.com",
+  "kind": "blocked",
+  "url": "ticketsource.com"
+ },
+ {
+  "detail": "Page not found (404) on two different days",
+  "event": "Postnatal Yoga with Baby (#131)",
+  "kind": "dead",
+  "row": "131",
+  "url": "https://www.thisisyonder.com/studiobooking"
+ },
+ {
+  "detail": "This site turns away automated visits (202); its pages need checking by hand",
+  "event": "bachtobaby.com",
+  "kind": "blocked",
+  "url": "bachtobaby.com"
+ },
+ {
+  "detail": "Page not found (404) on two different days",
+  "event": "Starting Solids Workshop at Best Start Family Hub: Chingford (#512)",
+  "kind": "dead",
+  "row": "512",
+  "url": "https://www.walthamforest.gov.uk/events/starting-solids-workshop-best-start-family-hub-chingford"
+ },
+ {
+  "detail": "Hidden from the website automatically – the council page says \"Ended on Sunday 20 December 2026 at 3pm\"",
+  "event": "Kids film club at Wood Street library (#493)",
+  "kind": "hidden",
+  "row": "493",
+  "url": "https://www.walthamforest.gov.uk/events/kids-film-club-wood-street-library"
+ },
+ {
+  "detail": "Source page not found (404) on two different days",
+  "kind": "dead source",
+  "source": "Hartbeeps North East London",
+  "url": "https://www.hartbeeps.com/north-east-london"
+ },
+ {
+  "detail": "1 new dated line(s)",
+  "first_look": false,
+  "kind": "possibly new",
+  "lines": [
+   "opening hours · Opening times for week commencing December 21, 2026"
+  ],
+  "more": 0,
+  "source": "Better – Leytonstone Leisure Centre",
+  "url": "https://www.better.org.uk/leytonstone"
+ },
+ {
+  "detail": "Source page not found (404) on two different days",
+  "kind": "dead source",
+  "source": "All Saints Highams Park",
+  "url": "https://www.allsaintshp.org.uk/events"
+ },
+ {
+  "detail": "Source page not found (error: Error) on two different days",
+  "kind": "dead source",
+  "source": "Good Shepherd Studios",
+  "url": "https://www.goodshepherdstudios.co.uk/"
+ },
+ {
+  "detail": "5 new dated line(s)",
+  "first_look": false,
+  "kind": "possibly new",
+  "lines": [
+   "Openings · Nuclear Fallout · 6th November 2027 · Countrycare Christmas Treasure Hunt",
+   "Openings · Christmas Treasure Hunt · 23rd December 2026 · Funky Monk New Years Party",
+   "Openings · Nuclear Fit · 9th May 2027 · Countrycare Easter Scavenger Hunt",
+   "Openings · Easter Scavenger Hunt · 31st March 2027 · Nuclear Fit September",
+   "Openings · Nuclear Fit · 10th July 2027 · Nuclear Rush Weekend"
+  ],
+  "more": 0,
+  "source": "Epping Forest – what's on",
+  "url": "https://www.visiteppingforest.org/events/whats-on"
+ },
+ {
+  "detail": "Source page not found (404) on two different days",
+  "kind": "dead source",
+  "source": "Yonder (studio booking)",
+  "url": "https://www.thisisyonder.com/studiobooking"
+ },
+ {
+  "cost": "Free, just turn up",
+  "detail": "Community Drop in at Queens Road Family Hub",
+  "kind": "new council",
+  "often": "Every Tuesday",
+  "suitable": "",
+  "title": "Community Drop in at Queens Road Family Hub",
+  "url": "https://www.walthamforest.gov.uk/events/community-drop-queens-road-family-hub",
+  "when": "Tuesday 22 December 2026 - 9:45am to 11:15am",
+  "where": ""
+ },
+ {
+  "cost": "Free, booking required",
+  "detail": "We Are Friends at North Chingford Library",
+  "kind": "new council",
+  "often": "Every Tuesday",
+  "suitable": "",
+  "title": "We Are Friends at North Chingford Library",
+  "url": "https://www.walthamforest.gov.uk/events/we-are-friends-north-chingford-library",
+  "when": "Tuesday 22 December 2026 - 10:30am to 11am",
+  "where": ""
+ }
+]
