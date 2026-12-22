@@ -1,0 +1,120 @@
+[
+ {
+  "detail": "Hidden from the website automatically – the council page says \"Ended on Monday 21 December 2026 at 12pm\"",
+  "event": "Langthorne Winter Woodland Storytime (#514)",
+  "kind": "hidden",
+  "row": "514",
+  "url": "https://www.walthamforest.gov.uk/events/langthorne-winter-woodland-storytime"
+ },
+ {
+  "detail": "Back on the website – the council page shows new dates again",
+  "event": "Story Time at Leytonstone Library (Monday) (#494)",
+  "kind": "unhidden",
+  "row": "494",
+  "url": "https://www.walthamforest.gov.uk/events/story-time-leytonstone-library"
+ },
+ {
+  "detail": "Back on the website – the council page shows new dates again",
+  "event": "Story Time at Leytonstone Library (Friday) (#496)",
+  "kind": "unhidden",
+  "row": "496",
+  "url": "https://www.walthamforest.gov.uk/events/story-time-leytonstone-library"
+ },
+ {
+  "detail": "Back on the website – the council page shows new dates again",
+  "event": "Story Time at Leytonstone Library (Wednesday) (#495)",
+  "kind": "unhidden",
+  "row": "495",
+  "url": "https://www.walthamforest.gov.uk/events/story-time-leytonstone-library"
+ },
+ {
+  "detail": "The page now says \"cancelled\"",
+  "event": "Christmas Day Family Communion (#347)",
+  "kind": "check",
+  "row": "347",
+  "url": "https://www.stmaryswalthamstow.org/christmas/"
+ },
+ {
+  "detail": "The page now says \"cancelled\"",
+  "event": "Carols on The Drive (#156)",
+  "kind": "check",
+  "row": "156",
+  "url": "https://www.stmaryswalthamstow.org/christmas/"
+ },
+ {
+  "detail": "Council page says: \"Ended on Tuesday 22 December 2026 at 11:30am\" – it may come back with a new page",
+  "event": "Stay and Play (#201)",
+  "kind": "check",
+  "row": "201",
+  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-leytonstone-library"
+ },
+ {
+  "detail": "Page not found (404) on two different days",
+  "event": "Stay and play at Chapel End Early Years Centre (#461)",
+  "kind": "dead",
+  "row": "461",
+  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-chapel-end-early-years-centre"
+ },
+ {
+  "detail": "4 new dated line(s)",
+  "first_look": false,
+  "kind": "possibly new",
+  "lines": [
+   "Terms of Service · Built by THE DEVELOPER SOCIETY_ · 2026-12-23 09:30 · 2026-12-23 09:45",
+   "Built by THE DEVELOPER SOCIETY_ · 2026-12-23 09:30 · 2026-12-23 09:45 · 2026-12-23 10:00",
+   "2026-12-23 17:30 · 2026-12-23 17:45 · 2026-12-27 10:00 · 2026-12-27 11:00",
+   "2026-12-23 17:45 · 2026-12-27 10:00 · 2026-12-27 11:00"
+  ],
+  "more": 0,
+  "source": "All Saints Chingford (Old Church)",
+  "url": "https://www.achurchnearyou.com/church/6235/service-and-events/events-all/"
+ },
+ {
+  "detail": "7 new dated line(s)",
+  "first_look": true,
+  "kind": "possibly new",
+  "lines": [
+   "Term time only · £10.00 - £62.00 · NEXT ON: 04 Jan 2027 · Book now",
+   "Term time only · £12.00 - £126.00 · NEXT ON: 04 Jan 2027 · Book now",
+   "Selected dates · £11.00 - £77.00 · NEXT ON: 04 Jan 2027 · Book now",
+   "Recent category 9 · Recent category 10 · 2027-01-04 10:00 · 2027-01-04 10:45",
+   "Recent category 10 · 2027-01-04 10:00 · 2027-01-04 10:45 · 2027-01-04 11:00",
+   "2027-01-08 10:00 · 2027-01-08 10:45 · 2027-01-08 11:00 · 2027-01-08 11:45",
+   "2027-01-08 10:45 · 2027-01-08 11:00 · 2027-01-08 11:45"
+  ],
+  "more": 0,
+  "source": "Happity – Zip Zap",
+  "url": "https://happity.co.uk/zip-zap"
+ },
+ {
+  "detail": "4 new dated line(s)",
+  "first_look": false,
+  "kind": "possibly new",
+  "lines": [
+   "Terms of Service · Built by THE DEVELOPER SOCIETY_ · 2026-12-24 14:00 · 2026-12-24 16:00",
+   "Built by THE DEVELOPER SOCIETY_ · 2026-12-24 14:00 · 2026-12-24 16:00 · 2026-12-24 15:00",
+   "2027-01-06 09:30 · 2027-01-06 11:00 · 2027-01-10 10:00 · 2027-01-10 11:00",
+   "2027-01-06 11:00 · 2027-01-10 10:00 · 2027-01-10 11:00"
+  ],
+  "more": 0,
+  "source": "St Andrew's Walthamstow",
+  "url": "https://www.achurchnearyou.com/church/6680/service-and-events/events-all/"
+ },
+ {
+  "cost": "Free, just turn up",
+  "detail": "Quit Right Waltham Forest at Walthamstow Library",
+  "kind": "new council",
+  "often": "Every Tuesday",
+  "suitable": "",
+  "title": "Quit Right Waltham Forest at Walthamstow Library",
+  "url": "https://www.walthamforest.gov.uk/events/quit-right-waltham-forest-walthamstow-library",
+  "when": "Tuesday 22 December 2026 - 4pm to 7pm",
+  "where": ""
+ },
+ {
+  "detail": "Eventbrite API said 400 - the EVENTBRITE_TOKEN may need replacing",
+  "kind": "blocked",
+  "source": "Eventbrite",
+  "url": "eventbriteapi.com"
+ }
+]

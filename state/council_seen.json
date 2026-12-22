@@ -59,6 +59,18 @@
   "kids": true,
   "title": "Langthorne Winter Craft and Create"
  },
+ "/events/quit-right-waltham-forest-walthamstow-library": {
+  "area": true,
+  "first": "2026-12-22",
+  "kids": true,
+  "title": "Quit Right Waltham Forest at Walthamstow Library"
+ },
+ "/events/space4all-youth-space-wood-street-library": {
+  "area": true,
+  "first": "2026-12-22",
+  "kids": false,
+  "title": "Space4All Youth Space at Wood Street Library"
+ },
  "/events/stay-and-play-barclay-primary-school-peterborough-road": {
   "area": true,
   "first": "2026-12-20",
