@@ -55,6 +55,7 @@ jobs:
       - name: Check pages
         env:
           AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+          EVENTBRITE_TOKEN: ${{ secrets.EVENTBRITE_TOKEN }}
           STATE_DIR: memory
           TEST: ${{ inputs.test }}
           RECHECK_COUNCIL: ${{ inputs.recheck_council && '1' || '' }}
