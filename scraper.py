@@ -625,7 +625,21 @@ def eventbrite_sessions():
                  'expand': 'venue,ticket_availability', 'page_size': '50'}
             if cont:
                 q['continuation'] = cont
-            data = eventbrite(f'organizers/{org.strip()}/events/', q)
+            try:
+                data = eventbrite(f'organizers/{org.strip()}/events/', q)
+            except urllib.error.HTTPError as e:
+                body = e.read().decode('utf-8', 'replace')[:300]
+                print(f'Eventbrite {e.code} with full options: {body}')
+                calls += 1
+                if e.code != 400:
+                    raise
+                # retry with only the basic options, in case one of the extras isn't allowed here
+                q = {k: v for k, v in q.items() if k in ('status', 'continuation', 'page_size')}
+                try:
+                    data = eventbrite(f'organizers/{org.strip()}/events/', q)
+                except urllib.error.HTTPError as e2:
+                    print(f'Eventbrite {e2.code} with basic options: {e2.read().decode("utf-8", "replace")[:300]}')
+                    raise
             calls += 1
             for e in data.get('events', []):
                 if e.get('is_series_parent'):
@@ -660,7 +674,7 @@ def check_eventbrite(events):
     try:
         sessions = eventbrite_sessions()
     except urllib.error.HTTPError as e:
-        flag('blocked', 'eventbriteapi.com', f'Eventbrite API said {e.code} - the EVENTBRITE_TOKEN may need replacing',
+        flag('blocked', 'eventbriteapi.com', f'Eventbrite API said {e.code}' + (' - the EVENTBRITE_TOKEN may need replacing' if e.code in (401, 403) else ' - Claude needs to adjust the request (see the run log)'),
              key_extra=f'eb|{e.code}', source='Eventbrite')
         return
     except Exception as e:
