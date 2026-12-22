@@ -593,6 +593,132 @@ def discover_council(events, known_names):
     save('state/council_seen.json', seen)
 
 
+# ---------------------------------------------------------------- Eventbrite (official API, read only)
+# Waltham Forest Libraries post their regular sessions on Eventbrite. Its organiser page turns away
+# automated visits, so we use Eventbrite's official API with Emma's own free private token
+# (GitHub secret EVENTBRITE_TOKEN; never in the repo or the chat). A few calls a day.
+EB_ORGANISERS = [o for o in os.environ.get('EVENTBRITE_ORGANISERS', '11667141273').split(',') if o.strip()]
+PLACES = ['north chingford', 'chingford', 'hale end', 'higham hill', 'wood street', 'lea bridge', 'leytonstone',
+          'leyton', 'walthamstow', 'harrow green', 'south chingford']
+
+
+def place_of(text):
+    t = (text or '').lower()
+    return next((p for p in PLACES if p in t), '')
+
+
+def eventbrite(path, params):
+    tok = os.environ.get('EVENTBRITE_TOKEN')
+    url = 'https://www.eventbriteapi.com/v3/' + path + '?' + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + tok, 'User-Agent': UA})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        return json.load(r)
+
+
+def eventbrite_sessions():
+    """Every live, upcoming session of the organisers we follow: name, start, place, booking state."""
+    out, calls = [], 0
+    for org in EB_ORGANISERS:
+        cont = None
+        while calls < 30:
+            q = {'status': 'live', 'order_by': 'start_asc', 'time_filter': 'current_future',
+                 'expand': 'venue,ticket_availability', 'page_size': '50'}
+            if cont:
+                q['continuation'] = cont
+            data = eventbrite(f'organizers/{org.strip()}/events/', q)
+            calls += 1
+            for e in data.get('events', []):
+                if e.get('is_series_parent'):
+                    continue   # the dated sessions of a series come as their own entries
+                ta = e.get('ticket_availability') or {}
+                v = e.get('venue') or {}
+                addr = (v.get('address') or {})
+                out.append({
+                    'name': (e.get('name') or {}).get('text', ''),
+                    'start': ((e.get('start') or {}).get('local') or '')[:16],
+                    'end': ((e.get('end') or {}).get('local') or '')[:16],
+                    'venue': v.get('name') or '',
+                    'postcode': addr.get('postal_code') or '',
+                    'url': (e.get('url') or '').split('?')[0],
+                    'sold_out': bool(ta.get('is_sold_out')),
+                    'bookable': bool(ta.get('has_available_tickets')),
+                    'free': bool(e.get('is_free')),
+                    'series': e.get('series_id') or '',
+                })
+            pg = data.get('pagination') or {}
+            cont = pg.get('continuation')
+            if not pg.get('has_more_items') or not cont:
+                break
+    print(f'Eventbrite: {len(out)} upcoming sessions from {len(EB_ORGANISERS)} organiser(s), {calls} calls')
+    return out
+
+
+def check_eventbrite(events):
+    if not os.environ.get('EVENTBRITE_TOKEN'):
+        print('Eventbrite: no EVENTBRITE_TOKEN secret yet - skipped')
+        return
+    try:
+        sessions = eventbrite_sessions()
+    except urllib.error.HTTPError as e:
+        flag('blocked', 'eventbriteapi.com', f'Eventbrite API said {e.code} - the EVENTBRITE_TOKEN may need replacing',
+             key_extra=f'eb|{e.code}', source='Eventbrite')
+        return
+    except Exception as e:
+        print('Eventbrite check failed:', type(e).__name__, e)
+        return
+    first = not os.path.exists(os.path.join(STATE, 'state/eventbrite.json'))
+    save('state/eventbrite.json', sessions)
+    soon = TODAY + dt.timedelta(days=42)
+    by_slot = {}
+    for s in sessions:
+        try:
+            when = dt.datetime.fromisoformat(s['start'])
+        except ValueError:
+            continue
+        if when.date() > soon:
+            continue
+        key = (when.weekday(), when.strftime('%H:%M'), place_of(s['venue'] + ' ' + s['name']))
+        by_slot.setdefault(key, []).append((when, s))
+    matched = set()
+    live = [e for e in events if (e.get('status') or '').lower() == 'live']
+    for r in live:
+        place = place_of((r.get('venue_name') or '') + ' ' + (r.get('event_name') or ''))
+        st = (r.get('start_time') or '')[:5]
+        days = [i for i, d in enumerate(DAYS) if d in (r.get('recurrence_detail') or '').lower()]
+        if not place or not re.match(r'\d\d:\d\d$', st) or not days:
+            continue
+        hits = [x for d in days for x in by_slot.get((d, st, place), [])]
+        if not hits:
+            continue
+        for d in days:
+            matched.add((d, st, place))
+        rid = str(r.get('id'))
+        booking = (r.get('booking') or '').lower() + ' ' + (r.get('cost') or '').lower()
+        url = hits[0][1]['url']
+        says_booking = re.search(r'\b(book|booking required|eventbrite|register)', booking) and \
+            not re.search(r'no booking|no need to book|without booking', booking)
+        if not says_booking and any(s['bookable'] or s['sold_out'] for _, s in hits):
+            flag('changed', url, 'Eventbrite has bookable tickets for this session; we say no booking is needed',
+                 key_extra=f'{rid}|eb-booking', event=label(r), row=rid, field='booking', new='Book free on Eventbrite')
+        full = sorted(w.date() for w, s in hits if s['sold_out'] and w.date() <= TODAY + dt.timedelta(days=14))
+        if full:
+            shown = ', '.join(d.strftime('%a %d %b') for d in full)
+            flag('check', url, f'Fully booked on Eventbrite: {shown}', key_extra=f'{rid}|full|{shown}',
+                 event=label(r), row=rid)
+    new = {}
+    for key, hits in by_slot.items():
+        if key in matched or not key[2]:
+            continue
+        when, s = sorted(hits, key=lambda x: x[0])[0]
+        new.setdefault(s['series'] or s['url'], f"{s['name']} – {when.strftime('%a %d %b %Y, %H:%M')} – {s['venue']}"
+                       f"{' – fully booked' if s['sold_out'] else ''} – {s['url']}")
+    if new:
+        lines = sorted(new.values())
+        flag('possibly new', 'https://www.eventbrite.co.uk/o/' + EB_ORGANISERS[0], f'{len(lines)} Eventbrite session(s) we may not list',
+             key_extra='|'.join(lines)[:500], source='Waltham Forest Libraries on Eventbrite', lines=lines[:25],
+             more=max(0, len(lines) - 25), first_look=first)
+
+
 # ---------------------------------------------------------------- report
 def write_report(n_pages, n_sources, n_events, skipped):
     day = TODAY.strftime('%a %d %b %Y')
@@ -678,7 +804,7 @@ def main():
     if sources:
         print('Sources columns:', sorted({k for s in sources for k in s}))
     events = airtable(EVENTS_TABLE, ['id', 'event_name', 'venue_name', 'status', 'link', 'start_time', 'end_time',
-                                     'recurrence_detail', 'frequency', 'next_date', 'term_time', 'cost'])
+                                     'recurrence_detail', 'frequency', 'next_date', 'term_time', 'cost', 'booking'])
     print(f'{len(sources)} sources, {len(events)} events ({api_calls} Airtable reads)')
 
     live = [e for e in events if (e.get('status') or '').lower() == 'live' and (e.get('link') or '').startswith('http')]
@@ -746,6 +872,7 @@ def main():
             check_event_page(u, by_link[u], 7)
     if time.time() - START < MAX_MINUTES * 60:
         discover_council(events, known_names)
+    check_eventbrite(events)
 
     # forget reports about things that have been quiet for 60 days, so they can be reported again
     for fp in [k for k, v in reported.items() if fp_old(v)]:
