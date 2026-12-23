@@ -1,0 +1,118 @@
+[
+ {
+  "detail": "Page not found (404) on two different days",
+  "event": "Let's Create Arts & Crafts (#189)",
+  "kind": "dead",
+  "row": "189",
+  "url": "https://www.walthamforest.gov.uk/events/lets-create-seddon-centre-leyton"
+ },
+ {
+  "detail": "Hidden from the website automatically – the council page says \"Ended on Tuesday 22 December 2026 at 11:30am\"",
+  "event": "Stay and Play (#201)",
+  "kind": "hidden",
+  "row": "201",
+  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-leytonstone-library"
+ },
+ {
+  "detail": "Back on the website – the council page shows new dates again",
+  "event": "Kids knitting club at Wood Street library (#488)",
+  "kind": "unhidden",
+  "row": "488",
+  "url": "https://www.walthamforest.gov.uk/events/kids-knitting-club-wood-street-library"
+ },
+ {
+  "detail": "Back on the website – the council page shows new dates again",
+  "event": "Kids Crafts at Wood Street library: Saturday (#481)",
+  "kind": "unhidden",
+  "row": "481",
+  "url": "https://www.walthamforest.gov.uk/events/kids-crafts-wood-street-library-saturday"
+ },
+ {
+  "detail": "Back on the website – the council page shows new dates again",
+  "event": "Kids film club at Wood Street library (#493)",
+  "kind": "unhidden",
+  "row": "493",
+  "url": "https://www.walthamforest.gov.uk/events/kids-film-club-wood-street-library"
+ },
+ {
+  "detail": "Page not found (404) on two different days",
+  "event": "Stories and Rhymes (#16)",
+  "kind": "dead",
+  "row": "16",
+  "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-leyton-library"
+ },
+ {
+  "detail": "This site turns away automated visits (401); its pages need checking by hand",
+  "event": "chingfordmarket.com",
+  "kind": "blocked",
+  "url": "chingfordmarket.com"
+ },
+ {
+  "detail": "Hidden from the website automatically – the council page says \"Ended on Saturday 19 December 2026 at 4pm\"",
+  "event": "Kids Film Club (#204)",
+  "kind": "hidden",
+  "row": "204",
+  "url": "https://www.walthamforest.gov.uk/events/leytonstone-library-kids-film-club"
+ },
+ {
+  "detail": "4 new dated line(s)",
+  "first_look": false,
+  "kind": "possibly new",
+  "lines": [
+   "Terms of Service · Built by THE DEVELOPER SOCIETY_ · 2026-12-24 12:30 · 2026-12-24 13:00",
+   "Built by THE DEVELOPER SOCIETY_ · 2026-12-24 12:30 · 2026-12-24 13:00 · 2026-12-26 10:00",
+   "2026-12-30 09:30 · 2026-12-30 11:15 · 2027-01-05 14:00 · 2027-01-05 15:00",
+   "2026-12-30 11:15 · 2027-01-05 14:00 · 2027-01-05 15:00"
+  ],
+  "more": 0,
+  "source": "St Edmund's Chingford",
+  "url": "https://www.achurchnearyou.com/church/6238/service-and-events/events-all/"
+ },
+ {
+  "detail": "4 new dated line(s)",
+  "first_look": false,
+  "kind": "possibly new",
+  "lines": [
+   "Terms of Service · Built by THE DEVELOPER SOCIETY_ · 2026-12-24 04:00 · 2026-12-24 06:00",
+   "Built by THE DEVELOPER SOCIETY_ · 2026-12-24 04:00 · 2026-12-24 06:00 · 2027-01-12 18:45",
+   "2026-12-24 04:00 · 2026-12-24 06:00 · 2027-01-12 18:45 · 2027-01-12 19:45",
+   "2026-12-24 06:00 · 2027-01-12 18:45 · 2027-01-12 19:45"
+  ],
+  "more": 0,
+  "source": "St John's Leytonstone",
+  "url": "https://www.achurchnearyou.com/church/6474/service-and-events/events-all/"
+ },
+ {
+  "cost": "Free, just turn up",
+  "detail": "Community Drop in at Walthamstow Library",
+  "kind": "new council",
+  "often": "Every Thursday",
+  "suitable": "",
+  "title": "Community Drop in at Walthamstow Library",
+  "url": "https://www.walthamforest.gov.uk/events/community-drop-walthamstow-library",
+  "when": "Thursday 24 December 2026 - 9:45am to 11:15am",
+  "where": ""
+ },
+ {
+  "cost": "Free",
+  "detail": "Healthy eating and dental health drop-in at Best Start Family Hub: Walthamstow on Thursday",
+  "kind": "new council",
+  "often": "",
+  "suitable": "",
+  "title": "Healthy eating and dental health drop-in at Best Start Family Hub: Walthamstow on Thursday",
+  "url": "https://www.walthamforest.gov.uk/events/healthy-eating-and-dental-health-drop-best-start-family-hub-walthamstow-thursday",
+  "when": "Thursday 24 December 2026 - 10am to 11:30am",
+  "where": ""
+ },
+ {
+  "cost": "Free, booking required",
+  "detail": "Quit Right at Best Start Family Hub: Leytonstone",
+  "kind": "new council",
+  "often": "Every Thursday",
+  "suitable": "",
+  "title": "Quit Right at Best Start Family Hub: Leytonstone",
+  "url": "https://www.walthamforest.gov.uk/events/quit-right-best-start-family-hub-leytonstone",
+  "when": "Thursday 24 December 2026 - 10am to 2pm",
+  "where": ""
+ }
+]

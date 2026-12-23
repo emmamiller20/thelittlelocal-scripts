@@ -5,11 +5,23 @@
   "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-leytonstone-library",
   "why": "Ended on Friday 18 December 2026 at 11:30am"
  },
+ "201": {
+  "name": "Stay and Play",
+  "since": "2026-12-23",
+  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-leytonstone-library",
+  "why": "Ended on Tuesday 22 December 2026 at 11:30am"
+ },
  "202": {
   "name": "Stay and Play",
   "since": "2026-12-20",
   "url": "https://www.walthamforest.gov.uk/events/stay-and-play-leytonstone-library-wednesday",
   "why": "Ended on Wednesday 16 December 2026 at 11:30am"
+ },
+ "204": {
+  "name": "Kids Film Club",
+  "since": "2026-12-23",
+  "url": "https://www.walthamforest.gov.uk/events/leytonstone-library-kids-film-club",
+  "why": "Ended on Saturday 19 December 2026 at 4pm"
  },
  "227": {
   "name": "Stay and Play",
@@ -46,24 +58,6 @@
   "since": "2026-12-20",
   "url": "https://www.walthamforest.gov.uk/events/kids-crafts-leyton-library-saturday",
   "why": "Ended on Saturday 19 December 2026 at 1pm"
- },
- "481": {
-  "name": "Kids Crafts at Wood Street library: Saturday",
-  "since": "2026-12-20",
-  "url": "https://www.walthamforest.gov.uk/events/kids-crafts-wood-street-library-saturday",
-  "why": "Ended on Saturday 19 December 2026 at 4pm"
- },
- "488": {
-  "name": "Kids knitting club at Wood Street library",
-  "since": "2026-12-20",
-  "url": "https://www.walthamforest.gov.uk/events/kids-knitting-club-wood-street-library",
-  "why": "Ended on Wednesday 16 December 2026 at 5pm"
- },
- "493": {
-  "name": "Kids film club at Wood Street library",
-  "since": "2026-12-21",
-  "url": "https://www.walthamforest.gov.uk/events/kids-film-club-wood-street-library",
-  "why": "Ended on Sunday 20 December 2026 at 3pm"
  },
  "514": {
   "name": "Langthorne Winter Woodland Storytime",

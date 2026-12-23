@@ -29,6 +29,12 @@
   "kids": true,
   "title": "Community Drop in at Queens Road Family Hub"
  },
+ "/events/community-drop-walthamstow-library": {
+  "area": true,
+  "first": "2026-12-23",
+  "kids": true,
+  "title": "Community Drop in at Walthamstow Library"
+ },
  "/events/flourish-post-natal-support-group-best-start-family-hub-chingford": {
   "area": true,
   "first": "2026-12-20",
@@ -47,6 +53,12 @@
   "kids": true,
   "title": "Flourish (post-natal support group), at The Lloyd Park Centre"
  },
+ "/events/healthy-eating-and-dental-health-drop-best-start-family-hub-walthamstow-thursday": {
+  "area": true,
+  "first": "2026-12-23",
+  "kids": true,
+  "title": "Healthy eating and dental health drop-in at Best Start Family Hub: Walthamstow on Thursday"
+ },
  "/events/homerton-vaccination-clinic-drop-best-start-family-hub-queens-road": {
   "area": true,
   "first": "2026-12-20",
@@ -58,6 +70,12 @@
   "first": "2026-12-20",
   "kids": true,
   "title": "Langthorne Winter Craft and Create"
+ },
+ "/events/quit-right-best-start-family-hub-leytonstone": {
+  "area": true,
+  "first": "2026-12-23",
+  "kids": true,
+  "title": "Quit Right at Best Start Family Hub: Leytonstone"
  },
  "/events/quit-right-waltham-forest-walthamstow-library": {
   "area": true,
@@ -76,6 +94,12 @@
   "first": "2026-12-20",
   "kids": true,
   "title": "Stay and Play at Barclay Primary School: Peterborough Road"
+ },
+ "/events/violence-against-women-and-girls-vawg-drop-leytonstone": {
+  "area": true,
+  "first": "2026-12-23",
+  "kids": false,
+  "title": "Violence against women and girls (VAWG) drop-in, Leytonstone"
  },
  "/events/violence-against-women-and-girls-vawg-drop-queens-road": {
   "area": true,
