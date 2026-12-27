@@ -8,7 +8,7 @@
     "2027-01-04"
    ]
   ],
-  "why": "Toy Library: not open over Christmas (Emma checked 21 Dec); reopening date not confirmed"
+  "why": "Toy Library: last session before Christmas was Wed 23 Dec (their Instagram, via Emma 27 Dec)"
  },
  "213": {
   "name": "Stay and Play (Afternoon Session)",
@@ -18,7 +18,7 @@
     "2027-01-04"
    ]
   ],
-  "why": "Toy Library: not open over Christmas (Emma checked 21 Dec); reopening date not confirmed"
+  "why": "Toy Library: last session before Christmas was Wed 23 Dec (their Instagram, via Emma 27 Dec)"
  },
  "216": {
   "name": "Stay and Play – Morning Session",
@@ -28,7 +28,7 @@
     "2027-01-04"
    ]
   ],
-  "why": "Toy Library: not open over Christmas (Emma checked 21 Dec); reopening date not confirmed"
+  "why": "Toy Library: last session before Christmas was Wed 23 Dec (their Instagram, via Emma 27 Dec)"
  },
  "217": {
   "name": "Stay and Play – Monday Afternoon Session",
@@ -38,7 +38,7 @@
     "2027-01-04"
    ]
   ],
-  "why": "Toy Library: not open over Christmas (Emma checked 21 Dec); reopening date not confirmed"
+  "why": "Toy Library: last session before Christmas was Wed 23 Dec (their Instagram, via Emma 27 Dec)"
  },
  "218": {
   "name": "Stay and Play – Tue & Fri Afternoon Session",
@@ -48,7 +48,7 @@
     "2027-01-04"
    ]
   ],
-  "why": "Toy Library: not open over Christmas (Emma checked 21 Dec); reopening date not confirmed"
+  "why": "Toy Library: last session before Christmas was Wed 23 Dec (their Instagram, via Emma 27 Dec)"
  },
  "219": {
   "name": "Stay and Play – First Saturday Session",
@@ -58,7 +58,7 @@
     "2027-01-04"
    ]
   ],
-  "why": "Toy Library: not open over Christmas (Emma checked 21 Dec); reopening date not confirmed"
+  "why": "Toy Library: last session before Christmas was Wed 23 Dec (their Instagram, via Emma 27 Dec)"
  },
  "220": {
   "name": "Stay and Play – Wednesday Afternoon (Referral)",
@@ -68,7 +68,7 @@
     "2027-01-04"
    ]
   ],
-  "why": "Toy Library: not open over Christmas (Emma checked 21 Dec); reopening date not confirmed"
+  "why": "Toy Library: last session before Christmas was Wed 23 Dec (their Instagram, via Emma 27 Dec)"
  },
  "425": {
   "name": "LM The Collective — Monday",
@@ -519,5 +519,65 @@
    ]
   ],
   "why": "The Mill Community Centre: closed until the new year, probably reopening 5 Jan (not confirmed on their page; Emma 21 Dec)"
+ },
+ "411": {
+  "name": "Magical Sensory Room — Monday",
+  "closed": [
+   [
+    "2026-12-24",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Walthamstow Toy Library: last session before Christmas was Wed 23 Dec (their Instagram, via Emma 27 Dec)"
+ },
+ "412": {
+  "name": "Magical Sensory Room — Tuesday",
+  "closed": [
+   [
+    "2026-12-24",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Walthamstow Toy Library: last session before Christmas was Wed 23 Dec (their Instagram, via Emma 27 Dec)"
+ },
+ "413": {
+  "name": "Magical Sensory Room — Wednesday",
+  "closed": [
+   [
+    "2026-12-24",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Walthamstow Toy Library: last session before Christmas was Wed 23 Dec (their Instagram, via Emma 27 Dec)"
+ },
+ "414": {
+  "name": "Magical Sensory Room — Thursday",
+  "closed": [
+   [
+    "2026-12-24",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Walthamstow Toy Library: last session before Christmas was Wed 23 Dec (their Instagram, via Emma 27 Dec)"
+ },
+ "415": {
+  "name": "Magical Sensory Room — Friday",
+  "closed": [
+   [
+    "2026-12-24",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Walthamstow Toy Library: last session before Christmas was Wed 23 Dec (their Instagram, via Emma 27 Dec)"
+ },
+ "123": {
+  "name": "Hartbeeps Baby Bells (Baby Massage)",
+  "closed": [
+   [
+    "2026-12-24",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Walthamstow Toy Library: last session before Christmas was Wed 23 Dec (their Instagram, via Emma 27 Dec)"
  }
 }
