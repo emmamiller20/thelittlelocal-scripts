@@ -621,8 +621,8 @@ def eventbrite_sessions():
     for org in EB_ORGANISERS:
         cont = None
         while calls < 30:
-            q = {'status': 'live', 'order_by': 'start_asc', 'time_filter': 'current_future',
-                 'expand': 'venue,ticket_availability', 'page_size': '50'}
+            # this endpoint takes status, order_by and expand (not time_filter or page_size)
+            q = {'status': 'live', 'order_by': 'start_asc', 'expand': 'venue,ticket_availability'}
             if cont:
                 q['continuation'] = cont
             try:
@@ -634,7 +634,7 @@ def eventbrite_sessions():
                 if e.code != 400:
                     raise
                 # retry with only the basic options, in case one of the extras isn't allowed here
-                q = {k: v for k, v in q.items() if k in ('status', 'continuation', 'page_size')}
+                q = {k: v for k, v in q.items() if k in ('status', 'continuation')}
                 try:
                     data = eventbrite(f'organizers/{org.strip()}/events/', q)
                 except urllib.error.HTTPError as e2:
