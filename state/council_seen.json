@@ -1,4 +1,10 @@
 {
+ "/events/adult-knitting-club-north-chingford-library": {
+  "area": true,
+  "first": "2026-12-27",
+  "kids": true,
+  "title": "Adult Knitting Club at North Chingford Library"
+ },
  "/events/biodiversity-action-team": {
   "area": true,
   "first": "2026-12-20",
@@ -65,6 +71,18 @@
   "kids": true,
   "title": "Homerton Vaccination Clinic Drop-in at Best Start Family Hub: Queens Road"
  },
+ "/events/it-support-session-lea-bridge-library": {
+  "area": true,
+  "first": "2026-12-27",
+  "kids": true,
+  "title": "IT Support Session at Lea Bridge library"
+ },
+ "/events/it-support-session-north-chingford-library": {
+  "area": true,
+  "first": "2026-12-27",
+  "kids": true,
+  "title": "IT Support Session at North Chingford library"
+ },
  "/events/langthorne-winter-craft-and-create": {
   "area": true,
   "first": "2026-12-20",
@@ -82,6 +100,12 @@
   "first": "2026-12-22",
   "kids": true,
   "title": "Quit Right Waltham Forest at Walthamstow Library"
+ },
+ "/events/space4all-youth-space-cotch": {
+  "area": true,
+  "first": "2026-12-27",
+  "kids": false,
+  "title": "Space4All Youth Space at The Cotch"
  },
  "/events/space4all-youth-space-wood-street-library": {
   "area": true,

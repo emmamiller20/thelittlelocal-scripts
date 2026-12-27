@@ -1,0 +1,47 @@
+[
+ {
+  "detail": "This site turns away automated visits (403); its pages need checking by hand",
+  "event": "harvester.co.uk",
+  "kind": "blocked",
+  "url": "harvester.co.uk"
+ },
+ {
+  "detail": "This site turns away automated visits (202); its pages need checking by hand",
+  "event": "bogglebeats.co.uk",
+  "kind": "blocked",
+  "url": "bogglebeats.co.uk"
+ },
+ {
+  "cost": "Free, booking required",
+  "detail": "Adult Knitting Club at North Chingford Library",
+  "kind": "new council",
+  "often": "Every Monday",
+  "suitable": "",
+  "title": "Adult Knitting Club at North Chingford Library",
+  "url": "https://www.walthamforest.gov.uk/events/adult-knitting-club-north-chingford-library",
+  "when": "Monday 28 December 2026 - 11:30am to 2:30pm",
+  "where": ""
+ },
+ {
+  "cost": "Free, just turn up",
+  "detail": "IT Support Session at Lea Bridge library",
+  "kind": "new council",
+  "often": "",
+  "suitable": "",
+  "title": "IT Support Session at Lea Bridge library",
+  "url": "https://www.walthamforest.gov.uk/events/it-support-session-lea-bridge-library",
+  "when": "Monday 28 December 2026 - 2pm to 3pm",
+  "where": ""
+ },
+ {
+  "cost": "Free, just turn up",
+  "detail": "IT Support Session at North Chingford library",
+  "kind": "new council",
+  "often": "Every Monday",
+  "suitable": "",
+  "title": "IT Support Session at North Chingford library",
+  "url": "https://www.walthamforest.gov.uk/events/it-support-session-north-chingford-library",
+  "when": "Monday 28 December 2026 - 2pm to 3pm",
+  "where": ""
+ }
+]
