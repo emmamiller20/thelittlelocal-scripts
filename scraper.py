@@ -638,7 +638,7 @@ def eventbrite_sessions():
     out, calls = [], 0
     for org in EB_ORGANISERS:
         cont = None
-        while calls < 30:
+        while calls < 80:
             # this endpoint takes status, order_by and expand (not time_filter or page_size)
             q = {'status': 'live', 'order_by': 'start_asc', 'expand': 'venue,ticket_availability'}
             if cont:
@@ -738,10 +738,14 @@ def check_eventbrite(events):
             flag('check', url, f'Fully booked on Eventbrite: {shown}', key_extra=f'{rid}|full|{shown}',
                  event=label(r), row=rid)
     new = {}
+    grown_up = re.compile(r'(?i)adult|teen|crochet|knit|colouring|it support|english|conversation|crossword|chess|book club|'
+                          r'job|careers?|digital|wellbeing walk|over 50|senior')
     for key, hits in by_slot.items():
         if key in matched or not key[2]:
             continue
         when, s = sorted(hits, key=lambda x: x[0])[0]
+        if grown_up.search(s['name']):
+            continue   # library sessions for adults, not for the site
         new.setdefault(s['series'] or s['url'], f"{s['name']} – {when.strftime('%a %d %b %Y, %H:%M')} – {s['venue']}"
                        f"{' – fully booked' if s['sold_out'] else ''} – {s['url']}")
     if new:
