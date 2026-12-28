@@ -1,17 +1,5 @@
 [
  {
-  "bookable": false,
-  "end": "2026-12-28T14:30",
-  "free": true,
-  "name": "The Library Knitters Club @North Chingford Library",
-  "postcode": "E4 7EN",
-  "series": "415878011327",
-  "sold_out": true,
-  "start": "2026-12-28T11:30",
-  "url": "https://www.eventbrite.co.uk/e/the-library-knitters-club-north-chingford-library-tickets-717764742667",
-  "venue": "North Chingford Library"
- },
- {
   "bookable": true,
   "end": "2027-01-04T14:30",
   "free": true,
@@ -17997,6 +17985,18 @@
   "sold_out": false,
   "start": "2027-02-14T13:00",
   "url": "https://www.eventbrite.co.uk/e/dads-stay-and-play-north-chingford-library-tickets-1610595377129",
+  "venue": "North Chingford Library"
+ },
+ {
+  "bookable": true,
+  "end": "2027-02-21T14:00",
+  "free": true,
+  "name": "Dad's Stay and Play@ North Chingford Library",
+  "postcode": "E4 7EN",
+  "series": "592666289827",
+  "sold_out": false,
+  "start": "2027-02-21T13:00",
+  "url": "https://www.eventbrite.co.uk/e/dads-stay-and-play-north-chingford-library-tickets-1610595387159",
   "venue": "North Chingford Library"
  }
 ]
