@@ -28,6 +28,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'site'))
+from dates import inhol  # noqa: E402  WF school holidays
+
 BASE = 'appG42DbKfRJqFOLS'
 EVENTS_TABLE = 'tbl3LCDYBHSR1gp17'
 SOURCES_TABLE = os.environ.get('SOURCES_TABLE', 'Sources')
@@ -407,6 +410,7 @@ def check_event_page(url, rows, every=1):
 
     if council:
         f = council_fields(html)
+        checked[url]['council'] = {k: f.get(k, '') for k in ('status', 'next up', 'event date', 'how often', 'time', 'cost')}
         when = f.get('time') or f.get('event date') or f.get('date') or f.get('dates') or ''
         ended = re.match(r'(?i)\s*ended\b', f.get('event date') or '') or re.search(r'(?i)\bended\b', f.get('status') or '')
         pair = re.search(r'(\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm))\s*(?:to|-|–)\s*(\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm))', when, re.I)
@@ -686,6 +690,70 @@ def eventbrite_sessions():
     return out
 
 
+ACTIVITIES = [('dads', r'dad'), ('stay and play', r'stay ?(&|and) ?play|play ?time'), ('stories and rhymes', r'stor|rhyme'),
+              ('film club', r'film'), ('crafts', r'craft'), ('lego', r'lego|duplo|construction'), ('knitting', r'knit'),
+              ('chatter books', r'chatter'), ('sensory', r'sensory')]
+
+
+def activity_of(name):
+    n = (name or '').lower()
+    for label_, rx in ACTIVITIES:   # first match wins, so "Dads' stay and play" is 'dads'
+        if re.search(rx, n):
+            return label_
+    return ''
+
+
+def compare_council_eventbrite(events, sessions):
+    """Where a council page and the libraries' Eventbrite disagree about the same session, report it so Emma can
+    check. The website follows the council page on ordinary (non-holiday) days."""
+    eb = {}
+    for x in sessions:
+        try:
+            w = dt.datetime.fromisoformat(x['start'])
+        except ValueError:
+            continue
+        if not (TODAY <= w.date() <= TODAY + dt.timedelta(days=42)) or inhol(w.date()):
+            continue   # holidays are expected to differ; compare ordinary weeks only
+        key = (place_of(x['venue'] + ' ' + x['name']), activity_of(x['name']))
+        if key[0] and key[1]:
+            eb.setdefault(key, []).append((w, x))
+    for r in events:
+        if (r.get('status') or '').lower() != 'live' or 'walthamforest.gov.uk/events/' not in (r.get('link') or ''):
+            continue
+        cp = (checked.get(r['link'].strip()) or {}).get('council')
+        if not cp:
+            continue
+        key = (place_of((r.get('venue_name') or '') + ' ' + (r.get('event_name') or '')), activity_of(r.get('event_name')))
+        hits = eb.get(key)
+        if not key[0] or not key[1] or not hits:
+            continue
+        rid = str(r.get('id'))
+        ebdays = sorted({w.weekday() for w, _ in hits})
+        ebtimes = sorted({w.strftime('%H:%M') for w, _ in hits})
+        often = (cp.get('how often') or '').lower()
+        cdays = sorted({i for i, d in enumerate(DAYS) if d in often})
+        pair = re.search(r'(\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm))', cp.get('time') or cp.get('event date') or '', re.I)
+        ctime = to24(pair.group(1)) if pair else ''
+        ended = re.match(r'(?i)\s*ended', cp.get('event date') or '') or 'ended' in (cp.get('status') or '').lower()
+        said = lambda ds: ' and '.join(DAYS[d].title() + 's' for d in ds)
+        url = hits[0][1]['url']
+        bits = []
+        if ended:
+            bits.append(f"the council page says \"{(cp.get('event date') or cp.get('status'))[:60]}\", but Eventbrite has "
+                        f"{said(ebdays)} sessions from {min(w for w, _ in hits).strftime('%a %d %b')}")
+        else:
+            if cdays and set(ebdays).isdisjoint(cdays):
+                bits.append(f'the council says {said(cdays)}; Eventbrite says {said(ebdays)}')
+            if ctime and set(cdays) & set(ebdays) and ctime not in ebtimes:
+                bits.append(f"the council says {ctime}; Eventbrite says {', '.join(ebtimes[:3])}")
+            if re.search(r'just turn up|drop[- ]in|no booking', (cp.get('cost') or '').lower()) and \
+                    any(x['bookable'] or x['sold_out'] for _, x in hits):
+                bits.append('the council says just turn up; Eventbrite has tickets to book')
+        if bits:
+            flag('disagree', url, 'Council and Eventbrite disagree: ' + '; '.join(bits) + '. The site follows the council.',
+                 key_extra=f"{rid}|disagree|{'|'.join(bits)}", event=label(r), row=rid, council=r['link'])
+
+
 def check_eventbrite(events):
     if not os.environ.get('EVENTBRITE_TOKEN'):
         print('Eventbrite: no EVENTBRITE_TOKEN secret yet - skipped')
@@ -712,6 +780,7 @@ def check_eventbrite(events):
             continue
         key = (when.weekday(), when.strftime('%H:%M'), place_of(s['venue'] + ' ' + s['name']))
         by_slot.setdefault(key, []).append((when, s))
+    compare_council_eventbrite(events, sessions)
     matched = set()
     live = [e for e in events if (e.get('status') or '').lower() == 'live']
     for r in live:
@@ -726,6 +795,8 @@ def check_eventbrite(events):
         for d in days:
             matched.add((d, st, place))
         rid = str(r.get('id'))
+        if 'walthamforest.gov.uk/events/' in (r.get('link') or ''):
+            continue   # council listings: see compare_council_eventbrite
         booking = (r.get('booking') or '').lower() + ' ' + (r.get('cost') or '').lower()
         url = hits[0][1]['url']
         says_booking = re.search(r'\b(book|booking required|eventbrite|register)', booking) and \
@@ -741,10 +812,14 @@ def check_eventbrite(events):
     new = {}
     grown_up = re.compile(r'(?i)adult|teen|crochet|knit|colouring|it support|english|conversation|crossword|chess|book club|'
                           r'job|careers?|digital|wellbeing walk|over 50|senior')
+    listed = {(place_of((r.get('venue_name') or '') + ' ' + (r.get('event_name') or '')), activity_of(r.get('event_name')))
+              for r in live}
     for key, hits in by_slot.items():
         if key in matched or not key[2]:
             continue
         when, s = sorted(hits, key=lambda x: x[0])[0]
+        if (key[2], activity_of(s['name'])) in listed and activity_of(s['name']):
+            continue   # we list this kind of session at this library; any difference is reported as a disagreement
         if grown_up.search(s['name']):
             continue   # library sessions for adults, not for the site
         new.setdefault(s['series'] or s['url'], f"{s['name']} – {when.strftime('%a %d %b %Y, %H:%M')} – {s['venue']}"
@@ -765,6 +840,7 @@ def write_report(n_pages, n_sources, n_events, skipped):
         ('dead', 'Pages that seem to have gone'),
         ('dead source', 'Source pages that seem to have gone'),
         ('changed', 'Changes to events we list'),
+        ('disagree', 'Council page and Eventbrite disagree (the site follows the council)'),
         ('check', 'Worth a look'),
         ('new council', 'New council events for children'),
         ('possibly new', 'Possibly new events on source pages'),
@@ -817,7 +893,7 @@ def write_notification(report_path):
     counts = {}
     for f in findings:
         counts[f['kind']] = counts.get(f['kind'], 0) + 1
-    words = {'hidden': 'hidden (ended)', 'unhidden': 'back on the site', 'dead': 'gone', 'dead source': 'source gone', 'changed': 'changed', 'check': 'worth a look',
+    words = {'disagree': 'council vs Eventbrite', 'hidden': 'hidden (ended)', 'unhidden': 'back on the site', 'dead': 'gone', 'dead source': 'source gone', 'changed': 'changed', 'check': 'worth a look',
              'new council': 'new council', 'possibly new': 'possibly new', 'blocked': "couldn't read"}
     summary = ', '.join(f'{n} {words.get(k, k)}' for k, n in counts.items())
     title = ('[TEST] ' if TEST else '') + f'Scraper: {len(findings)} to check ({TODAY.strftime("%a %d %b")})'
