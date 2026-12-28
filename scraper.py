@@ -29,7 +29,7 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'site'))
-from dates import inhol  # noqa: E402  WF school holidays
+from dates import inhol, weekdays  # noqa: E402  WF school holidays; days named in a recurrence
 
 BASE = 'appG42DbKfRJqFOLS'
 EVENTS_TABLE = 'tbl3LCDYBHSR1gp17'
@@ -241,6 +241,30 @@ def dates_in(text):
 
 def future(dates):
     return {d for d in dates if TODAY <= d <= TODAY + dt.timedelta(days=450)}
+
+
+# Most sites write "Sat 9 Jan" or "9th January" with no year. Read those too, as the next such
+# date, but only up to 4 months ahead: further out, a date with no year is more often stale text.
+LOOSE_RES = [
+    re.compile(r'\b(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?' + MON + r'\b(?!\.?,?\s*20\d\d)', re.I),
+    re.compile(r'\b' + MON + r'\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?![:.]\d)(?!,?\s*20\d\d)', re.I),
+]
+
+
+def loose_dates(text):
+    found = set()
+    for n, rx in enumerate(LOOSE_RES):
+        for m in rx.finditer(text):
+            d, mo = (m.group(1), m.group(2)) if n == 0 else (m.group(2), m.group(1))
+            for y in (TODAY.year, TODAY.year + 1):
+                try:
+                    when = dt.date(y, MONTHS[mo.lower()], int(d))
+                except (ValueError, KeyError):
+                    break
+                if TODAY <= when <= TODAY + dt.timedelta(days=120):
+                    found.add(when)
+                    break
+    return found
 
 
 def og_image(html):
@@ -512,17 +536,165 @@ def dated_lines(text):
     lines = text.split('\n')
     for i, line in enumerate(lines):
         bare = re.sub(r'\b\d{4}-\d\d-\d\d\b|\b\d\d:\d\d\b|[·\s–-]', '', line)
-        if future(dates_in(line)) and len(bare) >= 6 and not re.search(
+        if (future(dates_in(line)) or loose_dates(line)) and len(bare) >= 6 and not re.search(
                 r'(?i)next review|last (updated|reviewed)|close this panel|published|copyright|terms of service|cookie|developer society|opening (hours|times)', line):
             ctx = line if len(line) > 25 else ' · '.join(x for x in lines[max(0, i - 2):i + 2] if x and not re.fullmatch(r'[\d\s:\-–·]+', x))[:300]
             prev = lines[i - 1] if i else ''
             if prev and len(prev) < 90 and not dates_in(prev) and prev not in ctx and not re.search(
                     r'(?i)terms|privacy|cookie|copyright|developer society|sign in|log in|menu', prev):
                 ctx = prev + ' · ' + ctx   # usually the event's name, in the heading above its date
-            key = re.sub(r'\d', '#', re.sub(r'\s+', ' ', ctx.lower()))[:160]
+            # the key is the line and the heading above it, not the lines after it, so a new event
+            # appearing below an old one doesn't make the old one look new too
+            key = re.sub(r'\d', '#', re.sub(r'\s+', ' ', (prev + ' · ' + line).lower()))[:160]
             key = re.sub('|'.join(DAYS + list(MONTHS)), '', key)
             out[hashlib.sha1(key.encode()).hexdigest()[:12]] = ctx[:300]
     return out
+
+
+LINES_V = 2   # how dated lines are read; when it changes, pages get a fresh baseline without a report
+
+
+# ---------------------------------------------------------------- Bookwhen schedules
+# A Bookwhen page (bookwhen.com/<provider>) is a table: a month heading ("January, 2027", later just
+# "February"), then rows of day number, weekday, time and class name; a second class on the same day
+# leaves the date cell blank. The reader carries the month, year and day down the rows.
+WD_RE = r'(monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tues?|wed|thu(?:rs?)?|fri|sat|sun)\b\.?,?'
+TIME_RE = r'(\d{1,2}(?:[:.]\d{2})?\s?[ap]m)'
+LEAD = [
+    ('wd', re.compile(r'^' + WD_RE + r'\s*', re.I)),
+    ('day', re.compile(r'^(\d{1,2})(?:st|nd|rd|th)?\b(?![:.]\d|\s?[ap]m)\s*', re.I)),
+    ('mon', re.compile(r'^' + MON + r'\b\.?,?\s*(20\d\d)?\b,?\s*', re.I)),
+    ('time', re.compile(r'^' + TIME_RE + r'(?:\s*(?:-|–|to)\s*' + TIME_RE + r')?\s*(?:GMT|BST|UTC)?\b\s*', re.I)),
+]
+BW_JUNK = re.compile(r'(?i)(\b\d+\s+)?\b(places?|spaces?|tickets?)\s+(left|available|remaining)\b.*$|'
+                     r'\b(full|sold out|fully booked|waiting list|book now|book|join waitlist)\s*$')
+BW_NOT_TITLE = re.compile(r'(?i)^(schedule|memberships|vouchers|log ?in|sign ?in|terms|privacy|accessibility|times are shown|'
+                          r'show more|loading|basket|powered by|filter|all events|today|next|previous|cookies?)\b')
+
+
+def bookwhen_account(url):
+    m = re.match(r'https?://(?:www\.)?bookwhen\.com/([A-Za-z0-9_-]+)', url or '')
+    return m.group(1).lower() if m else ''
+
+
+def bookwhen_sessions(text):
+    """[{title, date, start, end}] read from a Bookwhen schedule page's text."""
+    out = []
+    month = year = day = wd = None
+    pending = None   # a time seen on a line of its own, waiting for the class name
+    for raw in text.split('\n'):
+        rest, got = raw.strip(), {}
+        moved = True
+        while moved and rest:
+            moved = False
+            for k, rx in LEAD:
+                if k not in got:
+                    m = rx.match(rest)
+                    if m and m.end():
+                        got[k], rest, moved = m, rest[m.end():].strip(), True
+                        break
+        cleaned = BW_JUNK.sub('', rest).strip(' ·–-|')
+        if rest and not cleaned and set(got) <= {'day'}:
+            continue   # "3 places left", "Full": not a new date
+        rest = cleaned
+        if 'mon' in got:
+            mo = MONTHS[got['mon'].group(1).lower()]
+            if got['mon'].group(2):
+                year = int(got['mon'].group(2))
+            elif year is None:
+                year = TODAY.year if mo >= TODAY.month - 1 else TODAY.year + 1
+            elif month and mo < month:
+                year += 1
+            month = mo
+            if 'day' not in got:
+                day = None
+        if 'day' in got:
+            day, wd = int(got['day'].group(1)), None
+        if 'wd' in got:
+            wd = DAYS.index(next(d for d in DAYS if d.startswith(got['wd'].group(1).lower()[:3])))
+        if 'time' in got:
+            pending = (to24(got['time'].group(1)), to24(got['time'].group(2) or '') if got['time'].group(2) else '')
+        title = rest if (rest and len(re.sub(r'[^A-Za-z]', '', rest)) >= 4 and not BW_NOT_TITLE.match(rest)
+                         and not MONTHS.get(rest.lower().rstrip(',.'))) else ''
+        if title and pending and month and year and day:
+            try:
+                when = dt.date(year, month, day)
+            except ValueError:
+                pending = None
+                continue
+            if wd is None or when.weekday() == wd:
+                out.append(dict(title=title[:120], date=when, start=pending[0], end=pending[1]))
+            pending = None
+    return out
+
+
+def row_slots(row):
+    """(weekdays, start, end) of one of our listings."""
+    wds = weekdays(row.get('recurrence_detail') or '')
+    if not wds and re.match(r'\d{4}-\d\d-\d\d$', row.get('next_date') or ''):
+        wds = [dt.date.fromisoformat(row['next_date']).weekday()]
+    return wds, (row.get('start_time') or '').strip(), (row.get('end_time') or '').strip()
+
+
+def check_bookwhen(url, text, events, name):
+    acct = bookwhen_account(url)
+    sessions = [x for x in bookwhen_sessions(text) if x['date'] >= TODAY]
+    print(f'  bookwhen {acct}: {len(sessions)} upcoming sessions read')
+    if not sessions:
+        return False   # nothing on sale, or the page didn't read: fall back to the ordinary page check
+    classes = {}
+    for x in sessions:
+        k = (re.sub(r'\s+', ' ', x['title'].lower()), x['date'].weekday(), x['start'])
+        classes.setdefault(k, dict(title=x['title'], wd=x['date'].weekday(), start=x['start'], end=x['end'], dates=[]))['dates'].append(x['date'])
+    live = [e for e in events if (e.get('status') or '').lower() == 'live']
+    ours = [e for e in live if bookwhen_account(e.get('link')) == acct]
+    named = ours + [e for e in live if e not in ours and any(
+        len(n) > 6 and n in c['title'].lower() for c in classes.values()
+        for n in [re.split(r'[–(:|]', (e.get('event_name') or '').lower())[0].strip()])]
+
+    def covered(c):
+        for r in named:
+            wds, a, b = row_slots(r)
+            if c['wd'] in wds and (not a or a == c['start'] or (b and a <= c['start'] < b)):
+                return True
+        return False
+
+    seen = set(checked[url].get('bw_seen', []))
+    fresh = []
+    for k, c in sorted(classes.items(), key=lambda kv: (kv[1]['wd'], kv[1]['start'])):
+        key = f"{k[0]}|{k[1]}|{k[2]}"
+        if covered(c) or key in seen:
+            continue
+        low = c['title'].lower()
+        if any(w in low for w in ('pregnan', 'antenatal', 'prenatal', 'hypnobirth', 'birth prep')) or re.search(
+                r'(?i)\badults?\b|adults only|grown[- ]ups only|choir|teens?\b', low):
+            continue
+        seen.add(key)
+        end = f"–{c['end']}" if c['end'] else ''
+        fresh.append(f"{c['title']} – {DAYS[c['wd']].title()}s {c['start']}{end}, {len(c['dates'])} date(s) "
+                     f"from {min(c['dates']):%a %d %b %Y}")
+    checked[url]['bw_seen'] = sorted(seen)
+    if fresh:
+        flag('possibly new', url, f'{len(fresh)} class(es) on Bookwhen we don\'t list', key_extra='bw|' + '|'.join(fresh)[:500],
+             source=name, lines=fresh[:15], more=max(0, len(fresh) - 15), first_look=False)
+
+    # our listings from this provider that the schedule no longer shows
+    last = max(x['date'] for x in sessions)
+    upto = min(last, TODAY + dt.timedelta(days=42))
+    for r in ours:
+        wds, a, b = row_slots(r)
+        if not wds:
+            continue
+        expect = [TODAY + dt.timedelta(days=i) for i in range((upto - TODAY).days + 1)]
+        expect = [d for d in expect if d.weekday() in wds and not inhol(d)]
+        if not expect:
+            continue
+        hit = [x for x in sessions if x['date'] in expect and (not a or a == x['start'] or (b and a <= x['start'] < b))]
+        if not hit:
+            when = ', '.join(DAYS[w].title() + 's' for w in wds) + (f' {a}' if a else '')
+            flag('check', url, f'Bookwhen shows no {when} sessions between {expect[0]:%d %b} and {expect[-1]:%d %b %Y}',
+                 key_extra=f"bwmiss|{r.get('id')}|{expect[0]}", event=label(r), row=r.get('id'))
+    return True
 
 
 def check_source(src, events, known_names):
@@ -541,9 +713,16 @@ def check_source(src, events, known_names):
              key_extra=host(url), source=host(url))
         return
     text = page_text(html)
+    if bookwhen_account(url) and url.rstrip('/').count('/') == 3:
+        if check_bookwhen(url, text, events, name):   # a provider's whole Bookwhen schedule, read class by class
+            return
     now = dated_lines(text)
     before = checked[url].get('lines')
+    upgraded = before is not None and checked[url].get('lines_v') != LINES_V
     checked[url]['lines'] = sorted(now)
+    checked[url]['lines_v'] = LINES_V
+    if upgraded:
+        return   # the scraper now reads more dates: take a fresh baseline quietly instead of reporting every page
     first_look = before is None
     new = [now[k] for k in now if before is None or k not in before]
     h = host(url)
@@ -958,8 +1137,18 @@ def main():
                 skipped.append(f"{s.get('source_name') or url} – {s.get('scrape_difficulty')} ({url})")
             continue
         every = days_for(s.get('check_every'))
+        if bookwhen_account(url):
+            every = min(every, 7)   # class schedules change often; reading one is cheap
         if due(url, every):
             src_todo.append(s)
+    # every Bookwhen provider we list gets its whole schedule watched weekly, Sources row or not
+    for e in live:
+        acct = bookwhen_account(e.get('link'))
+        url = f'https://bookwhen.com/{acct}'
+        if acct and url not in source_urls:
+            source_urls.add(url)
+            if due(url, 7):
+                src_todo.append({'url': url, 'source_name': f'Bookwhen: {acct}', 'check_every': 'Weekly'})
     print(f'Due today: {len(todo)} event pages, {len(src_todo)} source pages')
 
     n_ev = n_src = 0
