@@ -200,9 +200,22 @@ TIME_ANY = re.compile(r'\b\d{1,2}(?:[:.]\d{2})?\s?(?:am|pm)\b|\b\d{1,2}:\d{2}\b'
 def page_text(html):
     # Event pages often keep the date in structured data (JSON-LD) rather than in visible text.
     extra = []
-    for blob in re.findall(r'(?is)<script[^>]+ld\+json[^>]*>(.*?)</script>', html)[:5]:
-        for m in re.finditer(r'"(?:startDate|endDate)"\s*:\s*"(\d{4}-\d\d-\d\d)(?:T(\d\d:\d\d))?', blob):
-            extra.append(m.group(1) + (' ' + m.group(2) if m.group(2) else ''))
+    for blob in re.findall(r'(?is)<script[^>]+ld\+json[^>]*>(.*?)</script>', html)[:8]:
+        try:
+            data = json.loads(blob)
+        except ValueError:
+            continue
+        stack = [data]
+        while stack and len(extra) < 200:
+            x = stack.pop()
+            if isinstance(x, list):
+                stack.extend(x)
+            elif isinstance(x, dict):
+                if x.get('startDate') and x.get('name'):
+                    m = re.match(r'(\d{4}-\d\d-\d\d)(?:T(\d\d:\d\d))?', str(x['startDate']))
+                    if m:   # an event's own name with its date, so a report line says what it is
+                        extra.append(f"{str(x['name']).strip()[:120]} – {m.group(1)}" + (f' {m.group(2)}' if m.group(2) else ''))
+                stack.extend(v for v in x.values() if isinstance(v, (dict, list)))
     h = re.sub(r'(?is)<(script|style|noscript|svg|template)[^>]*>.*?</\1>', ' ', html)
     h = re.sub(r'(?i)<br\s*/?>|</?(p|div|li|tr|td|th|h[1-6]|dt|dd|section|article|header|footer|ul|ol|table|option)\b[^>]*>', '\n', h)
     h = htmllib.unescape(re.sub(r'<[^>]+>', ' ', h))
@@ -494,10 +507,13 @@ def dated_lines(text):
     out = {}
     lines = text.split('\n')
     for i, line in enumerate(lines):
-        if future(dates_in(line)) and not re.search(r'(?i)next review|last (updated|reviewed)|close this panel|published|copyright', line):
-            ctx = line if len(line) > 25 else ' · '.join(x for x in lines[max(0, i - 2):i + 2] if x)[:300]
+        bare = re.sub(r'\b\d{4}-\d\d-\d\d\b|\b\d\d:\d\d\b|[·\s–-]', '', line)
+        if future(dates_in(line)) and len(bare) >= 6 and not re.search(
+                r'(?i)next review|last (updated|reviewed)|close this panel|published|copyright|terms of service|cookie|developer society|opening (hours|times)', line):
+            ctx = line if len(line) > 25 else ' · '.join(x for x in lines[max(0, i - 2):i + 2] if x and not re.fullmatch(r'[\d\s:\-–·]+', x))[:300]
             prev = lines[i - 1] if i else ''
-            if prev and len(prev) < 90 and not dates_in(prev) and prev not in ctx:
+            if prev and len(prev) < 90 and not dates_in(prev) and prev not in ctx and not re.search(
+                    r'(?i)terms|privacy|cookie|copyright|developer society|sign in|log in|menu', prev):
                 ctx = prev + ' · ' + ctx   # usually the event's name, in the heading above its date
             key = re.sub(r'\d', '#', re.sub(r'\s+', ' ', ctx.lower()))[:160]
             key = re.sub('|'.join(DAYS + list(MONTHS)), '', key)
@@ -568,14 +584,16 @@ def discover_council(events, known_names):
                      r'parents? and|years? old|months|nursery|stay and play|rhyme|story ?time|half term|holiday)\b', re.I)
     adult = re.compile(r'\b(adults? only|18\+|over 18s|for adults|over 50s|older people|seniors|job|careers?|employment|'
                        r'pregnan|antenatal|youth|teen|young people aged 1[1-9]|aged 1[3-9]|clinic|vaccination|childminder|'
-                       r'violence|vawg|coffee and chat|volunteer|biodiversity|drop[- ]in for adults|support group|invitation only)\b', re.I)
+                       r'violence|vawg|coffee and chat|volunteer|biodiversity|drop[- ]in for adults|support group|invitation only|'
+                       r'adult|it support|digital|quit right|stop smoking|smoking|community drop[- ]in|dental|money advice|'
+                       r'benefits|housing|cost of living|blood pressure|health check)', re.I)
     for s in todo[:40]:
         url = 'https://www.walthamforest.gov.uk' + s
         status, final, html, how = fetch(url)
         if status != 200:
             continue
         f = council_fields(html)
-        text = page_text(html)
+        text = page_text(council_main(html))   # this event only - not the "More events" cards below it
         pcs = set(re.findall(r'\b(E1[01]|E17|E4)\s?\d[A-Z]{2}\b', text))
         is_kid = bool(kid.search(f.get('title', '') + ' ' + text[:3000])) and \
             not adult.search(f.get('title', '') + ' ' + (f.get('suitable for') or '') + ' ' + (f.get('cost') or ''))
