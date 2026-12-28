@@ -622,7 +622,8 @@ PLACES = ['north chingford', 'chingford', 'hale end', 'higham hill', 'wood stree
 
 def place_of(text):
     t = (text or '').lower()
-    return next((p for p in PLACES if p in t), '')
+    p = next((p for p in PLACES if p in t), '')
+    return 'chingford' if p == 'north chingford' else p   # Chingford Library is at North Chingford (The Green)
 
 
 def eventbrite(path, params):
