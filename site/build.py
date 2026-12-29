@@ -299,10 +299,10 @@ if len(top) >= 5:
     kc = kind_groups()
     G.append(('top-10-free-things-to-do-in-waltham-forest', 'Top Free Kids Events Waltham Forest',
         'Top Free Kids Events Waltham Forest',
-        'Ten free things for little ones, from regular weekly sessions to one-off events, chosen for a mix of areas, ages and kinds of activity. Too many stay and plays to choose between? Start with the kinds of session below.',
-        'Free things to do with kids in Waltham Forest: stay and plays, story times, music and more across Walthamstow, Leyton, Leytonstone and Chingford.',
+        'Free events and activities for kids in Waltham Forest, from weekly sessions to one-off events. Too many stay and plays to choose between? Start with the kinds of session below.',
+        'Top free kids events in Waltham Forest: stay and plays, story times, music and more across Walthamstow, Leyton, Leytonstone and Chingford.',
         len(free), ('<section class="gsec"><h2>Free, by kind</h2><p class="sub">Tap a kind of session to see every one.</p>' + open_groups(kc, 'free') + '</section>' if kc else '')
-        + '<section class="gsec"><h2>Ten to start with</h2><div class="grid">' + ''.join(gcard(e, i + 1) for i, e in enumerate(top)) + '</div></section>' + see_all('/whats-on/?band=Free', f'See all {len(free)} free activities'), 32504627))
+        + '<section class="gsec"><h2>Our picks to start with</h2><div class="grid">' + ''.join(gcard(e, i + 1) for i, e in enumerate(top)) + '</div></section>' + see_all('/whats-on/?band=Free', f'See all {len(free)} free activities'), 32504627))
 # 2. Baby and toddler events, grouped by what a parent is looking for
 little = [e for e in events if is_little(e)]
 CATS = [('Stay and plays', 'Drop-in play with other babies and toddlers. The easiest place to start.', lambda e: e['type'] == 'Stay & Play' or re.search(r'stay (and|&) play', e['name'], re.I), 'Stay & Play'),
