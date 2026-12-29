@@ -29,7 +29,7 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'site'))
-from dates import inhol, weekdays  # noqa: E402  WF school holidays; days named in a recurrence
+from dates import BANK, inhol, monthly_next, weekdays  # noqa: E402  WF holidays; days named in a recurrence
 
 BASE = 'appG42DbKfRJqFOLS'
 EVENTS_TABLE = 'tbl3LCDYBHSR1gp17'
@@ -300,6 +300,57 @@ def council_main(html):
     return html
 
 
+def load_closures():
+    """site/closures.json: our event id -> closed date ranges (the website skips those dates)."""
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'site', 'closures.json'), encoding='utf-8') as fh:
+            return {str(k): [(dt.date.fromisoformat(a), dt.date.fromisoformat(b)) for a, b in v['closed']]
+                    for k, v in json.load(fh).items() if not k.startswith('_')}
+    except (FileNotFoundError, ValueError, KeyError, TypeError):
+        return {}
+
+
+CLOSED = load_closures()
+
+
+def our_next(row, after=None):
+    """The next date the website would show for one of our listings - the same rules as site/build.py,
+    our own closures included. None when it can't be worked out."""
+    def d(x):
+        try:
+            return dt.date.fromisoformat((x or '')[:10])
+        except ValueError:
+            return None
+    nd, ex = d(row.get('next_date')), d(row.get('expiry_date'))
+    if not nd:
+        return None
+    rec, freq = row.get('recurrence_detail') or '', (row.get('frequency') or '').lower()
+    term = 'yes' in (row.get('term_time') or '').lower()
+    shut = CLOSED.get(str(row.get('id')), [])
+    start = max(nd, after or TODAY)
+    if monthly_next(rec, start):
+        cur = start
+        for _ in range(14):
+            m = monthly_next(rec, cur)
+            if not m or (ex and m > ex):
+                return None
+            if not any(a <= m <= b for a, b in shut):
+                return m
+            cur = m + dt.timedelta(days=1)
+        return None
+    wds = weekdays(rec)
+    if freq.startswith(('one', 'annual')) or not wds:
+        return nd if nd >= start else None
+    cur = start
+    for _ in range(400):
+        if ex and cur > ex:
+            return None
+        if cur.weekday() in wds and cur not in BANK and not (term and inhol(cur)) and not any(a <= cur <= b for a, b in shut):
+            return cur
+        cur += dt.timedelta(days=1)
+    return None
+
+
 def council_fields(html):
     """WF Council event pages keep their details as label/value pairs (<dt>/<dd> or plain lines)."""
     html = council_main(html)
@@ -459,6 +510,20 @@ def check_event_page(url, rows, every=1):
                     del hidden[rid]
                     flag('unhidden', url, 'Back on the website – the council page shows new dates again',
                          key_extra=f"{rid}|unhidden|{TODAY}", event=label(r), row=rid)
+        # "Next up" later than the next date we'd show: probably a break we don't know about (Emma, 29 Dec)
+        nxt = f.get('next up') or ''
+        council_next = min(future(dates_in(nxt)) or loose_dates(nxt) or {None}, key=lambda x: x or dt.date.max)
+        if council_next:
+            for r in rows:
+                # from tomorrow: the run is in the evening, when the council may already show the session after today's
+                ours = our_next(r, after=TODAY + dt.timedelta(days=1))
+                if ours and council_next > ours:   # our closures are already allowed for in `ours`
+                    rid = str(r.get('id'))
+                    gap_to = council_next - dt.timedelta(days=1)
+                    flag('disagree', url, f"The council's next session is {council_next:%a %d %b %Y}; we show {ours:%a %d %b %Y}. "
+                         f"Probably a break from {ours:%d %b} to {gap_to:%d %b %Y} - a closure for those dates would fix it.",
+                         key_extra=f"{rid}|nextup|{council_next}", event=label(r), row=rid,
+                         closure=[ours.isoformat(), gap_to.isoformat()], council_next=council_next.isoformat())
         often = (f.get('how often') or '') + ' ' + (f.get('event date') or '')
         cost = f.get('cost') or f.get('price') or ''
         for r in rows:
@@ -1036,7 +1101,7 @@ def write_report(n_pages, n_sources, n_events, skipped):
         ('dead', 'Pages that seem to have gone'),
         ('dead source', 'Source pages that seem to have gone'),
         ('changed', 'Changes to events we list'),
-        ('disagree', 'Council page and Eventbrite disagree (the site follows the council)'),
+        ('disagree', 'Council page disagrees with Eventbrite or with our dates (the site follows the council)'),
         ('check', 'Worth a look'),
         ('new council', 'New council events for children'),
         ('possibly new', 'Possibly new events on source pages'),
@@ -1089,7 +1154,7 @@ def write_notification(report_path):
     counts = {}
     for f in findings:
         counts[f['kind']] = counts.get(f['kind'], 0) + 1
-    words = {'disagree': 'council vs Eventbrite', 'hidden': 'hidden (ended)', 'unhidden': 'back on the site', 'dead': 'gone', 'dead source': 'source gone', 'changed': 'changed', 'check': 'worth a look',
+    words = {'disagree': 'council disagrees', 'hidden': 'hidden (ended)', 'unhidden': 'back on the site', 'dead': 'gone', 'dead source': 'source gone', 'changed': 'changed', 'check': 'worth a look',
              'new council': 'new council', 'possibly new': 'possibly new', 'blocked': "couldn't read"}
     summary = ', '.join(f'{n} {words.get(k, k)}' for k, n in counts.items())
     title = ('[TEST] ' if TEST else '') + f'Scraper: {len(findings)} to check ({TODAY.strftime("%a %d %b")})'
@@ -1113,7 +1178,7 @@ def main():
     if sources:
         print('Sources columns:', sorted({k for s in sources for k in s}))
     events = airtable(EVENTS_TABLE, ['id', 'event_name', 'venue_name', 'status', 'link', 'start_time', 'end_time',
-                                     'recurrence_detail', 'frequency', 'next_date', 'term_time', 'cost', 'booking'])
+                                     'recurrence_detail', 'frequency', 'next_date', 'expiry_date', 'term_time', 'cost', 'booking'])
     print(f'{len(sources)} sources, {len(events)} events ({api_calls} Airtable reads)')
 
     live = [e for e in events if (e.get('status') or '').lower() == 'live' and (e.get('link') or '').startswith('http')]
