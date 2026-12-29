@@ -2,7 +2,7 @@
  "0165fc9b9cceac4e": {
   "first": "2026-12-20",
   "kind": "changed",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-walthamstow-library"
  },
  "0260c132dea58efa": {
@@ -17,11 +17,35 @@
   "last": "2026-12-25",
   "url": "https://www.achurchnearyou.com/church/6683/service-and-events/events-all/"
  },
+ "0b9920db2c1ed177": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/stay-play-session-wood-street-library-tickets-1105674515239"
+ },
+ "0e2ced2f56d79f3c": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/dads-coffee-morning-stay-play-lea-bridge-library-tickets-2005510633291"
+ },
  "107dca81a833b998": {
   "first": "2026-12-20",
   "kind": "changed",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-walthamstow-library"
+ },
+ "1451939309dd94e7": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/rhyme-timehigham-hill-library-tickets-1377449872649"
+ },
+ "19a4d61458bbb1b8": {
+  "first": "2026-12-29",
+  "kind": "possibly new",
+  "last": "2026-12-29",
+  "url": "https://bookwhen.com/musicalgiants"
  },
  "19ec18825c2b0ec1": {
   "first": "2026-12-28",
@@ -32,13 +56,13 @@
  "1b74141dec22ea2e": {
   "first": "2026-12-21",
   "kind": "dead",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.thisisyonder.com/studiobooking"
  },
  "1f9792336b3a18de": {
   "first": "2026-12-21",
   "kind": "dead",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.walthamforest.gov.uk/events/starting-solids-workshop-best-start-family-hub-chingford"
  },
  "21ff21aeab429f69": {
@@ -50,7 +74,7 @@
  "2689a4eb05b9281b": {
   "first": "2026-12-20",
   "kind": "changed",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.walthamforest.gov.uk/events/infant-feeding-group-session-best-start-family-hub-leytonstone"
  },
  "2775bed595934573": {
@@ -62,7 +86,7 @@
  "27874b814c76dcdc": {
   "first": "2026-12-22",
   "kind": "dead",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.walthamforest.gov.uk/events/stay-and-play-chapel-end-early-years-centre"
  },
  "292549154cb59549": {
@@ -70,6 +94,18 @@
   "kind": "possibly new",
   "last": "2026-12-23",
   "url": "https://www.achurchnearyou.com/church/6238/service-and-events/events-all/"
+ },
+ "2a3110f28275edaa": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/chatter-books-wood-street-library-tickets-1997046245078"
+ },
+ "2c1c57427639a4bf": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/leytonstone-library-kids-film-club-tickets-2004423623014"
  },
  "2cc73d0c506e7f8c": {
   "first": "2026-12-23",
@@ -80,7 +116,7 @@
  "2e1b2f4f6158bf9c": {
   "first": "2026-12-21",
   "kind": "dead",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.walthamforest.gov.uk/children-young-people-and-families"
  },
  "2ed08718028c9792": {
@@ -88,6 +124,12 @@
   "kind": "dead",
   "last": "2026-12-26",
   "url": "https://whatsonwalthamstow.co.uk/events/wood-street-wonderland-festive-market/"
+ },
+ "39cd250195bcce5c": {
+  "first": "2026-12-29",
+  "kind": "possibly new",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/o/11667141273"
  },
  "3a4d39bdc62a4a86": {
   "first": "2026-12-21",
@@ -98,8 +140,14 @@
  "3a5c67953345f7a9": {
   "first": "2026-12-20",
   "kind": "changed",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-walthamstow-library"
+ },
+ "3c05ed8b7b711dd2": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/stay-play-session-wood-street-library-tickets-1105674515239"
  },
  "3dfaf077ca403f7c": {
   "first": "2026-12-28",
@@ -110,8 +158,14 @@
  "3f9e31b8e104f1a5": {
   "first": "2026-12-21",
   "kind": "dead",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.walthamforest.gov.uk/events/christmas-square"
+ },
+ "409647740186a365": {
+  "first": "2026-12-29",
+  "kind": "possibly new",
+  "last": "2026-12-29",
+  "url": "https://bookwhen.com/singingmamasjen"
  },
  "44bcd32a581ba39b": {
   "first": "2026-12-28",
@@ -125,6 +179,18 @@
   "last": "2026-12-20",
   "url": "https://www.walthamforest.gov.uk/events/story-time-leytonstone-library"
  },
+ "462251d0aed4e5df": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/story-time-at-leytonstone-library-tickets-2004424245877"
+ },
+ "46888ad58e670123": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/daddys-stay-play-leyton-library-tickets-1982076673687"
+ },
  "46ef6430f8ac6506": {
   "first": "2026-12-20",
   "kind": "hidden",
@@ -136,6 +202,12 @@
   "kind": "unhidden",
   "last": "2026-12-22",
   "url": "https://www.walthamforest.gov.uk/events/story-time-leytonstone-library"
+ },
+ "4ba00efc1da4c004": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/stay-play-at-leytonstone-library-tickets-2004424982079"
  },
  "4eaeb1e37bdd95d9": {
   "first": "2026-12-27",
@@ -149,11 +221,23 @@
   "last": "2026-12-20",
   "url": "https://www.walthamforest.gov.uk/events/kids-crafts-wood-street-library-saturday"
  },
+ "514b24c9fe1d07e6": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/dads-stay-and-play-north-chingford-library-tickets-1610595326979"
+ },
  "5319972a4c591486": {
   "first": "2026-12-21",
   "kind": "dead source",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.hartbeeps.com/north-east-london"
+ },
+ "5320a56af284eca0": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/lego-club-lea-bridge-library-tickets-2005510389562"
  },
  "53a5d04b8cc27047": {
   "first": "2026-12-23",
@@ -161,10 +245,16 @@
   "last": "2026-12-23",
   "url": "https://www.walthamforest.gov.uk/events/kids-film-club-wood-street-library"
  },
+ "53b93fc8326bc00d": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/stay-play-session-lea-bridge-library-tickets-1704331885549"
+ },
  "54df620ae932b43e": {
   "first": "2026-12-21",
   "kind": "dead source",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.goodshepherdstudios.co.uk/"
  },
  "552f2b88a792a5c0": {
@@ -176,7 +266,7 @@
  "55e7f7d64b60bb90": {
   "first": "2026-12-20",
   "kind": "changed",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.walthamforest.gov.uk/events/stay-and-play-greenleaf-primary-school"
  },
  "5702d0aaccc1e8b6": {
@@ -206,13 +296,13 @@
  "61a6d57c44a0c002": {
   "first": "2026-12-21",
   "kind": "blocked",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "happity.co.uk"
  },
  "61a822affee647a6": {
   "first": "2026-12-21",
   "kind": "dead source",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.allsaintshp.org.uk/events"
  },
  "6260c43da6058731": {
@@ -248,8 +338,14 @@
  "673917e6f0a01be1": {
   "first": "2026-12-21",
   "kind": "dead",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.goodshepherdstudios.co.uk/"
+ },
+ "68efb40d8711ad33": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/urdu-story-time-wood-street-library-tickets-1012907362187"
  },
  "6bc39b6841dc6dd1": {
   "first": "2026-12-20",
@@ -257,22 +353,52 @@
   "last": "2026-12-20",
   "url": "https://www.walthamforest.gov.uk/events/stay-and-play-leytonstone-library-wednesday"
  },
+ "6cd8fa8ac0e74993": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/under-5s-duplo-club-leyton-library-tickets-1982070215370"
+ },
  "6e1574884a16fe1f": {
   "first": "2026-12-20",
   "kind": "hidden",
   "last": "2026-12-20",
   "url": "https://www.walthamforest.gov.uk/events/baby-massage-best-start-family-hub-leytonstone"
  },
+ "6e5f35ceb57d98f3": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/free-stay-play-time-hale-end-library-tickets-727394104347"
+ },
+ "6f7811bb96d6321f": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/upcycled-kids-craft-north-chingford-library-tickets-1358558126929"
+ },
+ "6f9f9bf33b6bf6a0": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/arty-crafty-saturday-leyton-library-tickets-1982073676723"
+ },
  "6fb1a1324cad53b5": {
   "first": "2026-12-21",
   "kind": "dead",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.goodshepherdstudios.co.uk/"
+ },
+ "71eb0cc03970a77b": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/crafty-families-lea-bridge-library-tickets-2005299485743"
  },
  "7644cb6606e3f642": {
   "first": "2026-12-20",
   "kind": "changed",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.walthamforest.gov.uk/events/play-and-learn-under-2s-best-start-family-hub-chingford"
  },
  "76c2075e53a1ed78": {
@@ -286,6 +412,12 @@
   "kind": "possibly new",
   "last": "2026-12-21",
   "url": "https://www.better.org.uk/leytonstone"
+ },
+ "7bb04345afe053a3": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/dads-stay-and-play-north-chingford-library-tickets-1610595326979"
  },
  "7be85d42e6c1a5bb": {
   "first": "2026-12-28",
@@ -308,8 +440,14 @@
  "7db0f1538279d57e": {
   "first": "2026-12-21",
   "kind": "dead",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.hartbeeps.com/north-east-london/venues/st-marys-welcome-centre"
+ },
+ "7dbc349232217ebe": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/story-and-rhymes-chingford-library-tickets-719859076877"
  },
  "7ebd058e11826af9": {
   "first": "2026-12-23",
@@ -338,19 +476,25 @@
  "80f8dd23ffa58cba": {
   "first": "2026-12-23",
   "kind": "dead",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-leyton-library"
  },
  "83401d953a50f37e": {
   "first": "2026-12-21",
   "kind": "dead",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.walthamforest.gov.uk/children-young-people-and-families"
+ },
+ "895c72054626255e": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/kids-craft-session-wood-street-library-tickets-1105645759229"
  },
  "8c7db49a0131ae6f": {
   "first": "2026-12-21",
   "kind": "dead",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.goodshepherdstudios.co.uk/"
  },
  "8f171cd10e6c6f54": {
@@ -365,11 +509,29 @@
   "last": "2026-12-28",
   "url": "ticketsource.com"
  },
+ "9695c59581917585": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/kids-film-club-wood-street-library-tickets-1106430676939"
+ },
+ "9814a352b00b24bd": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/dads-stay-play-leytonstone-library-tickets-2004386500981"
+ },
  "9adcb6880c0ae18e": {
   "first": "2026-12-28",
   "kind": "changed",
   "last": "2026-12-28",
   "url": "https://www.eventbrite.co.uk/e/stay-play-session-wood-street-library-tickets-1105674495179"
+ },
+ "9b00f67b9e29c8ce": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/kids-lego-club-wood-street-library-tickets-1994669865262"
  },
  "9bb5210627a29f22": {
   "first": "2026-12-22",
@@ -386,7 +548,7 @@
  "9e4f1431f2fb3d87": {
   "first": "2026-12-21",
   "kind": "dead",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.goodshepherdstudios.co.uk/"
  },
  "a0899f252a84519d": {
@@ -407,6 +569,12 @@
   "last": "2026-12-21",
   "url": "https://www.walthamforest.gov.uk/events/kids-film-club-wood-street-library"
  },
+ "a4d434c40dde10e5": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/free-stay-play-time-hale-end-library-tickets-727394104347"
+ },
  "a66e20632126dc7f": {
   "first": "2026-12-27",
   "kind": "blocked",
@@ -422,8 +590,14 @@
  "a73dcd52f18aafb6": {
   "first": "2026-12-23",
   "kind": "dead",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.walthamforest.gov.uk/events/lets-create-seddon-centre-leyton"
+ },
+ "a7cc223bb77324cc": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/rocket-notebook-craft-higham-hill-library-tickets-2007563029062"
  },
  "a8251349f80c9091": {
   "first": "2026-12-24",
@@ -440,19 +614,19 @@
  "aa11c99f64e939b1": {
   "first": "2026-12-25",
   "kind": "dead",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.havenhouse.org.uk/event/grotto"
  },
  "ac62652a73c2a5c6": {
   "first": "2026-12-21",
   "kind": "dead source",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.thisisyonder.com/studiobooking"
  },
  "acd94b1731dd9eab": {
   "first": "2026-12-23",
   "kind": "blocked",
-  "last": "2026-12-26",
+  "last": "2026-12-29",
   "url": "chingfordmarket.com"
  },
  "aefa93e182fd7a5e": {
@@ -464,14 +638,32 @@
  "af912bc438511f43": {
   "first": "2026-12-21",
   "kind": "dead",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.goodshepherdstudios.co.uk/"
+ },
+ "b452d22fa4ae378c": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/stay-play-at-leytonstone-library-tickets-2004424982079"
  },
  "b9db31ece9ce559b": {
   "first": "2026-12-20",
   "kind": "check",
   "last": "2026-12-20",
   "url": "https://www.walthamforest.gov.uk/events/dads-stay-and-play-leytonstone-library"
+ },
+ "bcf67ce894d13528": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/upcycled-kids-craft-north-chingford-library-tickets-1358558126929"
+ },
+ "c266cbf616ea6f95": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/bear-craft-walthamstow-library-tickets-2007060420747"
  },
  "c6ee399ac69458c1": {
   "first": "2026-12-22",
@@ -485,10 +677,16 @@
   "last": "2026-12-25",
   "url": "https://www.kiddycompass.com/uk/london/christmas"
  },
+ "cdd130099b7ab0a3": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/free-stay-play-time-hale-end-library-tickets-727394104347"
+ },
  "d3936370e82af2a5": {
   "first": "2026-12-20",
   "kind": "changed",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "url": "https://www.walthamforest.gov.uk/events/lloyd-park-volunteer-gardening"
  },
  "d79609e3aa17900c": {
@@ -509,6 +707,24 @@
   "last": "2026-12-23",
   "url": "https://www.walthamforest.gov.uk/events/community-drop-walthamstow-library"
  },
+ "dab7166ac375ff18": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/stay-play-north-chingford-library-tuesday-sessions-tickets-818350868477"
+ },
+ "dba33372222603e0": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/kids-craft-sessions-at-leytonstone-library-tickets-1009206272127"
+ },
+ "dbac22560de04ce0": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/duplo-club-at-walthamstow-library-tickets-1984618336870"
+ },
  "dc2881f3b0629646": {
   "first": "2026-12-22",
   "kind": "check",
@@ -526,6 +742,18 @@
   "kind": "hidden",
   "last": "2026-12-21",
   "url": "https://www.walthamforest.gov.uk/events/dads-stay-and-play-leytonstone-library"
+ },
+ "e1e710d81dcab51d": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/stay-play-leyton-library-tickets-1982072819158"
+ },
+ "e645de4df2ccd6d1": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/crafty-families-lea-bridge-library-tickets-2005299485743"
  },
  "ebcb40278d06c9ca": {
   "first": "2026-12-21",
@@ -574,5 +802,11 @@
   "kind": "hidden",
   "last": "2026-12-20",
   "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-leytonstone-library"
+ },
+ "feec9e0da803ae8f": {
+  "first": "2026-12-29",
+  "kind": "disagree",
+  "last": "2026-12-29",
+  "url": "https://www.eventbrite.co.uk/e/dads-stay-play-leytonstone-library-tickets-2004386500981"
  }
 }

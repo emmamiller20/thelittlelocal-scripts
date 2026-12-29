@@ -1,0 +1,329 @@
+[
+ {
+  "detail": "1 class(es) on Bookwhen we don't list",
+  "first_look": false,
+  "kind": "possibly new",
+  "lines": [
+   "8 Somers Road – Saturdays 13:30, 1 date(s) from Sat 06 Feb 2027"
+  ],
+  "more": 0,
+  "source": "Bookwhen – Singing Mamas (Jen)",
+  "url": "https://bookwhen.com/singingmamasjen"
+ },
+ {
+  "detail": "1 class(es) on Bookwhen we don't list",
+  "first_look": false,
+  "kind": "possibly new",
+  "lines": [
+   "available – Tuesdays 16:40, 1 date(s) from Tue 09 Mar 2027"
+  ],
+  "more": 0,
+  "source": "Bookwhen – Musical Giants",
+  "url": "https://bookwhen.com/musicalgiants"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/kids-crafts-north-chingford-library-sunday",
+  "detail": "Council and Eventbrite disagree: the council says Sundays; Eventbrite says Mondays and Tuesdays and Thursdays and Fridays. The site follows the council.",
+  "event": "Kids Crafts at North Chingford Library: Sunday (#478)",
+  "kind": "disagree",
+  "row": "478",
+  "url": "https://www.eventbrite.co.uk/e/upcycled-kids-craft-north-chingford-library-tickets-1358558126929"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-chingford-library",
+  "detail": "Council and Eventbrite disagree: the council says Wednesdays and Fridays; Eventbrite says Mondays; the council says just turn up; Eventbrite has tickets to book. The site follows the council.",
+  "event": "Stories and Rhymes (#94)",
+  "kind": "disagree",
+  "row": "94",
+  "url": "https://www.eventbrite.co.uk/e/story-and-rhymes-chingford-library-tickets-719859076877"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/stay-and-play-leytonstone-library-wednesday",
+  "detail": "Council and Eventbrite disagree: the council page says \"Ended on Wednesday 16 December 2026 at 11:30am\", but Eventbrite has Wednesdays sessions from Wed 06 Jan. The site follows the council.",
+  "event": "Stay and Play (#202)",
+  "kind": "disagree",
+  "row": "202",
+  "url": "https://www.eventbrite.co.uk/e/stay-play-at-leytonstone-library-tickets-2004424982079"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/dads-stay-and-play-leyton-library",
+  "detail": "Council and Eventbrite disagree: the council page says \"Ended on Saturday 19 December 2026 at 12pm\", but Eventbrite has Saturdays sessions from Sat 09 Jan. The site follows the council.",
+  "event": "Dads' Stay and Play (#230)",
+  "kind": "disagree",
+  "row": "230",
+  "url": "https://www.eventbrite.co.uk/e/daddys-stay-play-leyton-library-tickets-1982076673687"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/stay-and-play-time-hale-end-library-tuesday",
+  "detail": "Council and Eventbrite disagree: the council says 11:45; Eventbrite says 11:00, 11:30, 15:30; the council says just turn up; Eventbrite has tickets to book. The site follows the council.",
+  "event": "Stay and Play time at Hale End Library (Tuesday) (#455)",
+  "kind": "disagree",
+  "row": "455",
+  "url": "https://www.eventbrite.co.uk/e/free-stay-play-time-hale-end-library-tickets-727394104347"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/stay-and-play-wood-street-library",
+  "detail": "Council and Eventbrite disagree: the council says just turn up; Eventbrite has tickets to book. The site follows the council.",
+  "event": "Stay and play at Wood Street Library (Thursday) (#460)",
+  "kind": "disagree",
+  "row": "460",
+  "url": "https://www.eventbrite.co.uk/e/stay-play-session-wood-street-library-tickets-1105674515239"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/stay-and-play-lea-bridge-library",
+  "detail": "Council and Eventbrite disagree: the council says Thursdays; Eventbrite says Mondays and Wednesdays. The site follows the council.",
+  "event": "Stay and Play at Lea Bridge Library (#457)",
+  "kind": "disagree",
+  "row": "457",
+  "url": "https://www.eventbrite.co.uk/e/stay-play-session-lea-bridge-library-tickets-1704331885549"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/chatter-books-wood-street-library",
+  "detail": "Council and Eventbrite disagree: the council says just turn up; Eventbrite has tickets to book. The site follows the council.",
+  "event": "Chatter Books at Wood Street library (#489)",
+  "kind": "disagree",
+  "row": "489",
+  "url": "https://www.eventbrite.co.uk/e/chatter-books-wood-street-library-tickets-1997046245078"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/lego-club-wood-street-library",
+  "detail": "Council and Eventbrite disagree: the council says just turn up; Eventbrite has tickets to book. The site follows the council.",
+  "event": "Lego club at Wood Street library (#473)",
+  "kind": "disagree",
+  "row": "473",
+  "url": "https://www.eventbrite.co.uk/e/kids-lego-club-wood-street-library-tickets-1994669865262"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/stay-and-play-chingford-library-thursday",
+  "detail": "Council and Eventbrite disagree: the council says Thursdays; Eventbrite says Tuesdays. The site follows the council.",
+  "event": "Stay and Play (#226)",
+  "kind": "disagree",
+  "row": "226",
+  "url": "https://www.eventbrite.co.uk/e/stay-play-north-chingford-library-tuesday-sessions-tickets-818350868477"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/kids-crafts-higham-hill-library-saturday",
+  "detail": "Council and Eventbrite disagree: the council says Saturdays; Eventbrite says Thursdays; the council says just turn up; Eventbrite has tickets to book. The site follows the council.",
+  "event": "Kids Crafts at Higham Hill Library: Saturday (#474)",
+  "kind": "disagree",
+  "row": "474",
+  "url": "https://www.eventbrite.co.uk/e/rocket-notebook-craft-higham-hill-library-tickets-2007563029062"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/duplo-playtime-hale-end-library",
+  "detail": "Council and Eventbrite disagree: the council says just turn up; Eventbrite has tickets to book. The site follows the council.",
+  "event": "Duplo playtime at Hale End Library (#470)",
+  "kind": "disagree",
+  "row": "470",
+  "url": "https://www.eventbrite.co.uk/e/free-stay-play-time-hale-end-library-tickets-727394104347"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/duplo-club-leyton-library",
+  "detail": "Council and Eventbrite disagree: the council says Tuesdays; Eventbrite says Thursdays and Fridays; the council says just turn up; Eventbrite has tickets to book. The site follows the council.",
+  "event": "Duplo Club at Leyton Library (#469)",
+  "kind": "disagree",
+  "row": "469",
+  "url": "https://www.eventbrite.co.uk/e/under-5s-duplo-club-leyton-library-tickets-1982070215370"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/kids-crafts-lea-bridge-library-thursday",
+  "detail": "Council and Eventbrite disagree: the council says just turn up; Eventbrite has tickets to book. The site follows the council.",
+  "event": "Kids Crafts at Lea Bridge Library: Thursday (#476)",
+  "kind": "disagree",
+  "row": "476",
+  "url": "https://www.eventbrite.co.uk/e/crafty-families-lea-bridge-library-tickets-2005299485743"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/dads-stay-and-play-leytonstone-library",
+  "detail": "Council and Eventbrite disagree: the council page says \"Ended on Sunday 20 December 2026 at 3pm\", but Eventbrite has Sundays sessions from Sun 10 Jan. The site follows the council.",
+  "event": "Dads' Stay and Play (#232)",
+  "kind": "disagree",
+  "row": "232",
+  "url": "https://www.eventbrite.co.uk/e/dads-stay-play-leytonstone-library-tickets-2004386500981"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/dads-stay-and-play-chingford-library",
+  "detail": "Council and Eventbrite disagree: the council says just turn up; Eventbrite has tickets to book. The site follows the council.",
+  "event": "Dads' Stay and Play (#223)",
+  "kind": "disagree",
+  "row": "223",
+  "url": "https://www.eventbrite.co.uk/e/dads-stay-and-play-north-chingford-library-tickets-1610595326979"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-wood-street-library",
+  "detail": "Council and Eventbrite disagree: the council says 11:00; Eventbrite says 10:30, 11:30, 16:00; the council says just turn up; Eventbrite has tickets to book. The site follows the council.",
+  "event": "Stories and Rhymes (#31)",
+  "kind": "disagree",
+  "row": "31",
+  "url": "https://www.eventbrite.co.uk/e/urdu-story-time-wood-street-library-tickets-1012907362187"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/stay-and-play-leytonstone-library",
+  "detail": "Council and Eventbrite disagree: the council page says \"Ended on Tuesday 22 December 2026 at 11:30am\", but Eventbrite has Wednesdays sessions from Wed 06 Jan. The site follows the council.",
+  "event": "Stay and Play (#201)",
+  "kind": "disagree",
+  "row": "201",
+  "url": "https://www.eventbrite.co.uk/e/stay-play-at-leytonstone-library-tickets-2004424982079"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-higham-hill-library",
+  "detail": "Council and Eventbrite disagree: the council says just turn up; Eventbrite has tickets to book. The site follows the council.",
+  "event": "Stories and Rhymes (#30)",
+  "kind": "disagree",
+  "row": "30",
+  "url": "https://www.eventbrite.co.uk/e/rhyme-timehigham-hill-library-tickets-1377449872649"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/stay-and-play-wood-street-library",
+  "detail": "Council and Eventbrite disagree: the council says just turn up; Eventbrite has tickets to book. The site follows the council.",
+  "event": "Stay and play at Wood Street Library (Tuesday) (#459)",
+  "kind": "disagree",
+  "row": "459",
+  "url": "https://www.eventbrite.co.uk/e/stay-play-session-wood-street-library-tickets-1105674515239"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/stay-and-play-time-hale-end-library",
+  "detail": "Council and Eventbrite disagree: the council says just turn up; Eventbrite has tickets to book. The site follows the council.",
+  "event": "Stay and Play (#42)",
+  "kind": "disagree",
+  "row": "42",
+  "url": "https://www.eventbrite.co.uk/e/free-stay-play-time-hale-end-library-tickets-727394104347"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/dads-coffee-morning-stay-and-play-lea-bridge-library",
+  "detail": "Council and Eventbrite disagree: the council page says \"Ended on Saturday 19 December 2026 at 12pm\", but Eventbrite has Saturdays sessions from Sat 09 Jan. The site follows the council.",
+  "event": "Dads' Coffee Morning Stay and Play (#92)",
+  "kind": "disagree",
+  "row": "92",
+  "url": "https://www.eventbrite.co.uk/e/dads-coffee-morning-stay-play-lea-bridge-library-tickets-2005510633291"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/kids-crafts-walthamstow-library-sunday",
+  "detail": "Council and Eventbrite disagree: the council says Sundays; Eventbrite says Wednesdays and Saturdays. The site follows the council.",
+  "event": "Kids Crafts (Sunday) (#32)",
+  "kind": "disagree",
+  "row": "32",
+  "url": "https://www.eventbrite.co.uk/e/bear-craft-walthamstow-library-tickets-2007060420747"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/dads-club-best-start-family-hub-leytonstone",
+  "detail": "Council and Eventbrite disagree: the council says Saturdays; Eventbrite says Sundays; the council says just turn up; Eventbrite has tickets to book. The site follows the council.",
+  "event": "Dads' Club at Best Start Family Hub: Leytonstone (#500)",
+  "kind": "disagree",
+  "row": "500",
+  "url": "https://www.eventbrite.co.uk/e/dads-stay-play-leytonstone-library-tickets-2004386500981"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/kids-crafts-leyton-library-saturday",
+  "detail": "Council and Eventbrite disagree: the council page says \"Ended on Saturday 19 December 2026 at 1pm\", but Eventbrite has Tuesdays and Fridays and Saturdays sessions from Sat 09 Jan. The site follows the council.",
+  "event": "Kids Crafts at Leyton Library: Saturday (#477)",
+  "kind": "disagree",
+  "row": "477",
+  "url": "https://www.eventbrite.co.uk/e/arty-crafty-saturday-leyton-library-tickets-1982073676723"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/recycling-craft-club-wood-street-library",
+  "detail": "Council and Eventbrite disagree: the council says just turn up; Eventbrite has tickets to book. The site follows the council.",
+  "event": "Recycling craft club at Wood Street library (#484)",
+  "kind": "disagree",
+  "row": "484",
+  "url": "https://www.eventbrite.co.uk/e/kids-craft-session-wood-street-library-tickets-1105645759229"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/kids-crafts-lea-bridge-library-saturday",
+  "detail": "Council and Eventbrite disagree: the council page says \"Ended on Saturday 19 December 2026 at 2:30pm\", but Eventbrite has Mondays and Thursdays and Saturdays and Sundays sessions from Mon 04 Jan. The site follows the council.",
+  "event": "Kids Crafts at Lea Bridge Library: Saturday (#475)",
+  "kind": "disagree",
+  "row": "475",
+  "url": "https://www.eventbrite.co.uk/e/crafty-families-lea-bridge-library-tickets-2005299485743"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/duplo-club-lea-bridge-library",
+  "detail": "Council and Eventbrite disagree: the council says just turn up; Eventbrite has tickets to book. The site follows the council.",
+  "event": "Duplo Club at Lea Bridge Library (#468)",
+  "kind": "disagree",
+  "row": "468",
+  "url": "https://www.eventbrite.co.uk/e/lego-club-lea-bridge-library-tickets-2005510389562"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/kids-crafts-leytonstone-library-monday-and-wednesday-afternoon",
+  "detail": "Council and Eventbrite disagree: the council page says \"Ended on Wednesday 16 December 2026 at 4:30pm\", but Eventbrite has Mondays and Wednesdays sessions from Mon 04 Jan. The site follows the council.",
+  "event": "Kids' Crafts Club (#99)",
+  "kind": "disagree",
+  "row": "99",
+  "url": "https://www.eventbrite.co.uk/e/kids-craft-sessions-at-leytonstone-library-tickets-1009206272127"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-leytonstone-library",
+  "detail": "Council and Eventbrite disagree: the council page says \"Ended on Friday 18 December 2026 at 11:30am\", but Eventbrite has Mondays and Tuesdays and Wednesdays and Thursdays and Fridays sessions from Mon 04 Jan. The site follows the council.",
+  "event": "Stories and Rhymes (#15)",
+  "kind": "disagree",
+  "row": "15",
+  "url": "https://www.eventbrite.co.uk/e/story-time-at-leytonstone-library-tickets-2004424245877"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/dads-club-chingford",
+  "detail": "Council and Eventbrite disagree: the council says Saturdays; Eventbrite says Sundays; the council says just turn up; Eventbrite has tickets to book. The site follows the council.",
+  "event": "Dads' Club (#84)",
+  "kind": "disagree",
+  "row": "84",
+  "url": "https://www.eventbrite.co.uk/e/dads-stay-and-play-north-chingford-library-tickets-1610595326979"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/kids-crafts-north-chingford-library-saturday",
+  "detail": "Council and Eventbrite disagree: the council says Saturdays; Eventbrite says Mondays and Tuesdays and Thursdays and Fridays. The site follows the council.",
+  "event": "Kids' Crafts Club (#98)",
+  "kind": "disagree",
+  "row": "98",
+  "url": "https://www.eventbrite.co.uk/e/upcycled-kids-craft-north-chingford-library-tickets-1358558126929"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/duplo-club-walthamstow-library",
+  "detail": "Council and Eventbrite disagree: the council says just turn up; Eventbrite has tickets to book. The site follows the council.",
+  "event": "Duplo Club at Walthamstow Library (#467)",
+  "kind": "disagree",
+  "row": "467",
+  "url": "https://www.eventbrite.co.uk/e/duplo-club-at-walthamstow-library-tickets-1984618336870"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/you-and-your-new-baby-stay-and-play-leyton-sports-ground",
+  "detail": "Council and Eventbrite disagree: the council says 10:00; Eventbrite says 10:30, 11:30. The site follows the council.",
+  "event": "You and Your New Baby, Stay and Play (#69)",
+  "kind": "disagree",
+  "row": "69",
+  "url": "https://www.eventbrite.co.uk/e/stay-play-leyton-library-tickets-1982072819158"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/kids-film-club-wood-street-library",
+  "detail": "Council and Eventbrite disagree: the council says just turn up; Eventbrite has tickets to book. The site follows the council.",
+  "event": "Kids film club at Wood Street library (#493)",
+  "kind": "disagree",
+  "row": "493",
+  "url": "https://www.eventbrite.co.uk/e/kids-film-club-wood-street-library-tickets-1106430676939"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/leytonstone-library-kids-film-club",
+  "detail": "Council and Eventbrite disagree: the council page says \"Ended on Saturday 19 December 2026 at 4pm\", but Eventbrite has Saturdays sessions from Sat 09 Jan. The site follows the council.",
+  "event": "Kids Film Club (#204)",
+  "kind": "disagree",
+  "row": "204",
+  "url": "https://www.eventbrite.co.uk/e/leytonstone-library-kids-film-club-tickets-2004423623014"
+ },
+ {
+  "detail": "7 Eventbrite session(s) we may not list",
+  "first_look": false,
+  "kind": "possibly new",
+  "lines": [
+   "Breastfeeding Support Group @ Hale End Library – Fri 01 Jan 2027, 10:30 – Hale End Library – fully booked – https://www.eventbrite.co.uk/e/breastfeeding-support-group-hale-end-library-tickets-1005060341537",
+   "Children's Board Games & Puzzle Club @ Leyton Library – Thu 31 Dec 2026, 15:30 – Leyton Library – https://www.eventbrite.co.uk/e/childrens-board-games-puzzle-club-leyton-library-tickets-1982070094007",
+   "Colour Me Happy at Leytonstone Library – Sat 02 Jan 2027, 11:00 – Leytonstone Library – https://www.eventbrite.co.uk/e/colour-me-happy-at-leytonstone-library-tickets-2006005753208",
+   "Creative baby loss writing workshops @ Lea Bridge Library – Sat 09 Jan 2027, 12:30 – Lea Bridge Library – https://www.eventbrite.co.uk/e/creative-baby-loss-writing-workshops-lea-bridge-library-tickets-2000020027742",
+   "Kids Board Game Club @Wood Street Library – Tue 29 Dec 2026, 16:00 – Wood Street Library – fully booked – https://www.eventbrite.co.uk/e/kids-board-game-club-wood-street-library-tickets-1994661335750",
+   "Smart Devices Support @ Leyton Library – Thu 31 Dec 2026, 14:00 – Leyton Library – https://www.eventbrite.co.uk/e/smart-devices-support-leyton-library-tickets-1982070153184",
+   "Wood Street Library Reading Group – Mon 18 Jan 2027, 14:00 – Wood Street Library – https://www.eventbrite.co.uk/e/wood-street-library-reading-group-tickets-1997046365438"
+  ],
+  "more": 0,
+  "source": "Waltham Forest Libraries on Eventbrite",
+  "url": "https://www.eventbrite.co.uk/o/11667141273"
+ }
+]

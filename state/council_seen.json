@@ -17,6 +17,12 @@
   "kids": true,
   "title": "Child Health Clinic at Best Start Family Hub: Queens Road"
  },
+ "/events/childminder-drop-leytonstone": {
+  "area": true,
+  "first": "2026-12-29",
+  "kids": false,
+  "title": "Childminder drop in, Leytonstone"
+ },
  "/events/childminder-drop-walthamstow": {
   "area": true,
   "first": "2026-12-20",
@@ -28,6 +34,12 @@
   "first": "2026-12-20",
   "kids": true,
   "title": "Community coffee and chat at Leytonstone library"
+ },
+ "/events/community-drop-chingford-library": {
+  "area": true,
+  "first": "2026-12-29",
+  "kids": false,
+  "title": "Community Drop in at Chingford Library"
  },
  "/events/community-drop-queens-road-family-hub": {
   "area": true,

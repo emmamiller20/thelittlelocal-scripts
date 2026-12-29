@@ -3,7 +3,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-26",
+  "last": "2026-12-29",
   "rows": {
    "310": {
     "cancelled": false,
@@ -33,7 +33,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "rows": {
    "208": {
     "cancelled": false,
@@ -54,7 +54,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "rows": {
    "422": {
     "cancelled": false,
@@ -69,7 +69,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "rows": {
    "134": {
     "cancelled": false,
@@ -81,37 +81,56 @@
   "status": 200
  },
  "https://bookwhen.com/musicalgiants": {
+  "bw_seen": [
+   "available|1|16:40"
+  ],
+  "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-16",
+  "last": "2026-12-29",
   "lines": [
    "2f5b54f7f80b"
   ],
   "status": 200
  },
  "https://bookwhen.com/musicalminiatures": {
+  "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-11-23",
+  "last": "2026-12-29",
   "lines": [
-   "2f5b54f7f80b"
+   "2ea70ac3f5fa",
+   "2fa885f565fb",
+   "37ff932ff580",
+   "996263222216",
+   "997263be4594",
+   "ea35a4c9c83a",
+   "f45cdce2ca73"
   ],
+  "lines_v": 2,
   "status": 200
  },
  "https://bookwhen.com/rosevtinytalk": {
+  "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-02",
+  "last": "2026-12-29",
   "lines": [
-   "15e0e91e1c2d"
+   "44d203d9a49d",
+   "4972b06bd8ec",
+   "683ee8cf9888",
+   "b4ae74327839",
+   "cc55e7badece",
+   "ea35a4c9c83a"
   ],
+  "lines_v": 2,
   "status": 200
  },
  "https://bookwhen.com/rosevtinytalk/e/ev-s85fh-20270107130000": {
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "rows": {
    "424": {
     "cancelled": false,
@@ -126,7 +145,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "rows": {
    "273": {
     "cancelled": false,
@@ -141,7 +160,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "rows": {
    "423": {
     "cancelled": false,
@@ -153,9 +172,13 @@
   "status": 200
  },
  "https://bookwhen.com/singingmamasjen": {
+  "bw_seen": [
+   "8 somers road|5|13:30"
+  ],
+  "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-11-17",
+  "last": "2026-12-29",
   "lines": [
    "15e0e91e1c2d"
   ],
@@ -223,14 +246,14 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-26",
+  "last": "2026-12-29",
   "status": 401
  },
  "https://dice.fm/event/x9vnrl-family-disco-nye-special-31st-dec-big-penny-social-london-tickets": {
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "rows": {
    "152": {
     "cancelled": false,
@@ -296,21 +319,21 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-27",
+  "last": "2026-12-29",
   "status": 403
  },
  "https://happity.co.uk/schedules/bach-to-baby-london-st-michael-all-angels-walthamstow-bach-to-baby-christmas-family-concerts-tuesdays-11-00-11-45": {
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-26",
+  "last": "2026-12-29",
   "status": 403
  },
  "https://happity.co.uk/schedules/hartbeeps-london-walthamstow-toy-library-baby-bells": {
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 403
  },
  "https://happity.co.uk/schedules/soul-sisters-fitness-london-crate-walthamstow-mama-baby-yoga-unwind-flow-with-soul-sisters": {
@@ -324,7 +347,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "rows": {
    "125": {
     "cancelled": false,
@@ -345,7 +368,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-22",
+  "last": "2026-12-29",
   "lines": [
    "417074a7c0e4",
    "5ac3377f873e",
@@ -355,7 +378,7 @@
    "7c75536b8452",
    "a84b50cf8f38"
   ],
-  "status": 200
+  "status": 403
  },
  "https://highamspark.london/event/meet-santa-2/": {
   "fail_days": [],
@@ -441,7 +464,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "rows": {
    "532": {
     "cancelled": false,
@@ -520,7 +543,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-26",
+  "last": "2026-12-29",
   "lines": [],
   "rows": {
    "312": {
@@ -1024,7 +1047,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-22",
+  "last": "2026-12-29",
   "rows": {
    "275": {
     "cancelled": false,
@@ -1080,7 +1103,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-22",
+  "last": "2026-12-29",
   "rows": {
    "279": {
     "cancelled": false,
@@ -1216,15 +1239,14 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-22",
+  "last": "2026-12-29",
   "lines": [
    "2ddb1b1d530d",
    "64f29dba8feb",
    "86a662d17dad",
-   "95457f94a5ea",
-   "9e2cf59828da",
-   "caf40dbfb9ea"
+   "872ba739de62"
   ],
+  "lines_v": 2,
   "status": 200
  },
  "https://whatsonwalthamstow.co.uk/events/wood-street-wonderland-festive-market/": {
@@ -1293,7 +1315,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-26",
+  "last": "2026-12-29",
   "lines": [
    "1fc2e6d6dd46",
    "30c70b22fb81",
@@ -1359,13 +1381,14 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-22",
+  "last": "2026-12-29",
   "lines": [
-   "6f326dee497c",
-   "7207a12e483b",
-   "7c75536b8452",
-   "e7b1502b3d94"
+   "0816a5e01bd1",
+   "0df8981f1bcd",
+   "2886ab197376",
+   "fc2239b7d8cd"
   ],
+  "lines_v": 2,
   "status": 200
  },
  "https://www.achurchnearyou.com/church/6236/service-and-events/events-all/": {
@@ -1430,27 +1453,26 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-22",
+  "last": "2026-12-29",
   "lines": [
-   "07225ac9e15d",
-   "21f650e6802e",
-   "25c493c6f798",
-   "6f326dee497c",
-   "7207a12e483b",
-   "7c75536b8452",
-   "b5bb1e3a99b4",
-   "c059feed547f",
-   "e17a9e4e2c2d",
-   "e7b1502b3d94",
-   "fca6f57f11c4"
+   "02696eef78ec",
+   "2f9a15c4fa8c",
+   "3fcc8a737a42",
+   "5761c41dfc21",
+   "8b7a13a12bbb",
+   "c65c2f954d25",
+   "cb51d1c5ac62",
+   "e85bce93121a",
+   "ecee505ccd3b"
   ],
+  "lines_v": 2,
   "status": 200
  },
  "https://www.achurchnearyou.com/church/6680/service-and-events/events/1369914/": {
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-26",
+  "last": "2026-12-29",
   "rows": {
    "313": {
     "cancelled": false,
@@ -1491,22 +1513,22 @@
  },
  "https://www.allsaintshp.org.uk/events": {
   "fail_days": [
-   "2026-12-24",
    "2026-12-25",
    "2026-12-26",
    "2026-12-27",
-   "2026-12-28"
+   "2026-12-28",
+   "2026-12-29"
   ],
-  "fails": 5,
+  "fails": 6,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 404
  },
  "https://www.babybroadway.co.uk/baby-knees-up": {
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-26",
+  "last": "2026-12-29",
   "lines": [],
   "rows": {
    "318": {
@@ -1528,7 +1550,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "lines": [
    "bfb081da306e",
    "e1f41bfeae30"
@@ -1558,7 +1580,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-26",
+  "last": "2026-12-29",
   "rows": {
    "339": {
     "cancelled": false,
@@ -1652,7 +1674,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "rows": {
    "338": {
     "cancelled": false,
@@ -1723,13 +1745,13 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "rows": {
    "343": {
     "cancelled": false,
     "date": true,
     "postponed": false,
-    "sold out": true,
+    "sold out": false,
     "time": true
    }
   },
@@ -1783,7 +1805,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-26",
+  "last": "2026-12-29",
   "rows": {
    "358": {
     "cancelled": false,
@@ -1813,7 +1835,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-26",
+  "last": "2026-12-29",
   "rows": {
    "361": {
     "cancelled": false,
@@ -1885,15 +1907,15 @@
  },
  "https://www.goodshepherdstudios.co.uk/": {
   "fail_days": [
-   "2026-12-24",
    "2026-12-25",
    "2026-12-26",
    "2026-12-27",
-   "2026-12-28"
+   "2026-12-28",
+   "2026-12-29"
   ],
-  "fails": 5,
+  "fails": 6,
   "how": "browser",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": "error: Error"
  },
  "https://www.greenleafroadbaptistchurch.com": {
@@ -1976,14 +1998,14 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-26",
+  "last": "2026-12-29",
   "status": 403
  },
  "https://www.happity.co.uk/schedules/zip-zap-london-orford-house-zip-zap-toddlers": {
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "rows": {
    "126": {
     "cancelled": false,
@@ -2040,7 +2062,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-26",
+  "last": "2026-12-29",
   "status": 403
  },
  "https://www.happity.co.uk/venues/baby-groups-london-crate-walthamstow": {
@@ -2113,7 +2135,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "rows": {
    "122": {
     "cancelled": false,
@@ -2147,28 +2169,28 @@
  },
  "https://www.hartbeeps.com/north-east-london": {
   "fail_days": [
-   "2026-12-24",
    "2026-12-25",
    "2026-12-26",
    "2026-12-27",
-   "2026-12-28"
+   "2026-12-28",
+   "2026-12-29"
   ],
-  "fails": 5,
+  "fails": 6,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 404
  },
  "https://www.hartbeeps.com/north-east-london/venues/st-marys-welcome-centre": {
   "fail_days": [
-   "2026-12-24",
    "2026-12-25",
    "2026-12-26",
    "2026-12-27",
-   "2026-12-28"
+   "2026-12-28",
+   "2026-12-29"
   ],
-  "fails": 5,
+  "fails": 6,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 404
  },
  "https://www.harvester.co.uk/restaurants/london/harvesterchingfordlondon/breakfast-with-santa-menu": {
@@ -2180,15 +2202,15 @@
  },
  "https://www.havenhouse.org.uk/event/grotto": {
   "fail_days": [
-   "2026-12-24",
    "2026-12-25",
    "2026-12-26",
    "2026-12-27",
-   "2026-12-28"
+   "2026-12-28",
+   "2026-12-29"
   ],
-  "fails": 5,
+  "fails": 6,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "rows": {
    "301": {
     "cancelled": false,
@@ -2235,7 +2257,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-26",
+  "last": "2026-12-29",
   "rows": {
    "357": {
     "cancelled": false,
@@ -2386,7 +2408,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-26",
+  "last": "2026-12-29",
   "rows": {
    "530": {
     "cancelled": false,
@@ -2492,7 +2514,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-26",
+  "last": "2026-12-29",
   "rows": {
    "324": {
     "cancelled": false,
@@ -2648,15 +2670,15 @@
  },
  "https://www.thisisyonder.com/studiobooking": {
   "fail_days": [
-   "2026-12-24",
    "2026-12-25",
    "2026-12-26",
    "2026-12-27",
-   "2026-12-28"
+   "2026-12-28",
+   "2026-12-29"
   ],
-  "fails": 5,
+  "fails": 6,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 404
  },
  "https://www.ticketsource.com/wadham-players/mother-hubbard-and-the-haunted-castle/e-qbejbdx": {
@@ -2750,934 +2772,1898 @@
  },
  "https://www.walthamforest.gov.uk/children-young-people-and-families": {
   "fail_days": [
-   "2026-12-24",
    "2026-12-25",
    "2026-12-26",
    "2026-12-27",
-   "2026-12-28"
+   "2026-12-28",
+   "2026-12-29"
   ],
-  "fails": 5,
+  "fails": 6,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 404
  },
  "https://www.walthamforest.gov.uk/events/123-mini-chefs-best-start-family-hub-queens-road": {
+  "council": {
+   "cost": "Paid",
+   "event date": "Friday 8 January 2027 - 10am to 12pm",
+   "how often": "Every Friday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/baby-and-toddler-clothes-exchange-lea-bridge-library": {
+  "council": {
+   "cost": "Free",
+   "event date": "Friday 29 January 2027 - 11am to 12pm",
+   "how often": "Every last Friday of each month",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/baby-feeding-group-walthamstow-library": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Wednesday 30 December 2026 - 11am to 12:30pm",
+   "how often": "Every Wednesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/baby-massage-best-start-family-hub-leytonstone": {
+  "council": {
+   "cost": "Paid, booking required",
+   "event date": "Ended on Monday 16 November 2026 at 2:30pm",
+   "how often": "",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/bambinis-music-and-play-0-to1-queens-road": {
+  "council": {
+   "cost": "Paid",
+   "event date": "Thursday 7 January 2027 - 10am to 10:45am",
+   "how often": "Every Thursday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/bongalong-best-start-family-hub-queens-road": {
+  "council": {
+   "cost": "Paid",
+   "event date": "Monday 4 January 2027 - 1:45pm to 2:30pm",
+   "how often": "Every Monday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/books-and-craft-lea-bridge-library": {
+  "council": {
+   "cost": "Free",
+   "event date": "Sunday 3 January 2027 - 11am to 12pm",
+   "how often": "Every Sunday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/chatter-books-wood-street-library": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Monday 25 January 2027 - 4pm to 5pm",
+   "how often": "",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/childrens-film-club-lea-bridge-library": {
+  "council": {
+   "cost": "Free",
+   "event date": "Friday 8 January 2027 - 4pm to 5pm",
+   "how often": "Every Friday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/childrens-film-club-leyton-library": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Saturday 2 January 2027 - 2pm to 4pm",
+   "how often": "Every Saturday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/childrens-film-club-walthamstow-library": {
+  "council": {
+   "cost": "Free",
+   "event date": "Saturday 2 January 2027 - 12pm to 2pm",
+   "how often": "Every Saturday and Sunday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/christmas-square": {
   "fail_days": [
-   "2026-12-24",
    "2026-12-25",
    "2026-12-26",
    "2026-12-27",
-   "2026-12-28"
+   "2026-12-28",
+   "2026-12-29"
   ],
-  "fails": 5,
+  "fails": 6,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 404
  },
  "https://www.walthamforest.gov.uk/events/crafty-families-lea-bridge-library": {
+  "council": {
+   "cost": "Free",
+   "event date": "Monday 4 January 2027 - 4pm to 5pm",
+   "how often": "Every Monday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/dads-club-best-start-family-hub-leytonstone": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Saturday 16 January 2027 - 10am to 11:30am",
+   "how often": "Every third Saturday of each month",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/dads-club-chingford": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Saturday 6 February 2027 - 10am to 12pm",
+   "how often": "Every first Saturday of each month",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/dads-coffee-morning-stay-and-play-lea-bridge-library": {
+  "council": {
+   "cost": "Free",
+   "event date": "Ended on Saturday 19 December 2026 at 12pm",
+   "how often": "Every Saturday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/dads-stay-and-play-chingford-library": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Sunday 3 January 2027 - 1pm to 2pm",
+   "how often": "",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/dads-stay-and-play-leyton-library": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Ended on Saturday 19 December 2026 at 12pm",
+   "how often": "Every Saturday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/dads-stay-and-play-leytonstone-library": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Ended on Sunday 20 December 2026 at 3pm",
+   "how often": "",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/dads-stay-and-play-wood-street-library": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Tuesday 5 January 2027 - 10:30am to 11am",
+   "how often": "Every Tuesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/duplo-and-toys-play-session-leyton-library": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Thursday 31 December 2026 - 11:30am to 12:30pm",
+   "how often": "Every Thursday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/duplo-club-lea-bridge-library": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Tuesday 5 January 2027 - 4pm to 5pm",
+   "how often": "Every Tuesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/duplo-club-leyton-library": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Tuesday 5 January 2027 - 11:30am to 12:30pm",
+   "how often": "Every Tuesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/duplo-club-walthamstow-library": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Tuesday 5 January 2027 - 11am to 12pm",
+   "how often": "Every Tuesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/duplo-playtime-hale-end-library": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Tuesday 5 January 2027 - 3:30pm to 4:30pm",
+   "how often": "",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/family-festive-fun-day": {
-  "fail_days": [],
-  "fails": 0,
+  "fail_days": [
+   "2026-12-29"
+  ],
+  "fails": 1,
   "how": "plain",
-  "last": "2026-12-28",
-  "status": 200
+  "last": "2026-12-29",
+  "status": 404
  },
  "https://www.walthamforest.gov.uk/events/get-set-go-multi-sports": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Saturday 2 January 2027 - 9:30am to 11:30am",
+   "how often": "",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/grandparents-group-best-start-family-hub-chingford": {
+  "council": {
+   "cost": "Free",
+   "event date": "Friday 8 January 2027 - 1:30pm to 3pm",
+   "how often": "Every Friday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/grow-wild-explorer-first-session": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Thursday 7 January 2027 - 9:30am to 10:30am",
+   "how often": "Every Thursday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/grow-wild-explorer-second-session": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Thursday 7 January 2027 - 11am to 12pm",
+   "how often": "Every Thursday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/henry-infant-feeding-cafe-women-only-chingford-family-hub": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Wednesday 6 January 2027 - 9:30am to 11am",
+   "how often": "Every Wednesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/henry-infant-feeding-group-drop-best-start-family-hub-walthamstow": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Tuesday 5 January 2027 - 1pm to 2:30pm",
+   "how often": "Every Tuesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/henry-infant-feeding-group-drop-wood-street-library": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Friday 8 January 2027 - 9:30am to 11am",
+   "how often": "Every Friday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/henry-infant-feeding-group-queens-road": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Monday 4 January 2027 - 9:30am to 11am",
+   "how often": "Every Monday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/henry-infant-feeding-group-sessions-cornerstone": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Thursday 7 January 2027 - 10:30am to 11:30am",
+   "how often": "Every Thursday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/infant-feeding-group-session-best-start-family-hub-leytonstone": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Friday 8 January 2027 - 1pm to 2:30pm",
+   "how often": "",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-construction-club-north-chingford-library": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Wednesday 30 December 2026 - 4pm to 5pm",
+   "how often": "Every Wednesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-higham-hill-library-saturday": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Saturday 2 January 2027 - 2pm to 3pm",
+   "how often": "Every Saturday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-lea-bridge-library-saturday": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Ended on Saturday 19 December 2026 at 2:30pm",
+   "how often": "Every Saturday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-lea-bridge-library-thursday": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Thursday 31 December 2026 - 4pm to 5pm",
+   "how often": "Every Thursday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-leyton-library-saturday": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Ended on Saturday 19 December 2026 at 1pm",
+   "how often": "Every Saturday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-leyton-library-tuesday": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Tuesday 5 January 2027 - 3:30pm to 4:30pm",
+   "how often": "Every Tuesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-leytonstone-library-monday-and-wednesday-afternoon": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Ended on Wednesday 16 December 2026 at 4:30pm",
+   "how often": "Every Monday and Wednesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-north-chingford-library-saturday": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Saturday 9 January 2027 - 11am to 12pm",
+   "how often": "Every Saturday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-north-chingford-library-sunday": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Sunday 3 January 2027 - 1pm to 2pm",
+   "how often": "Every Sunday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-north-chingford-library-tuesday-and-thursday": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Thursday 31 December 2026 - 3:30pm to 4:30pm",
+   "how often": "Every Tuesday and Thursday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-walthamstow-library-saturday": {
+  "council": {
+   "cost": "Free",
+   "event date": "Saturday 2 January 2027 - 3:30pm to 4:30pm",
+   "how often": "Every Saturday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-walthamstow-library-sunday": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Sunday 3 January 2027 - 2pm to 3pm",
+   "how often": "Every Sunday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-walthamstow-library-wednesday": {
+  "council": {
+   "cost": "Free",
+   "event date": "Wednesday 30 December 2026 - 3:30pm to 4:30pm",
+   "how often": "Every Wednesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-wood-street-library-saturday": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Saturday 2 January 2027 - 2pm to 4pm",
+   "how often": "Every Saturday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-film-club-wood-street-library": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Sunday 3 January 2027 - 1pm to 3pm",
+   "how often": "Every Sunday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-knitting-club-wood-street-library": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Wednesday 30 December 2026 - 4pm to 5pm",
+   "how often": "Every Wednesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/langthorne-winter-woodland-storytime": {
-  "fail_days": [],
-  "fails": 0,
+  "fail_days": [
+   "2026-12-29"
+  ],
+  "fails": 1,
   "how": "plain",
-  "last": "2026-12-28",
-  "status": 200
+  "last": "2026-12-29",
+  "status": 404
  },
  "https://www.walthamforest.gov.uk/events/lego-club-lea-bridge-library": {
+  "council": {
+   "cost": "Free",
+   "event date": "Wednesday 30 December 2026 - 4pm to 5pm",
+   "how often": "Every Wednesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/lego-club-leyton-library": {
+  "council": {
+   "cost": "Free",
+   "event date": "Friday 8 January 2027 - 3:30pm to 4:30pm",
+   "how often": "Every Friday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/lego-club-wood-street-library": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Thursday 31 December 2026 - 4pm to 5pm",
+   "how often": "Every Thursday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/lets-create-best-start-family-hub-leytonstone": {
+  "council": {
+   "cost": "Paid",
+   "event date": "Thursday 31 December 2026 - 3:30pm to 4:15pm",
+   "how often": "",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/lets-create-salisbury-manor-primary-school": {
+  "council": {
+   "cost": "Paid",
+   "event date": "Wednesday 6 January 2027 - 11am to 12pm",
+   "how often": "",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/lets-create-seddon-centre-leyton": {
   "fail_days": [
-   "2026-12-24",
    "2026-12-25",
    "2026-12-26",
    "2026-12-27",
-   "2026-12-28"
+   "2026-12-28",
+   "2026-12-29"
   ],
-  "fails": 5,
+  "fails": 6,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 404
  },
  "https://www.walthamforest.gov.uk/events/leytonstone-library-kids-film-club": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Ended on Saturday 19 December 2026 at 4pm",
+   "how often": "Every Saturday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/little-ballers-chingford-library-term-time-only": {
+  "council": {
+   "cost": "Free",
+   "event date": "Monday 4 January 2027 - 9:30am to 10:15am",
+   "how often": "Every Monday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/little-ballers-queens-road-family-hub": {
+  "council": {
+   "cost": "Free",
+   "event date": "Wednesday 6 January 2027 - 9:30am to 10:15am",
+   "how often": "Every Wednesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/lloyd-park-volunteer-gardening": {
+  "council": {
+   "cost": "Find out more about Lloyd Park",
+   "event date": "Thursday 31 December 2026 - 10am to 2pm",
+   "how often": "Every Thursday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/nature-conservation-volunteering-leyton-jubilee-park": {
+  "council": {
+   "cost": "Free",
+   "event date": "Thursday 31 December 2026 - 10:45am to 2pm",
+   "how often": "Every Thursday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/nature-conservation-volunteering-lloyd-park": {
+  "council": {
+   "cost": "Free",
+   "event date": "Friday 8 January 2027 - 10:45am to 2pm",
+   "how often": "",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/outdoor-dads-club-grow-wild": {
+  "council": {
+   "cost": "Free",
+   "event date": "Saturday 30 January 2027 - 9:30am to 10:30am",
+   "how often": "Every last Saturday of each month",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/parents-lounge-break-tha-cycle-queens-road": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Tuesday 5 January 2027 - 1pm to 3pm",
+   "how often": "Every Tuesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/play-and-learn-0-4-best-start-family-hub-leytonstone": {
+  "council": {
+   "cost": "Free",
+   "event date": "Monday 11 January 2027 - 10am to 11:30am",
+   "how often": "Every Monday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/play-and-learn-0-4-years-chingford-family-hub": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Friday 1 January 2027 - 10am to 11:30am",
+   "how often": "Every Friday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/play-and-learn-under-2s-best-start-family-hub-chingford": {
+  "council": {
+   "cost": "Free",
+   "event date": "Friday 8 January 2027 - 10am to 11:30am",
+   "how often": "Every Friday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/play-and-learn-under-2s-best-start-family-hub-walthamstow": {
+  "council": {
+   "cost": "Free",
+   "event date": "Thursday 7 January 2027 - 9:30am to 11am",
+   "how often": "Every Thursday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/play-and-learn-under-2s-seddon-centre-leyton": {
+  "council": {
+   "cost": "Free",
+   "event date": "Monday 11 January 2027 - 1pm to 2:30pm",
+   "how often": "Every Monday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/rainbow-families-lgbtq-parents-group": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Sunday 24 January 2027 - 2:30pm to 4:30pm",
+   "how often": "Every fourth Sunday of each month",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/recycling-craft-club-wood-street-library": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Friday 8 January 2027 - 4pm to 5pm",
+   "how often": "",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/saturday-craft-session-hale-end-library": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Saturday 2 January 2027 - 11am to 12pm",
+   "how often": "Every Saturday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/send-friendly-swimming-session": {
+  "council": {
+   "cost": "Paid, booking required",
+   "event date": "Monday 4 January 2027 - 4:30pm to 6pm",
+   "how often": "Every Monday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/send-lego-club-best-start-family-hub-queens-road": {
+  "council": {
+   "cost": "Free",
+   "event date": "Saturday 2 January 2027 - 10:30am to 12:30pm",
+   "how often": "Every first Saturday of each month",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/send-trampolining-saturdays": {
+  "council": {
+   "cost": "Paid, booking required",
+   "event date": "Saturday 2 January 2027 - 8:30am to 9:30am",
+   "how often": "Every Saturday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/send-trampolining-tuesdays": {
+  "council": {
+   "cost": "Paid, booking required",
+   "event date": "Tuesday 5 January 2027 - 5pm to 6pm",
+   "how often": "Every Tuesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/sensory-play-and-learn-best-start-family-hub-chingford": {
+  "council": {
+   "cost": "Free",
+   "event date": "Tuesday 5 January 2027 - 10am to 11:30am",
+   "how often": "Every Tuesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/sensory-play-and-learn-best-start-family-hub-leytonstone": {
+  "council": {
+   "cost": "Free",
+   "event date": "Friday 8 January 2027 - 10am to 11:30am",
+   "how often": "Every Friday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/sensory-play-and-learn-best-start-family-hub-queens-road": {
+  "council": {
+   "cost": "Free",
+   "event date": "Friday 8 January 2027 - 10am to 11:30am",
+   "how often": "Every Friday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/sensory-play-and-learn-best-start-family-hub-walthamstow": {
+  "council": {
+   "cost": "Free",
+   "event date": "Friday 8 January 2027 - 1:30pm to 3pm",
+   "how often": "Every Friday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/starting-solids-workshop-best-start-family-hub-chingford": {
   "fail_days": [
-   "2026-12-24",
    "2026-12-25",
    "2026-12-26",
    "2026-12-27",
-   "2026-12-28"
+   "2026-12-28",
+   "2026-12-29"
   ],
-  "fails": 5,
+  "fails": 6,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 404
  },
  "https://www.walthamforest.gov.uk/events/starting-solids-workshop-best-start-family-hub-walthamstow": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Wednesday 13 January 2027 - 10am to 12pm",
+   "how often": "",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-barclay-primary-school": {
+  "council": {
+   "cost": "Free",
+   "event date": "Thursday 14 January 2027 - 9:15am to 10:15am",
+   "how often": "Every Thursday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-barclay-primary-school-hoe-street": {
+  "council": {
+   "cost": "Free",
+   "event date": "Friday 15 January 2027 - 9:15am to 10:15am",
+   "how often": "Every Friday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-barn-croft-primary-school": {
+  "council": {
+   "cost": "Suggested donation",
+   "event date": "Tuesday 12 January 2027 - 9:15am to 10:15am",
+   "how often": "Every Tuesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-chapel-end-early-years-centre": {
   "fail_days": [
-   "2026-12-24",
    "2026-12-25",
    "2026-12-26",
    "2026-12-27",
-   "2026-12-28"
+   "2026-12-28",
+   "2026-12-29"
   ],
-  "fails": 5,
+  "fails": 6,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 404
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-chingford-library-thursday": {
+  "council": {
+   "cost": "Free",
+   "event date": "Thursday 31 December 2026 - 9:30am to 10:30am",
+   "how often": "Every Thursday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-chingford-library-tuesday": {
+  "council": {
+   "cost": "Free",
+   "event date": "Tuesday 5 January 2027 - 11am to 12pm",
+   "how often": "Every Tuesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-church-hill-nursery-school": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Wednesday 13 January 2027 - 10am to 11:30am",
+   "how often": "Every Wednesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-downsell-primary": {
+  "council": {
+   "cost": "Free",
+   "event date": "Tuesday 12 January 2027 - 9:15am to 10:30am",
+   "how often": "Every Tuesday and Wednesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-greenleaf-primary-school": {
+  "council": {
+   "cost": "Paid",
+   "event date": "Friday 15 January 2027 - 9am to 10:45am",
+   "how often": "Every Friday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-higham-hill-library": {
+  "council": {
+   "cost": "Free",
+   "event date": "Friday 8 January 2027 - 11am to 12pm",
+   "how often": "Every Friday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-lea-bridge-library": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Thursday 31 December 2026 - 11am to 12pm",
+   "how often": "Every Thursday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-lea-bridge-library-monday": {
+  "council": {
+   "cost": "Free",
+   "event date": "Monday 4 January 2027 - 11am to 12pm",
+   "how often": "Every Monday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-lea-bridge-library-wednesday": {
+  "council": {
+   "cost": "Free",
+   "event date": "Wednesday 30 December 2026 - 10am to 12pm",
+   "how often": "Every Wednesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-leyton-library-monday-and-friday": {
+  "council": {
+   "cost": "Free",
+   "event date": "Monday 4 January 2027 - 11:30am to 12:30pm",
+   "how often": "Every Monday and Friday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-leyton-library-tuesday": {
+  "council": {
+   "cost": "Free",
+   "event date": "Tuesday 5 January 2027 - 11:30am to 12:30pm",
+   "how often": "Every Tuesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-leytonstone-library": {
+  "council": {
+   "cost": "Free",
+   "event date": "Ended on Tuesday 22 December 2026 at 11:30am",
+   "how often": "Every Tuesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-leytonstone-library-wednesday": {
+  "council": {
+   "cost": "Free",
+   "event date": "Ended on Wednesday 16 December 2026 at 11:30am",
+   "how often": "Every Wednesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-low-hall-nursery-school": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Thursday 14 January 2027 - 1:30pm to 3pm",
+   "how often": "Every Thursday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-parkside-primary-school": {
+  "council": {
+   "cost": "Paid",
+   "event date": "Ended on Friday 11 December 2026 at 10:15am",
+   "how often": "Every Friday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-sybourn-primary-school": {
+  "council": {
+   "cost": "Free",
+   "event date": "Friday 15 January 2027 - 10am to 11am",
+   "how often": "Every Friday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-thomas-gamuel-school": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Tuesday 12 January 2027 - 9:15am to 10:15am",
+   "how often": "Every Tuesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-time-hale-end-library": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Wednesday 30 December 2026 - 11am to 12pm",
+   "how often": "Every Wednesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-time-hale-end-library-tuesday": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Tuesday 5 January 2027 - 11:45am to 12:45pm",
+   "how often": "Every Tuesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-walthamstow-library-afternoon-session": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Wednesday 30 December 2026 - 12pm to 1pm",
+   "how often": "Every Wednesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-walthamstow-library-friday": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Friday 8 January 2027 - 12pm to 1pm",
+   "how often": "Every Friday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-walthamstow-library-morning-session": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Wednesday 30 December 2026 - 9:30am to 10:30am",
+   "how often": "Every Wednesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-wood-street-library": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Thursday 31 December 2026 - 11am to 12pm",
+   "how often": "Every Tuesday and Thursday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stories-and-rhymes-chingford-library": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Wednesday 6 January 2027 - 11am to 11:30am",
+   "how often": "Every Wednesday and Friday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stories-and-rhymes-hale-end-library-wednesday": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Wednesday 30 December 2026 - 10:30am to 11am",
+   "how often": "Every Wednesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stories-and-rhymes-higham-hill-library": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Thursday 31 December 2026 - 11am to 11:30am",
+   "how often": "Every Monday and Thursday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stories-and-rhymes-lea-bridge-library": {
+  "council": {
+   "cost": "Free",
+   "event date": "Tuesday 5 January 2027 - 11am to 11:30am",
+   "how often": "Every Tuesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stories-and-rhymes-leyton-library": {
   "fail_days": [
-   "2026-12-24",
    "2026-12-25",
    "2026-12-26",
    "2026-12-27",
-   "2026-12-28"
+   "2026-12-28",
+   "2026-12-29"
   ],
-  "fails": 5,
+  "fails": 6,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 404
  },
  "https://www.walthamforest.gov.uk/events/stories-and-rhymes-leytonstone-library": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Ended on Friday 18 December 2026 at 11:30am",
+   "how often": "Every Monday, Tuesday, Thursday and Friday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stories-and-rhymes-walthamstow-library": {
+  "council": {
+   "cost": "Free",
+   "event date": "Thursday 7 January 2027 - 11:30am to 12pm",
+   "how often": "Wednesday to Sunday every week",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stories-and-rhymes-wood-street-library": {
+  "council": {
+   "cost": "Free, just turn up",
+   "event date": "Monday 4 January 2027 - 11am to 11:30am",
+   "how often": "Every Monday, Wednesday and Friday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/story-time-leytonstone-library": {
+  "council": {
+   "cost": "Free",
+   "event date": "Friday 8 January 2027 - 4:30pm to 5pm",
+   "how often": "Every Monday, Wednesday and Friday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/tambinis-music-and-rhymes-best-start-family-hub-leytonstone": {
+  "council": {
+   "cost": "Paid",
+   "event date": "Thursday 31 December 2026 - 4:30pm to 5:15pm",
+   "how often": "",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/tambinis-music-and-rhymes-best-start-family-hub-queens-road": {
+  "council": {
+   "cost": "Paid",
+   "event date": "Thursday 7 January 2027 - 11am to 11:45am",
+   "how often": "Every Thursday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/tambinis-music-and-rhymes-salisbury-manor-primary-school": {
+  "council": {
+   "cost": "Paid",
+   "event date": "Wednesday 13 January 2027 - 10am to 11am",
+   "how often": "",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/under-2s-play-session-best-start-family-hub-leytonstone": {
+  "council": {
+   "cost": "Free",
+   "event date": "Thursday 31 December 2026 - 10am to 11:30am",
+   "how often": "Every Thursday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/upcycled-kids-craft-north-chingford-library": {
+  "council": {
+   "cost": "Free, booking required",
+   "event date": "Friday 8 January 2027 - 4pm to 5pm",
+   "how often": "Every Friday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/you-and-your-new-baby-stay-and-play-leyton-sports-ground": {
+  "council": {
+   "cost": "Free",
+   "event date": "Tuesday 5 January 2027 - 10am to 11:30am",
+   "how often": "Every Tuesday",
+   "next up": "",
+   "status": "",
+   "time": ""
+  },
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/never-million-years/gardening-and-nature": {
@@ -3789,7 +4775,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "rows": {
    "211": {
     "cancelled": false,
