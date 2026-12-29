@@ -216,6 +216,123 @@ page('/', 'Kids Events Waltham Forest | Family Activities in E17, E10, E11 & E4'
 page('/whats-on/', "What's on for kids in Waltham Forest | The Little Local", DESC, holiday_banner() + static_list("whatson", "What's on near you?", "Kids events, baby classes and family activities in Waltham Forest over the next 7 days."))
 page('/about/', 'About | The Little Local', 'Why The Little Local exists, and how to get in touch.', open(os.path.join(HERE, 'about.html'), encoding='utf-8').read())
 
+
+# ---------- guides: curated views of the live list (built here, so they update with every rebuild) ----------
+PXU = lambda i: f'https://images.pexels.com/photos/{i}/pexels-photo-{i}.jpeg?auto=compress&cs=tinysrgb&w=640&h=440&fit=crop'
+SUBSCRIBE_URL = ''   # paste a Mailchimp (or similar) sign-up link here later; until then the button opens an email to Emma
+def subscribe_box():
+    href = SUBSCRIBE_URL or 'mailto:hi@thelittlelocal.org?subject=Keep%20me%20in%20the%20loop&body=Hi%20Emma%2C%20please%20keep%20me%20in%20the%20loop%20about%20The%20Little%20Local.'
+    return ('<aside class="subscribe"><div><h2>Stay in the loop</h2><p>New guides and new corners of Waltham Forest are on the way. '
+            'Leave your email and we\u2019ll let you know when there\u2019s something new.</p></div>'
+            f'<a class="btn" href="{esc(href)}">Keep me posted</a></aside>')
+def gcard(e, num=None):
+    ds = [x for x in e['dates'] if x >= TODAY.isoformat()]
+    t = (e['start'] + ('\u2013' + e['end'] if e['end'] and e['end'] != 'Various' else '')) if e['start'] else ''
+    ages = e['ages'] or ', '.join(e['bands'])
+    return (f'<a class="card" href="{B}/e/{esc(e["slug"])}/">'
+            f'<div class="art" data-type="{esc(e["type"])}" data-name="{esc(e["name"])}" data-ages="{esc(e["ages"])}" data-id="{esc(e["id"])}" data-date="{ds[0] if ds else ""}">'
+            + (f'<span class="rank" aria-label="Number {num}">{num}</span>' if num else '') + '</div>'
+            f'<div class="body"><h3>{esc(e["name"])}</h3><span class="m">{esc(e["venue"])}</span>'
+            f'<span class="m">{esc(e["area"])}{(" \u00b7 " + esc(ages)) if ages else ""}</span>'
+            f'<span class="m">{esc(e["when"])}{(" \u00b7 " + esc(t)) if t else ""}</span>'
+            f'<span class="c"><span>{esc(e["cost"])}</span></span></div></a>')
+def series_key(e): return (re.sub(r'\s+(at|@)\s+.*$|\s+[-\u2013:]\s+.*$|\s*\(.*\)\s*$', '', e['name'].lower()).strip(), e['type'])
+def pick_varied(cands, n, per_type=2, per_area=4):
+    chosen, seen, tc, ac = [], set(), {}, {}
+    for cap in (per_type, per_type + 1, 99):
+        for e in cands:
+            if len(chosen) >= n: return chosen
+            if e in chosen or series_key(e) in seen: continue
+            if tc.get(e['type'], 0) >= cap or ac.get(e['area'], 0) >= per_area: continue
+            chosen.append(e); seen.add(series_key(e)); tc[e['type']] = tc.get(e['type'], 0) + 1; ac[e['area']] = ac.get(e['area'], 0) + 1
+    return chosen
+BABY = re.compile(r'(?i)baby|babies|toddler|newborn|under\s*[1-3]|months')
+def is_little(e): return bool({'Under 1', '1\u20133 years'} & set(e['bands'])) or bool(BABY.search(e['ages'] + ' ' + e['name']))
+SPORTS = [('Football', r'football|soccer|ballers'), ('Gymnastics and movement', r'gymnast|tumble|movement|acro'), ('Swimming', r'swim|splash'),
+          ('Dance and ballet', r'danc|ballet'), ('Martial arts', r'karate|judo|martial|taekwondo|kung'), ('Multi-sport and other', r'sport|tennis|rugby|cricket|multi|athlet|cycl|climb|yoga')]
+def sport_of(e):
+    s = e['name'] + ' ' + e['type']
+    for label, rx in SPORTS:
+        if re.search(rx, s, re.I): return label
+def is_under5(e):
+    if e['bands']: return bool({'Under 1', '1\u20133 years', '3\u20135 years', 'All ages'} & set(e['bands']))
+    m = re.search(r'\d+', e['ages'] or ''); return not m or int(m.group()) < 5
+
+def sec(h, sub, cards): return f'<section class="gsec"><h2>{esc(h)}</h2>{f"<p class=sub>{esc(sub)}</p>" if sub else ""}<div class="grid">{"".join(cards)}</div></section>'
+def see_all(href, text): return f'<p class="seeall"><a class="pill" href="{B}{href}">{esc(text)} \u2192</a></p>'
+def weekday_name(iso_s): return DAYN[d(iso_s).weekday()]
+
+G = []   # (slug, title, h1, intro, desc, count, body_html, photo_id)
+# 1. Top 10 free things
+free = [e for e in events if e['band'] == 'Free']
+free_sorted = sorted(free, key=lambda e: (not e['regular'], not e['verified'], e['dates'][0]))
+top = pick_varied([e for e in free_sorted if e['regular']] + [e for e in free_sorted if not e['regular']], 10)
+if len(top) >= 5:
+    G.append(('top-10-free-things-to-do-in-waltham-forest', 'Top 10 free things to do in Waltham Forest',
+        'Top 10 free things to do in Waltham Forest',
+        'Ten free things for little ones, from regular weekly sessions to one-off events. We\u2019ve chosen a mix of areas, ages and kinds of activity, and the sessions are checked before they go on the site.',
+        'Free things to do with kids in Waltham Forest: stay and plays, story times, music and more across Walthamstow, Leyton, Leytonstone and Chingford.',
+        len(free), '<div class="grid">' + ''.join(gcard(e, i + 1) for i, e in enumerate(top)) + '</div>' + see_all('/whats-on/?band=Free', f'See all {len(free)} free activities'), 32504627))
+# 2. Baby and toddler events, by day of the week
+little = [e for e in events if is_little(e)]
+byday = {n: [] for n in DAYN}
+for e in little:
+    if e['regular']:
+        for n in sorted({weekday_name(x) for x in e['dates'][:14]}, key=DAYN.index): byday[n].append(e)
+oneoff = [e for e in little if not e['regular']][:12]
+if len(little) >= 6:
+    parts = []
+    for n in DAYN:
+        es = sorted(byday[n], key=lambda e: e['start'] or '99')
+        if es: parts.append(sec(n, f'{len(es)} regular sessions', [gcard(e) for e in es[:12]]) + (see_all(f'/whats-on/?day={n}&age=1%E2%80%933%20years', f'All {n} sessions') if len(es) > 12 else ''))
+    if oneoff: parts.append(sec('One-off events coming up', '', [gcard(e) for e in oneoff]))
+    G.append(('baby-and-toddler-events-waltham-forest', 'Baby and toddler events in Waltham Forest', 'Baby and toddler events in Waltham Forest',
+        'Baby groups, stay and plays, sensory classes and music sessions for under-threes, laid out day by day. Term-time sessions pause in the school holidays, so check before you go.',
+        'Baby and toddler groups and classes in Waltham Forest, day by day: stay and play, sensory, music and baby massage in Walthamstow, Leyton, Leytonstone and Chingford.',
+        len(little), ''.join(parts) + see_all('/whats-on/?age=Under%201', 'See every baby and toddler activity'), 8435791))
+# 3. Rainy day: indoor things in the next 7 days
+rain_days = [(TODAY + dt.timedelta(days=i)).isoformat() for i in range(7)]
+indoor = [e for e in events if 'indoor' in e['io'].lower() and 'outdoor' not in e['io'].lower()]
+parts, rain_n = [], set()
+for i, day in enumerate(rain_days):
+    es = sorted([e for e in indoor if day in e['dates']], key=lambda e: (e['band'] != 'Free', e['start'] or '99'))
+    if es:
+        parts.append(sec('Today' if i == 0 else 'Tomorrow' if i == 1 else nice(day), f'{len(es)} indoor activities', [gcard(e) for e in es[:6]])); rain_n |= {e['id'] for e in es}
+if len(rain_n) >= 6:
+    G.append(('rainy-day-activities-waltham-forest', 'Rainy day activities in Waltham Forest', 'Rainy day Waltham Forest',
+        'Something dry to do with the children, for each of the next seven days. Free things come first. Pair it with the full list if you want to filter by area or age.',
+        'Indoor things to do with kids in Waltham Forest this week: stay and plays, classes and library sessions, each day.',
+        len(indoor), ''.join(parts) + see_all('/whats-on/?io=Indoor', 'See all indoor activities'), 7705713))
+# 4. Under-5 sports
+sporty = [e for e in events if sport_of(e) and is_under5(e)]
+if len(sporty) >= 4:
+    parts = []
+    for label, _ in SPORTS:
+        es = sorted([e for e in sporty if sport_of(e) == label], key=lambda e: (e['dates'][0], e['start'] or '99'))
+        if es: parts.append(sec(label, f'{len(es)} sessions', [gcard(e) for e in es[:12]]))
+    G.append(('under-5-sports-waltham-forest', 'Sports and movement for under-5s in Waltham Forest', 'Under 5 sports in Waltham Forest',
+        'Thinking about which sport to try? Here are the football, gymnastics, swimming, dance and multi-sport sessions for under-fives, grouped by sport so you can compare what\u2019s nearby.',
+        'Sports classes for under 5s in Waltham Forest: football, gymnastics, swimming, dance and multi-sport, in Walthamstow, Leyton, Leytonstone and Chingford.',
+        len(sporty), ''.join(parts) + see_all('/whats-on/?type=Sport', 'See all sport activities'), 23944958))
+
+for slug_, title, h1, intro, gdesc, cnt, gbody, ph in G:
+    ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'description': gdesc, 'url': f'{SITE}/guides/{slug_}/'}
+    page(f'/guides/{slug_}/', f'{title} | The Little Local', gdesc,
+         f'<main id="app" class="wrap guide"><a class="back" href="{B}/guides/">\u2190 All guides</a><div class="ghead"><h1>{esc(h1)}</h1><p class="lead">{esc(intro)}</p>'
+         '<p class="warn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
+         '<span>Organisers can change plans last minute. <strong>Please check</strong> their website before you go.</span></p></div>'
+         + gbody + subscribe_box() + '</main>',
+         '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>')
+BLURB = {'top-10-free-things-to-do-in-waltham-forest': 'Ten free sessions and events, across the borough.', 'baby-and-toddler-events-waltham-forest': 'Groups and classes for under-threes, day by day.', 'rainy-day-activities-waltham-forest': 'Something dry to do, each day this week.', 'under-5-sports-waltham-forest': 'Football, gymnastics, swimming and more, for little ones.'}
+if G:
+    hub = ''.join(f'<a class="gcard" href="{B}/guides/{s}/"><div class="gphoto" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.28)),url(\'{PXU(ph)}\')"></div>'
+                  f'<div class="body"><h3>{esc(t)}</h3><span class="m">{esc(BLURB.get(s, ""))}</span></div></a>' for s, t, h, i, de, c, b, ph in G)
+    page('/guides/', 'Guides to family life in Waltham Forest | The Little Local', 'Guides to free things, baby and toddler groups, rainy days and under-5s sports in Waltham Forest.',
+         f'<main id="app" class="wrap guide"><div class="ghead"><h1>Guides</h1><p class="lead">Our favourite ways in to what\u2019s on for little ones in Waltham Forest.</p></div><div class="ggrid">{hub}</div>{subscribe_box()}</main>')
+GUIDE_URLS = ['/guides/'] + [f'/guides/{g[0]}/' for g in G] if G else []
+GUIDES_JS = '<script>window.GUIDES=' + json.dumps([{'slug': g[0], 'title': g[1], 'photo': g[7]} for g in G], ensure_ascii=False) + ';</script>'
+print('Guides built:', ', '.join(f'{g[0]} ({g[5]})' for g in G) or 'none (not enough events yet)')
+
 for e in events:
     t = (e['start'] + ('–' + e['end'] if e['end'] and e['end'] != 'Various' else '')) if e['start'] else ''
     up = [x for x in e['dates']][:8]
@@ -239,8 +356,11 @@ for e in events:
 <div class="note">{esc(e['area'])}{(' · ' + esc(e['io'])) if e['io'] else ''}{(' · checked ' + esc(nice(e['checked']))) if d(e['checked']) else ''}{' · confirmed by Emma' if e['verified'] else ''}</div></dl></article></main>'''
     page(f"/e/{e['slug']}/", f"{e['name']} – {e['venue']} | The Little Local", (e['notes'] or f"{e['type']} for families in {e['area']}, Waltham Forest.")[:155], body, head)
 
+# the home page is written again now the guides are known, so it can show them
+page('/', 'Kids Events Waltham Forest | Family Activities in E17, E10, E11 & E4', DESC, holiday_banner() + static_list("home", "Where are you taking your little local today?", "What's on for children in Waltham Forest in the next 7 days."), GUIDES_JS)
+
 # sitemap, robots, custom domain
-urls = ['/', '/whats-on/', '/about/'] + [f"/e/{e['slug']}/" for e in events]
+urls = ['/', '/whats-on/', '/about/'] + GUIDE_URLS + [f"/e/{e['slug']}/" for e in events]
 open(os.path.join(out, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 open(os.path.join(out, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')

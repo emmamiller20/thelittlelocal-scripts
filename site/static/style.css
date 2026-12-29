@@ -75,3 +75,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:520px){.consent{flex-direction:column;align-items:stretch}}
 .warn{display:flex;gap:12px;align-items:center;background:light-dark(#f6efdc,#2b2616);border:1px solid light-dark(#e3d3a4,#4a4126);color:light-dark(#4a3608,#eadfb8);border-radius:14px;padding:14px 16px 14px 14px;margin:12px 0;font-size:15px;line-height:22px}.warn svg{flex:none;margin-top:0;color:light-dark(#6b4e0e,#d9bf6a)}
 .hol{background:light-dark(#f3d98b,#3a2f12);border-bottom:2px solid light-dark(#c9962b,#7a5d1a);color:light-dark(#3a2900,#f3e3b0);padding:12px 0;font-size:16px;line-height:23px}.hol .in{display:flex;gap:12px;align-items:center}.hol svg{flex:none;color:light-dark(#8a5a00,#e0b84a)}.hol p{margin:0;flex:1}.hol[hidden]{display:none}.hol-x{flex:none;min-width:44px;min-height:44px;margin:-8px -10px -8px 0;border:0;background:none;color:inherit;font-size:24px;line-height:1;cursor:pointer;border-radius:12px}
+
+/* Guides */
+.guide{padding-bottom:24px}.ghead{padding:8px 0 4px;max-width:760px}.ghead h1{font-size:clamp(34px,5vw,54px);line-height:1.04;margin:12px 0 12px}.ghead .lead{font-size:18px;color:var(--mute);margin:0 0 6px}
+.gsec{padding:26px 0 6px}.gsec h2{font-size:clamp(24px,3vw,32px);margin:0 0 2px;line-height:1.1}.gsec .sub{color:var(--mute);margin:0 0 14px;font-size:15px}.gsec .grid{margin-top:12px}
+.guide>.grid{margin-top:20px}.seeall{display:flex;justify-content:center;padding:26px 0 8px;margin:0}
+.rank{position:absolute;left:12px;top:10px;width:44px;height:44px;border-radius:50%;background:var(--fern);color:var(--fernink);display:flex;align-items:center;justify-content:center;font:500 22px "Iowan Old Style",Palatino,Georgia,serif}
+.art{align-items:flex-end}.art:has(.rank){align-items:flex-end}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:18px}
+.gcard{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;transition:transform .15s}.gcard:hover{transform:translateY(-2px)}
+.gphoto{height:190px;background-size:cover;background-position:center;background-color:var(--line)}
+.gcard .body h3{font-size:21px;line-height:1.18}
+.subscribe{margin:40px 0 8px;padding:clamp(22px,4vw,34px);border-radius:24px;background:var(--fern);color:var(--fernink);display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.subscribe h2{margin:0 0 6px;font-size:clamp(24px,3vw,30px)}.subscribe p{margin:0;max-width:52ch;opacity:.92}
+.subscribe .btn{background:var(--fernink);color:var(--fern)}
+@media(max-width:520px){nav a{padding:8px 5px;font-size:14px}.logo{font-size:15px}}
+.ggrid{padding-top:8px}.ghead{padding-top:20px}
