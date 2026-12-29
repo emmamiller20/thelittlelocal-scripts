@@ -63,7 +63,7 @@
   "address": "265A High Road, Leyton, London, E10 5QH",
   "area": "E10",
   "event_type": "Activity",
-  "age_range": "",
+  "age_range": "5+ years",
   "cost": "Check the booking page",
   "booking": "Book on Eventbrite",
   "frequency": "One-off",
@@ -76,7 +76,8 @@
   "indoor_outdoor": "Indoor",
   "start_time": "15:30",
   "next_date": "2026-12-31",
-  "notes": "Board games and puzzles for children at Leyton Library."
+  "notes": "Board games and puzzles for children aged 5 and over at Leyton Library.",
+  "age_band": "5+ years"
  },
  {
   "id": "558",
