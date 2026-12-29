@@ -1,0 +1,120 @@
+[
+ {
+  "id": "549",
+  "status": "Inactive",
+  "last_verified": "2026-12-29",
+  "notes": "Inactive 29 Dec 2026: duplicate of #152, 292 and 293 (Big Penny NYE disco sessions), added by mistake."
+ },
+ {
+  "id": "550",
+  "status": "Inactive",
+  "last_verified": "2026-12-29",
+  "notes": "Inactive 29 Dec 2026: duplicate of #343 (Shabba NYE party), added by mistake."
+ },
+ {
+  "id": "551",
+  "status": "Inactive",
+  "last_verified": "2026-12-29",
+  "notes": "Inactive 29 Dec 2026: duplicate of #338 (Heathcote & Star NYE party), added by mistake."
+ },
+ {
+  "id": "152",
+  "event_type": "New Year",
+  "link": "https://bigpennysocial.co.uk/whats-on/family-disco-nye-special",
+  "last_verified": "2026-12-29"
+ },
+ {
+  "id": "292",
+  "event_type": "New Year",
+  "link": "https://bigpennysocial.co.uk/whats-on/family-disco-nye-special",
+  "last_verified": "2026-12-29"
+ },
+ {
+  "id": "293",
+  "event_type": "New Year",
+  "link": "https://bigpennysocial.co.uk/whats-on/family-disco-nye-special",
+  "last_verified": "2026-12-29"
+ },
+ {
+  "id": "338",
+  "event_type": "New Year",
+  "last_verified": "2026-12-29"
+ },
+ {
+  "id": "343",
+  "event_type": "New Year",
+  "last_verified": "2026-12-29"
+ },
+ {
+  "frequency": "One-off",
+  "term_time": "NO",
+  "last_verified": "2026-12-29",
+  "status": "Live",
+  "indoor_outdoor": "Indoor",
+  "age_range": "All ages",
+  "next_date": "2026-12-31",
+  "event_type": "New Year",
+  "id": "552",
+  "event_name": "Happy Noon Years (New Year's Eve)",
+  "venue_name": "The Red Lion Leytonstone",
+  "address": "640 High Road, Leytonstone, London, E11 3AA",
+  "area": "E11",
+  "booking": "Tickets on Eventbrite. Sold out when last checked: join the waitlist on the Eventbrite page.",
+  "cost": "Free for children 12 and under",
+  "cost_band": "Free",
+  "start_time": "10:30",
+  "end_time": "12:30",
+  "link": "https://www.eventbrite.co.uk/e/happy-noon-years-tickets-2003260971492",
+  "recurrence_detail": "Thursday 31 December, 10:30am to 12:30pm",
+  "source": "Eventbrite (via Emma, 29 Dec)",
+  "notes": "A daytime New Year's Eve party with DJs, dance and party games, confetti cannons, face painting and a countdown at midday."
+ },
+ {
+  "frequency": "One-off",
+  "term_time": "NO",
+  "last_verified": "2026-12-29",
+  "status": "Live",
+  "indoor_outdoor": "Indoor",
+  "age_range": "All ages",
+  "next_date": "2026-12-31",
+  "event_type": "New Year",
+  "id": "553",
+  "event_name": "Kids' Pretend Early New Year's Party (KukooLaLa)",
+  "venue_name": "KukooLaLa Cafe",
+  "address": "Manor Lodge, 3 Marsh Lane, Leyton Jubilee Park, London, E10 7BL",
+  "area": "E10",
+  "booking": "Just turn up",
+  "cost": "Free",
+  "cost_band": "Free",
+  "start_time": "14:00",
+  "end_time": "16:00",
+  "link": "https://www.eventbrite.com/e/kids-pretend-early-new-years-party-tickets-2006645591983",
+  "recurrence_detail": "Thursday 31 December, 2pm to 4pm",
+  "source": "Eventbrite (via Emma, 29 Dec)",
+  "notes": "An early New Year's party for kids, with a balloon drop at 3:30, music, dancing, poppers and snacks while supplies last."
+ },
+ {
+  "frequency": "One-off",
+  "term_time": "NO",
+  "last_verified": "2026-12-29",
+  "status": "Live",
+  "indoor_outdoor": "Indoor",
+  "age_range": "2 years and above",
+  "next_date": "2026-12-31",
+  "event_type": "Arts & Crafts",
+  "id": "554",
+  "event_name": "New Year's Eve Kids' Craft (Lea Bridge Library)",
+  "venue_name": "Lea Bridge Library",
+  "address": "Lea Bridge Road, London, E10 7HU",
+  "area": "E10",
+  "booking": "Just turn up (adults must supervise)",
+  "cost": "Free",
+  "cost_band": "Free",
+  "start_time": "16:00",
+  "end_time": "17:00",
+  "link": "https://www.walthamforest.gov.uk/events/kids-crafts-lea-bridge-library-thursday",
+  "recurrence_detail": "Thursday 31 December, 4pm to 5pm",
+  "source": "Emma, 29 Dec",
+  "notes": "Hat-making for New Year's Eve."
+ }
+]
