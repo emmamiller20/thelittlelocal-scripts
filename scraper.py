@@ -638,8 +638,15 @@ def check_bookwhen(url, text, events, name):
     acct = bookwhen_account(url)
     sessions = [x for x in bookwhen_sessions(text) if x['date'] >= TODAY]
     print(f'  bookwhen {acct}: {len(sessions)} upcoming sessions read')
-    if not sessions:
-        return False   # nothing on sale, or the page didn't read: fall back to the ordinary page check
+    # keep a copy of what the page looked like, so the reader can be fixed against Bookwhen's real layout
+    os.makedirs(os.path.join(STATE, 'pages'), exist_ok=True)
+    with open(os.path.join(STATE, 'pages', f'bookwhen-{acct}.txt'), 'w', encoding='utf-8') as fh:
+        fh.write(text[:30000])
+    html = (page_cache.get(url) or (None, None, ''))[2] or ''
+    with open(os.path.join(STATE, 'pages', f'bookwhen-{acct}.html'), 'w', encoding='utf-8') as fh:
+        fh.write(html[:400000])
+    if len(sessions) < 3:
+        return False   # little or nothing read: fall back to the ordinary page check rather than guess
     classes = {}
     for x in sessions:
         k = (re.sub(r'\s+', ' ', x['title'].lower()), x['date'].weekday(), x['start'])
