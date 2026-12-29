@@ -66,11 +66,12 @@
   "event_name": "Musical Giants",
   "age_range": "4–8 years",
   "age_band": "3–5 years, 5+ years",
-  "cost": "Contact provider (3-week trial tickets available)",
+  "cost": "£100 for the 10-week term (£10 a class). Three-week trial £40 (£39.50 deposit comes off the term fee if you stay).",
   "start_time": "15:45",
   "end_time": "17:25",
   "next_date": "2027-01-07",
   "recurrence_detail": "Every Thursday after school in term time: 3:45 (ages 4–6), 4:40 (ages 5–8)",
-  "notes": "After-school music class from the Musical Miniatures team, using Kodály and Dalcroze methods. Runs in line with Waltham Forest school holidays."
+  "notes": "After-school music class from the Musical Miniatures team, using Kodály and Dalcroze methods. Runs in line with Waltham Forest school holidays.",
+  "cost_band": "£10–£20"
  }
 ]
