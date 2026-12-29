@@ -263,32 +263,59 @@ def see_all(href, text): return f'<p class="seeall"><a class="pill" href="{B}{hr
 def weekday_name(iso_s): return DAYN[d(iso_s).weekday()]
 
 G = []   # (slug, title, h1, intro, desc, count, body_html, photo_id)
-# 1. Top 10 free things
+# 1. Top 10 free things (Emma's pinned picks go first), with "ways in" group cards above
+PINNED = [r'\bmille?\b']   # venue or name patterns Emma wants in the Top 10, in order. Edit this list to change them.
+KIND = {'Stay & Play': ('Stay and plays', 8435791), 'Story & Reading': ('Story and rhyme times', 6393165), 'Music': ('Music and singing', 8363157),
+        'Sensory': ('Sensory sessions', 6693308), 'Arts & Crafts': ('Craft sessions', 7898481), 'Sport': ('Sport and movement', 36871459), 'Fitness & Yoga': ('Yoga and fitness', 38430253)}
 free = [e for e in events if e['band'] == 'Free']
 free_sorted = sorted(free, key=lambda e: (not e['regular'], not e['verified'], e['dates'][0]))
-top = pick_varied([e for e in free_sorted if e['regular']] + [e for e in free_sorted if not e['regular']], 10)
+pins = []
+for rx in PINNED:
+    hit = next((e for e in free_sorted if re.search(rx, e['venue'] + ' ' + e['name'], re.I)), None)
+    print('Top 10 pin', rx, '->', (hit['name'] + ' @ ' + hit['venue']) if hit else 'NO MATCH (nothing pinned)')
+    if hit and hit not in pins: pins.append(hit)
+rest = pick_varied([e for e in free_sorted if e['regular'] and e not in pins] + [e for e in free_sorted if not e['regular'] and e not in pins], 10 - len(pins))
+top = pins + rest
+def kind_cards():
+    out = []
+    for t, (label, ph) in KIND.items():
+        n = len([e for e in free if e['type'] == t])
+        if n >= 3:
+            href = f"{B}/whats-on/?band=Free&type={urllib.parse.quote(t)}"
+            out.append(f'<a class="gcard" href="{href}"><div class="gphoto" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.28)),url(\'{PXU(ph)}\')"></div>'
+                       f'<div class="body"><h3>{esc(label)}</h3><span class="m">{n} free sessions \u2192</span></div></a>')
+    return out
 if len(top) >= 5:
+    kc = kind_cards()
     G.append(('top-10-free-things-to-do-in-waltham-forest', 'Top 10 free things to do in Waltham Forest',
         'Top 10 free things to do in Waltham Forest',
-        'Ten free things for little ones, from regular weekly sessions to one-off events. We\u2019ve chosen a mix of areas, ages and kinds of activity, and the sessions are checked before they go on the site.',
+        'Ten free things for little ones, from regular weekly sessions to one-off events, chosen for a mix of areas, ages and kinds of activity. Too many stay and plays to choose between? Start with the kinds of session below.',
         'Free things to do with kids in Waltham Forest: stay and plays, story times, music and more across Walthamstow, Leyton, Leytonstone and Chingford.',
-        len(free), '<div class="grid">' + ''.join(gcard(e, i + 1) for i, e in enumerate(top)) + '</div>' + see_all('/whats-on/?band=Free', f'See all {len(free)} free activities'), 32504627))
-# 2. Baby and toddler events, by day of the week
+        len(free), ('<section class="gsec"><h2>Free, by kind</h2><p class="sub">Pick a kind of session and see every one.</p><div class="ggrid">' + ''.join(kc) + '</div></section>' if kc else '')
+        + '<section class="gsec"><h2>Ten to start with</h2><div class="grid">' + ''.join(gcard(e, i + 1) for i, e in enumerate(top)) + '</div></section>' + see_all('/whats-on/?band=Free', f'See all {len(free)} free activities'), 32504627))
+# 2. Baby and toddler events, grouped by what a parent is looking for
 little = [e for e in events if is_little(e)]
-byday = {n: [] for n in DAYN}
-for e in little:
-    if e['regular']:
-        for n in sorted({weekday_name(x) for x in e['dates'][:14]}, key=DAYN.index): byday[n].append(e)
-oneoff = [e for e in little if not e['regular']][:12]
+CATS = [('Stay and plays', 'Drop-in play with other babies and toddlers. The easiest place to start.', lambda e: e['type'] == 'Stay & Play' or re.search(r'stay (and|&) play', e['name'], re.I), 'Stay & Play'),
+        ('Sensory sessions', 'Lights, textures and sounds for the youngest explorers.', lambda e: e['type'] == 'Sensory' or re.search(r'sensory', e['name'], re.I), 'Sensory'),
+        ('Music and singing', 'Songs, instruments and movement, from newborns up.', lambda e: e['type'] == 'Music' or re.search(r'music|sing|beeps|bells|rhythm', e['name'], re.I), 'Music'),
+        ('Story and rhyme times', 'Short sessions of books, songs and rhymes, mostly in libraries.', lambda e: e['type'] == 'Story & Reading' or re.search(r'story|stories|rhyme', e['name'], re.I), 'Story & Reading'),
+        ('Baby massage, yoga and movement', 'Calm, gentle classes for babies and their grown-ups.', lambda e: e['type'] == 'Fitness & Yoga' or re.search(r'massage|yoga|movement|tumble', e['name'], re.I), 'Fitness & Yoga'),
+        ('Support and coffee', 'Feeding support, dads\u2019 groups and a chat over a hot drink.', lambda e: e['type'] == 'Caf\u00e9 & Social' or re.search(r'support|feeding|dads|coffee|new baby', e['name'], re.I), 'Caf\u00e9 & Social')]
 if len(little) >= 6:
-    parts = []
-    for n in DAYN:
-        es = sorted(byday[n], key=lambda e: e['start'] or '99')
-        if es: parts.append(sec(n, f'{len(es)} regular sessions', [gcard(e) for e in es[:12]]) + (see_all(f'/whats-on/?day={n}&age=1%E2%80%933%20years', f'All {n} sessions') if len(es) > 12 else ''))
-    if oneoff: parts.append(sec('One-off events coming up', '', [gcard(e) for e in oneoff]))
+    parts, used = [], set()
+    ordered = sorted(little, key=lambda e: (e['dates'][0], e['start'] or '99'))
+    for label, blurb, test, typ in CATS + [('More for little ones', '', lambda e: True, '')]:
+        es, seen = [], set()
+        for e in ordered:
+            if e['id'] in used or not test(e): continue
+            used.add(e['id'])
+            if series_key(e) in seen: continue
+            seen.add(series_key(e)); es.append(e)
+        if es:
+            parts.append(sec(label, blurb, [gcard(e) for e in es[:6]]) + (see_all(f"/whats-on/?type={urllib.parse.quote(typ)}&age=1%E2%80%933%20years", f'All {label.lower()}') if typ and len(es) > 6 else ''))
     G.append(('baby-and-toddler-events-waltham-forest', 'Baby and toddler events in Waltham Forest', 'Baby and toddler events in Waltham Forest',
-        'Baby groups, stay and plays, sensory classes and music sessions for under-threes, laid out day by day. Term-time sessions pause in the school holidays, so check before you go.',
-        'Baby and toddler groups and classes in Waltham Forest, day by day: stay and play, sensory, music and baby massage in Walthamstow, Leyton, Leytonstone and Chingford.',
+        'Groups and classes for under-threes, sorted by what you\u2019re after. Term-time sessions pause in the school holidays, so check before you go.',
+        'Baby and toddler groups and classes in Waltham Forest: stay and play, sensory, music, story time and baby massage in Walthamstow, Leyton, Leytonstone and Chingford.',
         len(little), ''.join(parts) + see_all('/whats-on/?age=Under%201', 'See every baby and toddler activity'), 8435791))
 # 3. Rainy day: indoor things in the next 7 days
 rain_days = [(TODAY + dt.timedelta(days=i)).isoformat() for i in range(7)]
