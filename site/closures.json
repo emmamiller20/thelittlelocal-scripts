@@ -587,5 +587,105 @@
     "2026-12-30"
    ]
   ]
+ },
+ "94": {
+  "name": "Stories and Rhymes (Chingford Library)",
+  "closed": [
+   [
+    "2026-12-30",
+    "2027-01-05"
+   ]
+  ],
+  "why": "Council page's next session is Wed 6 Jan (read by the scraper 29 Dec); nothing running before then"
+ },
+ "388": {
+  "name": "Stories and Rhymes (Walthamstow Library, Wed)",
+  "closed": [
+   [
+    "2026-12-30",
+    "2027-01-06"
+   ]
+  ],
+  "why": "Council page's next session is Thu 7 Jan (read by the scraper 29 Dec); nothing running before then"
+ },
+ "389": {
+  "name": "Stories and Rhymes (Walthamstow Library, Thu)",
+  "closed": [
+   [
+    "2026-12-31",
+    "2027-01-06"
+   ]
+  ],
+  "why": "Council page's next session is Thu 7 Jan (read by the scraper 29 Dec); nothing running before then"
+ },
+ "391": {
+  "name": "Stories and Rhymes (Walthamstow Library, Sat)",
+  "closed": [
+   [
+    "2027-01-02",
+    "2027-01-06"
+   ]
+  ],
+  "why": "Council page's next session is Thu 7 Jan (read by the scraper 29 Dec); nothing running before then"
+ },
+ "392": {
+  "name": "Stories and Rhymes (Walthamstow Library, Sun)",
+  "closed": [
+   [
+    "2027-01-03",
+    "2027-01-06"
+   ]
+  ],
+  "why": "Council page's next session is Thu 7 Jan (read by the scraper 29 Dec); nothing running before then"
+ },
+ "31": {
+  "name": "Stories and Rhymes (Wood Street Library)",
+  "closed": [
+   [
+    "2026-12-30",
+    "2027-01-03"
+   ]
+  ],
+  "why": "Council page's next session is Mon 4 Jan (read by the scraper 29 Dec); nothing running before then"
+ },
+ "495": {
+  "name": "Story Time at Leytonstone Library (Wed)",
+  "closed": [
+   [
+    "2026-12-30",
+    "2027-01-07"
+   ]
+  ],
+  "why": "Council page's next session is Fri 8 Jan (read by the scraper 29 Dec); nothing running before then"
+ },
+ "494": {
+  "name": "Story Time at Leytonstone Library (Mon)",
+  "closed": [
+   [
+    "2027-01-04",
+    "2027-01-07"
+   ]
+  ],
+  "why": "Council page's next session is Fri 8 Jan (read by the scraper 29 Dec); nothing running before then"
+ },
+ "98": {
+  "name": "Kids' Crafts Club (North Chingford Library, Sat)",
+  "closed": [
+   [
+    "2027-01-02",
+    "2027-01-08"
+   ]
+  ],
+  "why": "Council page's next session is Sat 9 Jan (read by the scraper 29 Dec); nothing running before then"
+ },
+ "231": {
+  "name": "Stay and Play (Downsell Primary)",
+  "closed": [
+   [
+    "2027-01-05",
+    "2027-01-11"
+   ]
+  ],
+  "why": "Council page's next session is Tue 12 Jan (read by the scraper 29 Dec); nothing running before then"
  }
 }
