@@ -84,6 +84,7 @@ function home() {
   <a class="btn" href="${B}/whats-on/">See everything →</a></div>
   <div class="collage" aria-hidden="true">${[32504627, 8432222, 7898481, 5094096].map(id => `<img src="${PX(id)}" alt="" loading="eager">`).join('')}</div></section>
   <section class="sec"><div class="sechead"><div><h2>On today</h2><p class="sub">${tod.length ? DAYS[now.getDay()] + ' ' + now.getDate() + ' ' + MON[now.getMonth()] : 'Nothing listed for today — try tomorrow.'}</p></div><a class="pill" href="${link('day', 'today')}">All of today</a></div><div class="grid">${tod.map(e => card(e)).join('')}</div></section>
+  ${(window.GUIDES || []).length ? `<section class="sec"><div class="sechead"><div><h2>Guides</h2><p class="sub">Good places to start.</p></div><a class="pill" href="${B}/guides/">All guides</a></div><div class="ggrid">${window.GUIDES.map(x => `<a class="gcard" href="${B}/guides/${x.slug}/"><div class="gphoto" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.28)),url('${PX(x.photo)}')"></div><div class="body"><h3>${esc(x.title)}</h3></div></a>`).join('')}</div></section>` : ''}
   <section class="sec"><div class="sechead"><div><h2>Near you</h2><p class="sub">Pick your patch.</p></div></div><div class="areas">${Object.entries(AREAS).map(([a, n]) => `<a class="area" href="${link('area', a)}"><b>${a}</b><span>${n} · ${cnt(a)} activities</span></a>`).join('')}</div></section>
   <section class="sec"><div class="sechead"><div><h2>Free and regular</h2><p class="sub">Every week, no cost.</p></div><a class="pill" href="${link('band', 'Free')}">All free activities</a></div><div class="grid">${reg.map(e => card(e)).join('')}</div></section></div>`; }
 
@@ -131,12 +132,13 @@ function draw() {
   const mb = document.getElementById('mb'); if (mb) mb.onclick = () => { shown += 24; draw(); };
   const cl = document.getElementById('clear'); if (cl) cl.onclick = () => { for (const k of KEYS) F[k] = ''; HOME = null; shown = 24; history.replaceState(null, '', location.pathname); whatson(); }; }
 
-/* Event pages are built on the server; this just adds the photo to their header. */
+/* Event and guide pages are built on the server; this just adds the photos (and date stamps) to their cards. */
 function eventPage() {
-  const a = document.querySelector('.art.big'); if (!a) return;
-  const e = {id: a.dataset.id, type: a.dataset.type, name: a.dataset.name, ages: a.dataset.ages};
-  a.style.backgroundImage = `linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.18)),url('${photo(e)}')`;
-  const d = a.dataset.date; a.innerHTML = artInner(e, d >= T ? d : ''); }
+  document.querySelectorAll('.art[data-id]').forEach(a => {
+    const e = {id: a.dataset.id, type: a.dataset.type, name: a.dataset.name, ages: a.dataset.ages};
+    a.style.backgroundImage = `linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.18)),url('${photo(e)}')`;
+    const d = a.dataset.date, rank = a.querySelector('.rank');
+    a.insertAdjacentHTML('beforeend', artInner(e, d >= T ? d : '')); if (rank) a.prepend(rank); }); }
 
 /* Clean up anything the old Softr site left behind in this browser. */
 if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
@@ -144,7 +146,7 @@ if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).c
 
 /* Navigation highlight */
 const path = location.pathname.replace(B, '');
-const cur = path.startsWith('/whats-on') || path.startsWith('/e/') ? 'whats-on' : path.startsWith('/about') ? 'about' : 'home';
+const cur = path.startsWith('/whats-on') || path.startsWith('/e/') ? 'whats-on' : path.startsWith('/about') ? 'about' : path.startsWith('/guides') ? 'guides' : 'home';
 document.querySelector(`[data-nav="${cur}"]`)?.setAttribute('aria-current', 'page');
 
 /* Cookie banner: Google Analytics only loads after "Accept". Plausible is cookie-free and always on. */
