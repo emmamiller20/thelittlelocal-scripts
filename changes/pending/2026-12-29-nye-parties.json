@@ -12,7 +12,7 @@
   "end_time": "16:30",
   "link": "https://bigpennysocial.co.uk/whats-on/family-disco-nye-special",
   "recurrence_detail": "Thursday 31 December, three sessions: 10:30–12:00, 12:45–2:15 and 3:00–4:30",
-  "event_type": "Music",
+  "event_type": "New Year",
   "source": "Big Penny Social (via Emma, 29 Dec)",
   "notes": "Family disco with DJs Ray & CiCi: bubbles, games, prizes and singalongs. Kitchen opens at midday.",
   "frequency": "One-off",
@@ -45,7 +45,7 @@
   "indoor_outdoor": "Indoor",
   "age_range": "All ages",
   "next_date": "2026-12-31",
-  "event_type": "Christmas"
+  "event_type": "New Year"
  },
  {
   "id": "551",
@@ -69,6 +69,6 @@
   "indoor_outdoor": "Indoor",
   "age_range": "All ages",
   "next_date": "2026-12-31",
-  "event_type": "Christmas"
+  "event_type": "New Year"
  }
 ]
