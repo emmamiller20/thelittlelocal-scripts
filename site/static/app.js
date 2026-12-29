@@ -140,6 +140,14 @@ function eventPage() {
     const d = a.dataset.date, rank = a.querySelector('.rank');
     a.insertAdjacentHTML('beforeend', artInner(e, d >= T ? d : '')); if (rank) a.prepend(rank); }); }
 
+/* Guide pages: tapping a group card opens that group's sessions underneath it. Without JavaScript the panels just show. */
+{ const panels = [...document.querySelectorAll('.kpanel')], btns = [...document.querySelectorAll('[data-open]')];
+  const show = id => { panels.forEach(p => p.hidden = p.id !== id); btns.forEach(b => { const on = b.dataset.open === id; b.setAttribute('aria-expanded', on); b.classList.toggle('open', on); b.querySelector('.more-txt') && (b.querySelector('.more-txt').textContent = on ? 'Showing' : 'Show all'); });
+    const p = id && document.getElementById(id); if (p) p.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start'}); };
+  if (panels.length) { panels.forEach(p => p.hidden = true);
+    btns.forEach(b => b.addEventListener('click', () => show(b.getAttribute('aria-expanded') === 'true' ? '' : b.dataset.open)));
+    document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => { show(''); const g = document.querySelector(`[data-open="${b.dataset.close}"]`); g && g.focus(); })); } }
+
 /* Clean up anything the old Softr site left behind in this browser. */
 if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
 if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});

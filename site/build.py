@@ -258,6 +258,19 @@ def is_under5(e):
     if e['bands']: return bool({'Under 1', '1\u20133 years', '3\u20135 years', 'All ages'} & set(e['bands']))
     m = re.search(r'\d+', e['ages'] or ''); return not m or int(m.group()) < 5
 
+def open_groups(groups, prefix):
+    """groups: [(label, blurb, photo_id, [events])]. A card per group; tapping it opens every session in that group underneath
+    (app.js wires the buttons and hides the panels; without JavaScript all the panels simply show)."""
+    cards, panels = [], []
+    for i, (label, blurb, ph, es) in enumerate(groups):
+        pid = f'{prefix}-{i}'
+        cards.append(f'<button type="button" class="gcard gbtn" data-open="{pid}" aria-expanded="false" aria-controls="{pid}">'
+                     f'<span class="gphoto" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.28)),url(\'{PXU(ph)}\')"></span>'
+                     f'<span class="body"><span class="h3">{esc(label)}</span><span class="m">{len(es)} {"session" if len(es) == 1 else "sessions"}</span><span class="more-txt">Show all</span></span></button>')
+        panels.append(f'<section class="kpanel" id="{pid}"><div class="kphead"><div><h3>{esc(label)}</h3>{f"<p class=sub>{esc(blurb)}</p>" if blurb else ""}</div>'
+                      f'<button type="button" class="pill kclose" data-close="{pid}">Close</button></div><div class="grid">{"".join(gcard(e) for e in es[:36])}</div></section>')
+    return '<div class="ggrid kinds">' + ''.join(cards) + '</div><div class="kpanels">' + ''.join(panels) + '</div>'
+
 def sec(h, sub, cards): return f'<section class="gsec"><h2>{esc(h)}</h2>{f"<p class=sub>{esc(sub)}</p>" if sub else ""}<div class="grid">{"".join(cards)}</div></section>'
 def see_all(href, text): return f'<p class="seeall"><a class="pill" href="{B}{href}">{esc(text)} \u2192</a></p>'
 def weekday_name(iso_s): return DAYN[d(iso_s).weekday()]
@@ -276,22 +289,19 @@ for rx in PINNED:
     if hit and hit not in pins: pins.append(hit)
 rest = pick_varied([e for e in free_sorted if e['regular'] and e not in pins] + [e for e in free_sorted if not e['regular'] and e not in pins], 10 - len(pins))
 top = pins + rest
-def kind_cards():
+def kind_groups():
     out = []
     for t, (label, ph) in KIND.items():
-        n = len([e for e in free if e['type'] == t])
-        if n >= 3:
-            href = f"{B}/whats-on/?band=Free&type={urllib.parse.quote(t)}"
-            out.append(f'<a class="gcard" href="{href}"><div class="gphoto" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.28)),url(\'{PXU(ph)}\')"></div>'
-                       f'<div class="body"><h3>{esc(label)}</h3><span class="m">{n} free sessions \u2192</span></div></a>')
+        es = sorted([e for e in free if e['type'] == t], key=lambda e: (e['dates'][0], e['start'] or '99'))
+        if len(es) >= 3: out.append((label, '', ph, es))
     return out
 if len(top) >= 5:
-    kc = kind_cards()
+    kc = kind_groups()
     G.append(('top-10-free-things-to-do-in-waltham-forest', 'Top 10 free things to do in Waltham Forest',
         'Top 10 free things to do in Waltham Forest',
         'Ten free things for little ones, from regular weekly sessions to one-off events, chosen for a mix of areas, ages and kinds of activity. Too many stay and plays to choose between? Start with the kinds of session below.',
         'Free things to do with kids in Waltham Forest: stay and plays, story times, music and more across Walthamstow, Leyton, Leytonstone and Chingford.',
-        len(free), ('<section class="gsec"><h2>Free, by kind</h2><p class="sub">Pick a kind of session and see every one.</p><div class="ggrid">' + ''.join(kc) + '</div></section>' if kc else '')
+        len(free), ('<section class="gsec"><h2>Free, by kind</h2><p class="sub">Tap a kind of session to see every one.</p>' + open_groups(kc, 'free') + '</section>' if kc else '')
         + '<section class="gsec"><h2>Ten to start with</h2><div class="grid">' + ''.join(gcard(e, i + 1) for i, e in enumerate(top)) + '</div></section>' + see_all('/whats-on/?band=Free', f'See all {len(free)} free activities'), 32504627))
 # 2. Baby and toddler events, grouped by what a parent is looking for
 little = [e for e in events if is_little(e)]
@@ -302,17 +312,16 @@ CATS = [('Stay and plays', 'Drop-in play with other babies and toddlers. The eas
         ('Baby massage, yoga and movement', 'Calm, gentle classes for babies and their grown-ups.', lambda e: e['type'] == 'Fitness & Yoga' or re.search(r'massage|yoga|movement|tumble', e['name'], re.I), 'Fitness & Yoga'),
         ('Support and coffee', 'Feeding support, dads\u2019 groups and a chat over a hot drink.', lambda e: e['type'] == 'Caf\u00e9 & Social' or re.search(r'support|feeding|dads|coffee|new baby', e['name'], re.I), 'Caf\u00e9 & Social')]
 if len(little) >= 6:
-    parts, used = [], set()
+    groups, used = [], set()
     ordered = sorted(little, key=lambda e: (e['dates'][0], e['start'] or '99'))
+    PH = {'Stay and plays': 8435791, 'Sensory sessions': 6693308, 'Music and singing': 8363157, 'Story and rhyme times': 6393165, 'Baby massage, yoga and movement': 38430253, 'Support and coffee': 39629993}
     for label, blurb, test, typ in CATS + [('More for little ones', '', lambda e: True, '')]:
-        es, seen = [], set()
+        es = []
         for e in ordered:
             if e['id'] in used or not test(e): continue
-            used.add(e['id'])
-            if series_key(e) in seen: continue
-            seen.add(series_key(e)); es.append(e)
-        if es:
-            parts.append(sec(label, blurb, [gcard(e) for e in es[:6]]) + (see_all(f"/whats-on/?type={urllib.parse.quote(typ)}&age=1%E2%80%933%20years", f'All {label.lower()}') if typ and len(es) > 6 else ''))
+            used.add(e['id']); es.append(e)
+        if es: groups.append((label, blurb, PH.get(label, 32504627), es))
+    parts = [open_groups(groups, 'baby')]
     G.append(('baby-and-toddler-events-waltham-forest', 'Baby and toddler events in Waltham Forest', 'Baby and toddler events in Waltham Forest',
         'Groups and classes for under-threes, sorted by what you\u2019re after. Term-time sessions pause in the school holidays, so check before you go.',
         'Baby and toddler groups and classes in Waltham Forest: stay and play, sensory, music, story time and baby massage in Walthamstow, Leyton, Leytonstone and Chingford.',
