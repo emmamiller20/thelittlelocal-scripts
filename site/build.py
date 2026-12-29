@@ -297,8 +297,8 @@ def kind_groups():
     return out
 if len(top) >= 5:
     kc = kind_groups()
-    G.append(('top-10-free-things-to-do-in-waltham-forest', 'Top 10 free things to do in Waltham Forest',
-        'Top 10 free things to do in Waltham Forest',
+    G.append(('top-10-free-things-to-do-in-waltham-forest', 'Top Free Kids Events Waltham Forest',
+        'Top Free Kids Events Waltham Forest',
         'Ten free things for little ones, from regular weekly sessions to one-off events, chosen for a mix of areas, ages and kinds of activity. Too many stay and plays to choose between? Start with the kinds of session below.',
         'Free things to do with kids in Waltham Forest: stay and plays, story times, music and more across Walthamstow, Leyton, Leytonstone and Chingford.',
         len(free), ('<section class="gsec"><h2>Free, by kind</h2><p class="sub">Tap a kind of session to see every one.</p>' + open_groups(kc, 'free') + '</section>' if kc else '')
@@ -359,7 +359,7 @@ for slug_, title, h1, intro, gdesc, cnt, gbody, ph in G:
          '<span>Organisers can change plans last minute. <strong>Please check</strong> their website before you go.</span></p></div>'
          + gbody + subscribe_box() + '</main>',
          '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>')
-BLURB = {'top-10-free-things-to-do-in-waltham-forest': 'Ten free sessions and events, across the borough.', 'baby-and-toddler-events-waltham-forest': 'Groups and classes for under-threes, day by day.', 'rainy-day-activities-waltham-forest': 'Something dry to do, each day this week.', 'under-5-sports-waltham-forest': 'Football, gymnastics, swimming and more, for little ones.'}
+BLURB = {'top-10-free-things-to-do-in-waltham-forest': 'Free sessions and events for little ones, across the borough.', 'baby-and-toddler-events-waltham-forest': 'Groups and classes for under-threes, day by day.', 'rainy-day-activities-waltham-forest': 'Something dry to do, each day this week.', 'under-5-sports-waltham-forest': 'Football, gymnastics, swimming and more, for little ones.'}
 if G:
     hub = ''.join(f'<a class="gcard" href="{B}/guides/{s}/"><div class="gphoto" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.28)),url(\'{PXU(ph)}\')"></div>'
                   f'<div class="body"><h3>{esc(t)}</h3><span class="m">{esc(BLURB.get(s, ""))}</span></div></a>' for s, t, h, i, de, c, b, ph in G)
