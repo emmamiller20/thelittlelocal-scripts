@@ -446,12 +446,10 @@ def check_event_page(url, rows, every=1):
                 rid = str(r.get('id'))
                 if rid not in hidden:
                     hidden[rid] = {'url': url, 'why': said[:100], 'since': TODAY.isoformat(), 'name': r.get('event_name', '')}
-                    flag('hidden', url, f'Hidden from the website automatically – the council page says "{said[:80]}"',
-                         key_extra=f"{rid}|hidden|{said[:40]}", event=label(r), row=rid)
+                    # hidden quietly: not in the report (Emma, 29 Dec) - it comes back by itself as "Back on the website"
+                    print(f'  hidden #{rid}: the council page says "{said[:80]}"')
         elif ended:
-            for r in rows:
-                flag('check', url, f'Council page says: "{said[:80]}" – it may come back with a new page',
-                     key_extra=f"{r.get('id')}|ended", event=label(r), row=r.get('id'))
+            print(f'  council page says "{said[:80]}" - not reported (Emma, 29 Dec)')
         if ended:
             return   # nothing else to compare on a finished series
         else:
@@ -916,21 +914,34 @@ def compare_council_eventbrite(events, sessions):
         ended = re.match(r'(?i)\s*ended', cp.get('event date') or '') or 'ended' in (cp.get('status') or '').lower()
         said = lambda ds: ' and '.join(DAYS[d].title() + 's' for d in ds)
         url = hits[0][1]['url']
-        bits = []
         if ended:
-            bits.append(f"the council page says \"{(cp.get('event date') or cp.get('status'))[:60]}\", but Eventbrite has "
-                        f"{said(ebdays)} sessions from {min(w for w, _ in hits).strftime('%a %d %b')}")
-        else:
-            if cdays and set(ebdays).isdisjoint(cdays):
-                bits.append(f'the council says {said(cdays)}; Eventbrite says {said(ebdays)}')
-            if ctime and set(cdays) & set(ebdays) and ctime not in ebtimes:
-                bits.append(f"the council says {ctime}; Eventbrite says {', '.join(ebtimes[:3])}")
-            if re.search(r'just turn up|drop[- ]in|no booking', (cp.get('cost') or '').lower()) and \
-                    any(x['bookable'] or x['sold_out'] for _, x in hits):
-                bits.append('the council says just turn up; Eventbrite has tickets to book')
+            continue   # an ended council series is hidden quietly and not reported (Emma, 29 Dec)
+        bits = []
+        if cdays and set(ebdays).isdisjoint(cdays):
+            bits.append(f'the council says {said(cdays)}; Eventbrite says {said(ebdays)}')
+        if ctime and set(cdays) & set(ebdays) and ctime not in ebtimes:
+            bits.append(f"the council says {ctime}; Eventbrite says {', '.join(ebtimes[:3])}")
+        # "just turn up" on the council page while Eventbrite has tickets is not reported: the site
+        # follows the council and keeps saying drop-in (Emma, 29 Dec)
         if bits:
             flag('disagree', url, 'Council and Eventbrite disagree: ' + '; '.join(bits) + '. The site follows the council.',
                  key_extra=f"{rid}|disagree|{'|'.join(bits)}", event=label(r), row=rid, council=r['link'])
+
+    # If in doubt the council page wins, and a session that has a council page links to it, never to Eventbrite (Emma, 29 Dec)
+    council_keys = {}
+    for r in events:
+        if (r.get('status') or '').lower() == 'live' and 'walthamforest.gov.uk/events/' in (r.get('link') or ''):
+            k = (place_of((r.get('venue_name') or '') + ' ' + (r.get('event_name') or '')), activity_of(r.get('event_name')))
+            if k[0] and k[1]:
+                council_keys.setdefault(k, r['link'].strip())
+    for r in events:
+        if (r.get('status') or '').lower() != 'live' or 'eventbrite.' not in (r.get('link') or ''):
+            continue
+        k = (place_of((r.get('venue_name') or '') + ' ' + (r.get('event_name') or '')), activity_of(r.get('event_name')))
+        if k in council_keys:
+            rid = str(r.get('id'))
+            flag('changed', r['link'].strip(), 'Links to Eventbrite, but this session has a council page: the link should be the council page',
+                 key_extra=f'{rid}|link-council', event=label(r), row=rid, field='link', new=council_keys[k])
 
 
 def check_eventbrite(events):
@@ -1014,7 +1025,6 @@ def check_eventbrite(events):
 def write_report(n_pages, n_sources, n_events, skipped):
     day = TODAY.strftime('%a %d %b %Y')
     groups = [
-        ('hidden', 'Hidden from the website automatically (council says the series has ended)'),
         ('unhidden', 'Back on the website (the council page shows new dates)'),
         ('dead', 'Pages that seem to have gone'),
         ('dead source', 'Source pages that seem to have gone'),
