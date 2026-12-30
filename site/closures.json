@@ -707,5 +707,15 @@
    ]
   ],
   "why": "The Sona Space is closed 1, 2 and 3 January (via Emma, 30 Dec)"
+ },
+ "320": {
+  "name": "The Nutcracker and the Mouse King (Soho Theatre Walthamstow)",
+  "closed": [
+   [
+    "2027-01-01",
+    "2027-01-01"
+   ]
+  ],
+  "why": "No performance on New Year's Day (Emma, 30 Dec 2026)."
  }
 }
