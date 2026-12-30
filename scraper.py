@@ -281,7 +281,7 @@ def council_image(html, url):
         return ''
     cut = re.search(r'more events', html, re.I)
     body = html[:cut.start()] if cut else html
-    for m in re.finditer(r'<img[^>]+src=["\']([^"\']+/sites/default/files/[^"\']+)["\']', body, re.I):
+    for m in re.finditer(r'<img[^>]+src=["\']([^"\']*/sites/default/files/[^"\']+)["\']', body, re.I):
         src = htmllib.unescape(m.group(1))
         if re.search(r'logo|icon|sprite|favicon|crest|header|footer', src, re.I):
             continue
