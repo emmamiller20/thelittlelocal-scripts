@@ -1,0 +1,159 @@
+{
+ "_about": "Places for the venue guides (not on the calendar). Each has a section and the guides it appears in. Only places Emma has approved go here. event_id links to our own listing of the same place.",
+ "venues": [
+  {
+   "id": "mill",
+   "name": "The Mill children's room",
+   "area": "Walthamstow",
+   "address": "7–11 Coppermill Lane, E17 7HA",
+   "hours": "Open Tuesday to Sunday. Times are on the listing.",
+   "cost": "Free",
+   "note": "A free drop-in playroom for babies and toddlers, with a grown-up. No booking needed. Closed on bank holidays.",
+   "link": "",
+   "link_text": "",
+   "event_id": "416",
+   "section": "free",
+   "guides": [
+    "meet-a-friend"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "st-marys",
+   "name": "St Mary's Café and Play Area",
+   "area": "Walthamstow Village",
+   "address": "8 Church End, E17 9RJ",
+   "hours": "Play area and café: Monday to Friday 8:30am to 4pm, Saturday 9am to 4pm. Drop in any time while it is open.",
+   "cost": "£3 donation each time your child plays",
+   "note": "A fenced play area at the back of the church with toys, books and soft play. Best for under-fours, and especially good for under-twos. It is not staffed, so you stay with your child. The café, run with Ruttle & Rowe, does coffee, tea, sandwiches and toasties, with seats inside and outside.",
+   "link": "https://www.stmaryswalthamstow.org/community/play-area/",
+   "link_text": "St Mary's play area page",
+   "event_id": "",
+   "section": "free",
+   "guides": [
+    "meet-a-friend"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "lloyd-park",
+   "name": "Lloyd Park playground and Deeny's café",
+   "area": "Walthamstow",
+   "address": "Forest Road, E17 4PP",
+   "hours": "Deeny's café is closed on Mondays. It is open Tuesday to Sunday 10am to 4:30pm, with food served until 4pm, and closed on 1 January. In summer it stays open until 8pm on Thursdays, from May to September.",
+   "cost": "Free",
+   "note": "A great outdoor pick. Deeny's café is a short stroll from the playground, and the William Morris Gallery is in the historic house in the park.",
+   "link": "",
+   "link_text": "",
+   "event_id": "",
+   "section": "free",
+   "guides": [
+    "meet-a-friend"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "tun",
+   "name": "Tun",
+   "area": "Leyton",
+   "address": "Arch 140, Tilbury Road, E10 6RE",
+   "hours": "Monday to Thursday 8am to 3pm. Friday 8am to 5pm. Saturday 9am to 5pm. Sunday 9am to 3pm.",
+   "cost": "",
+   "note": "A neighbourhood coffee shop with some toys for children in a corner.",
+   "link": "https://www.instagram.com/tunspacee10/",
+   "link_text": "Tun on Instagram",
+   "event_id": "",
+   "section": "coffee",
+   "guides": [
+    "meet-a-friend"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "sona",
+   "name": "The Sona Space",
+   "area": "Walthamstow",
+   "address": "350 Hoe Street, E17",
+   "hours": "Monday to Friday 7:30am to 5pm. Saturday and Sunday 8:30am to 5pm. Closed 1, 2 and 3 January.",
+   "cost": "",
+   "note": "A café with a little play corner. They also run stay and play sessions, which are listed separately on the site.",
+   "link": "",
+   "link_text": "",
+   "event_id": "555",
+   "link_text_event": "See their stay and play sessions",
+   "section": "coffee",
+   "guides": [
+    "meet-a-friend"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "role2play",
+   "name": "Role2Play",
+   "area": "Walthamstow",
+   "address": "75 Fulbourne Road, E17 4EZ",
+   "hours": "Open six days a week. Closed Tuesdays in term time, but open on half-term Tuesdays. Monday, Wednesday and Thursday 9:30am to 3pm. Friday to Sunday 9:30am to 5pm. Four 75-minute sessions a day, with the last two on Fridays to Sundays and school holidays only. Closed 1 January.",
+   "cost": "£12.50 per child, £10.50 for a second child, £19 for two more. Babies who are not yet walking and adults are free with a full-price child ticket. Registered childminders £10 per child (bring proof).",
+   "note": "A role-play play café for independent walkers, with a separate area for babies. Book online ahead, because numbers are limited.",
+   "link": "https://www.role2play.com/",
+   "link_text": "Book at Role2Play",
+   "event_id": "",
+   "section": "cafes",
+   "guides": [
+    "play-cafes"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "it-takes-a-village",
+   "name": "It Takes a Village Play Café",
+   "area": "Walthamstow",
+   "address": "152 Billet Road, E17 5DT",
+   "hours": "Sessions of 90 minutes from 9am, 11am, 1pm and (on some days) 3pm.",
+   "cost": "1 child with 1 adult £12.05. 2 children with 1 adult £18.86. Extra sibling £7.34. Extra adult £4.72. Prices include booking fee.",
+   "note": "A play frame, ball pit, magna-tiles and a home corner, with barista coffee. Book first.",
+   "link": "https://ittakesavillageplaycafe.com/",
+   "link_text": "Book at It Takes a Village",
+   "event_id": "",
+   "section": "cafes",
+   "guides": [
+    "play-cafes"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "play-central",
+   "name": "Play Central at CRATE Walthamstow",
+   "area": "Walthamstow",
+   "address": "45 Selborne Walk, 17&Central, E17 7JR",
+   "hours": "Book online for session times.",
+   "cost": "£7.50 per play for ages 3 to 7. Cheaper off-peak times.",
+   "note": "Soft play and creative activities for ages 0 to 7. Food and drink is in the CRATE food court right next to it.",
+   "link": "https://www.17andcentral.co.uk/shop/stores/play-central",
+   "link_text": "Play Central page",
+   "event_id": "",
+   "section": "cafes",
+   "guides": [
+    "play-cafes"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "lm-collective",
+   "name": "LM The Collective",
+   "area": "Chingford Mount",
+   "address": "9–11 Old Church Road, E4 6SJ",
+   "hours": "Sessions every day, Monday to Saturday. Tuesday is on our calendar (9:30am to 5pm).",
+   "cost": "£8.50 per child, £6.50 for siblings. Under 6 months free.",
+   "note": "A stay and play for ages 0 to 5 in the old Boots shop, with inflatables, toys, ride-ons and regular entertainment and activities, and coffee for the grown-ups. Book online, or drop in and pay on arrival by cash or card.",
+   "link": "https://bookwhen.com/the-collective",
+   "link_text": "Book at LM The Collective",
+   "event_id": "426",
+   "section": "cafes",
+   "guides": [
+    "play-cafes"
+   ],
+   "checked": "2026-12-30"
+  }
+ ]
+}

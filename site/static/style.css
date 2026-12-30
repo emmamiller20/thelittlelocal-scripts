@@ -95,3 +95,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .gbtn .h3{font:500 21px/1.18 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}.more-txt{margin-top:6px;font-weight:600;font-size:14px;color:var(--fern)}.gbtn.open{border-color:var(--fern);box-shadow:0 0 0 2px var(--fern)}
 .kpanels{margin-top:18px}.kpanel{background:color-mix(in srgb,var(--fern) 6%,var(--bg));border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,26px);margin-bottom:18px;scroll-margin-top:80px}
 .kpanel[hidden]{display:none}.kphead{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap}.kpanel h3{font-size:clamp(22px,3vw,28px);margin:0 0 2px;line-height:1.1}.kpanel .sub{color:var(--mute);margin:0}.kpanel .grid{margin-top:16px}
+.vcard{transition:none}.vcard:hover{transform:none}.vcard .gphoto{height:150px}.vcard .body{gap:8px}.vcard .body p{margin:0;font-size:15px;line-height:1.45}
+.vcard .vrow{font-size:14px;line-height:1.4}.vcard .vrow b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);font-weight:600}
+.vcard .btn{margin-top:6px;align-self:flex-start}.vcard .vchk{font-size:12px;margin-top:2px}
