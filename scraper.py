@@ -273,6 +273,22 @@ def og_image(html):
     return htmllib.unescape(m.group(1)) if m else ''
 
 
+def council_image(html, url):
+    """Waltham Forest council event pages have no og:image, but most carry the event's own photo in the page body
+    (a /sites/default/files/styles/... image). Take the first one that comes before the 'More events' list, so we
+    never pick up a picture belonging to a different event. Returns '' if there isn't one."""
+    if 'walthamforest.gov.uk/events/' not in url:
+        return ''
+    cut = re.search(r'more events', html, re.I)
+    body = html[:cut.start()] if cut else html
+    for m in re.finditer(r'<img[^>]+src=["\']([^"\']+/sites/default/files/[^"\']+)["\']', body, re.I):
+        src = htmllib.unescape(m.group(1))
+        if re.search(r'logo|icon|sprite|favicon|crest|header|footer', src, re.I):
+            continue
+        return urllib.parse.urljoin(url, src)
+    return ''
+
+
 def time_forms(hhmm):
     """'09:30' -> every way a page might write it."""
     m = re.match(r'^(\d{1,2}):(\d{2})$', (hhmm or '').strip())
@@ -434,7 +450,7 @@ def record_visit(url, status, html, how, every=1):
     c['status'] = status
     c['how'] = how
     if html:
-        img = og_image(html)
+        img = og_image(html) or council_image(html, url)
         if img:
             photos[url] = img
 
