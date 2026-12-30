@@ -79,6 +79,21 @@ def occurrences(r):
     freq, rec, term = g(r, 'frequency').lower(), g(r, 'recurrence_detail'), 'yes' in g(r, 'term_time').lower()
     if not nd: return []
     end = min(ex, HORIZON) if ex else HORIZON
+    # Irregular dates: write "Dates: Sun 24 Jan, 21 Feb, 21 Mar ..." in recurrence_detail and exactly those days are used
+    # (month names in order; the year rolls over after December, starting from next_date's year).
+    ml = re.search(r'(?i)\bdates:\s*(.+)', rec)
+    if ml:
+        MON = {m: i + 1 for i, m in enumerate('jan feb mar apr may jun jul aug sep oct nov dec'.split())}
+        listed, y, last = [], nd.year, None
+        for dd, mon in re.findall(r'(?i)(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*', ml.group(1)):
+            try: day = dt.date(y, MON[mon.lower()], int(dd))
+            except ValueError: continue
+            if last and day < last:
+                y += 1; day = dt.date(y, MON[mon.lower()], int(dd))
+            listed.append(day); last = day
+        shut_l = CLOSED.get(g(r, 'id'), [])
+        if len(listed) >= 2:
+            return [x for x in listed if x not in BANK and not any(a <= x <= b for a, b in shut_l) and (not ex or x <= ex)] or [nd]
     if monthly_next(rec, TODAY):
         out, cur = [], max(nd, TODAY)
         while len(out) < 4:
