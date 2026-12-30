@@ -35,7 +35,8 @@ const NAME_PHOTOS = [
   [/swim|splash|aqua/i, [6011945, 12918910, 32928609]],
   [/garden|green gym|planting|allotment/i, [7782192, 11286045]],
   [/film|cinema|movie/i, [28397777, 8790328]],
-  [/yoga|massage/i, [5093595, 4457982]]];
+  [/yoga|massage/i, [5093595, 4457982]],
+  [/tuff tray|messy|sensory/i, [8435776]]];
 const nameRule = e => { const n = String(e.name || ''); const r = NAME_PHOTOS.find(x => x[0].test(n)); return r ? r[1] : null; };
 const photo = e => { const p = /football|soccer|ballers/i.test(String(e.name || '')) ? ballPool(e) : (nameRule(e) || POOL[e.type] || POOL['*']); return PX(p[hash(e.id) % p.length]); };
 const stamp = d => d ? `<span class="stamp"><small>${d === T ? 'Today' : d === TM ? 'Tmrw' : DAYS[pd(d).getDay()].slice(0, 3)}</small><b>${pd(d).getDate()}</b></span>` : '';
