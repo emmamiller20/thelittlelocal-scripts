@@ -419,7 +419,7 @@ for slug_, title, h1, intro, gdesc, cnt, gbody, ph in G:
          f'<main id="app" class="wrap guide"><a class="back" href="{B}/guides/">\u2190 All guides</a><div class="ghead"><h1>{esc(h1)}</h1><p class="lead">{esc(intro)}</p>'
          '<p class="warn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
          '<span>Organisers can change plans last minute. <strong>Please check</strong> their website before you go.</span></p></div>'
-         + gbody + ('' if 'Want your place listed' in gbody else subscribe_box()) + '</main>',
+         + gbody + ('' if 'Want your place listed' in gbody else listing_box() + subscribe_box()) + '</main>',
          '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>')
 BLURB = {'top-10-free-things-to-do-in-waltham-forest': 'Free sessions and events for little ones, across the borough.', 'baby-and-toddler-events-waltham-forest': 'Groups and classes for under-threes, day by day.', 'rainy-day-activities-waltham-forest': 'Something dry to do, each day this week.', 'under-5-sports-waltham-forest': 'Football, gymnastics, swimming and more, for little ones.', 'meet-a-friend-with-your-kids-waltham-forest': 'Coffee and a catch-up while the children play.', 'play-cafes-waltham-forest': 'Soft play and role play caf\u00e9s, with prices.'}
 if G:
