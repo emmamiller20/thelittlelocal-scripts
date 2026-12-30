@@ -154,6 +154,23 @@
     "play-cafes"
    ],
    "checked": "2026-12-30"
+  },
+  {
+   "id": "left-and-right",
+   "name": "Left and Right Play Café",
+   "area": "Chingford",
+   "address": "48 Hatch Lane, E4 6LQ",
+   "hours": "Monday and Wednesday 9:30am to 10:45am. Tuesday 9:15am to 3:15pm. Thursday 9:15am to 2:45pm. Friday 9am to 2:15pm. Saturday 9:15am to 3pm. Birthday parties on Saturdays and Sundays can change opening times, so check their website.",
+   "cost": "Stay and play for 0 to 5s: £3.18 per child and £3.18 per adult. Tuff Tray Explorers (6 months to 5 years): £10.60 per child and £2.12 per adult. Prices include the booking fee.",
+   "note": "A play café with great coffee and regular messy tuff tray sessions. Book your session ahead.",
+   "link": "https://www.leftrightcc.com/",
+   "link_text": "Book at Left and Right",
+   "event_id": "563",
+   "section": "cafes",
+   "guides": [
+    "play-cafes"
+   ],
+   "checked": "2026-12-30"
   }
  ]
 }
