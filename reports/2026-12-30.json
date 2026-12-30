@@ -1,0 +1,186 @@
+[
+ {
+  "detail": "Back on the website – the council page shows new dates again",
+  "event": "Stay and Play (#202)",
+  "kind": "unhidden",
+  "row": "202",
+  "url": "https://www.walthamforest.gov.uk/events/stay-and-play-leytonstone-library-wednesday"
+ },
+ {
+  "detail": "Page not found (404) on two different days",
+  "event": "Langthorne Winter Woodland Storytime (#514)",
+  "kind": "dead",
+  "row": "514",
+  "url": "https://www.walthamforest.gov.uk/events/langthorne-winter-woodland-storytime"
+ },
+ {
+  "detail": "Back on the website – the council page shows new dates again",
+  "event": "Dads' Stay and Play (#232)",
+  "kind": "unhidden",
+  "row": "232",
+  "url": "https://www.walthamforest.gov.uk/events/dads-stay-and-play-leytonstone-library"
+ },
+ {
+  "detail": "Back on the website – the council page shows new dates again",
+  "event": "Kids' Crafts Club (#99)",
+  "kind": "unhidden",
+  "row": "99",
+  "url": "https://www.walthamforest.gov.uk/events/kids-crafts-leytonstone-library-monday-and-wednesday-afternoon"
+ },
+ {
+  "detail": "Back on the website – the council page shows new dates again",
+  "event": "Stories and Rhymes (#15)",
+  "kind": "unhidden",
+  "row": "15",
+  "url": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-leytonstone-library"
+ },
+ {
+  "detail": "Page not found (404) on two different days",
+  "event": "Family Festive Fun Day (#408)",
+  "kind": "dead",
+  "row": "408",
+  "url": "https://www.walthamforest.gov.uk/events/family-festive-fun-day"
+ },
+ {
+  "detail": "Back on the website – the council page shows new dates again",
+  "event": "Kids Film Club (#204)",
+  "kind": "unhidden",
+  "row": "204",
+  "url": "https://www.walthamforest.gov.uk/events/leytonstone-library-kids-film-club"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-chingford-library",
+  "detail": "Council and Eventbrite disagree: the council says Wednesdays and Fridays; Eventbrite says Mondays. The site follows the council.",
+  "event": "Stories and Rhymes (#94)",
+  "kind": "disagree",
+  "row": "94",
+  "url": "https://www.eventbrite.co.uk/e/story-and-rhymes-chingford-library-tickets-719859076877"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/stay-and-play-time-hale-end-library-tuesday",
+  "detail": "Council and Eventbrite disagree: the council says 11:45; Eventbrite says 11:00, 11:30, 15:30. The site follows the council.",
+  "event": "Stay and Play time at Hale End Library (Tuesday) (#455)",
+  "kind": "disagree",
+  "row": "455",
+  "url": "https://www.eventbrite.co.uk/e/free-stay-play-time-hale-end-library-tickets-727394104347"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/kids-crafts-higham-hill-library-saturday",
+  "detail": "Council and Eventbrite disagree: the council says Saturdays; Eventbrite says Thursdays. The site follows the council.",
+  "event": "Kids Crafts at Higham Hill Library: Saturday (#474)",
+  "kind": "disagree",
+  "row": "474",
+  "url": "https://www.eventbrite.co.uk/e/rocket-notebook-craft-higham-hill-library-tickets-2007563029062"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/duplo-club-leyton-library",
+  "detail": "Council and Eventbrite disagree: the council says Tuesdays; Eventbrite says Thursdays and Fridays. The site follows the council.",
+  "event": "Duplo Club at Leyton Library (#469)",
+  "kind": "disagree",
+  "row": "469",
+  "url": "https://www.eventbrite.co.uk/e/under-5s-duplo-club-leyton-library-tickets-1982070215370"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-wood-street-library",
+  "detail": "Council and Eventbrite disagree: the council says 11:00; Eventbrite says 10:30, 11:30, 16:00. The site follows the council.",
+  "event": "Stories and Rhymes (#31)",
+  "kind": "disagree",
+  "row": "31",
+  "url": "https://www.eventbrite.co.uk/e/urdu-story-time-wood-street-library-tickets-1012907362187"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/dads-club-best-start-family-hub-leytonstone",
+  "detail": "Council and Eventbrite disagree: the council says Saturdays; Eventbrite says Sundays. The site follows the council.",
+  "event": "Dads' Club at Best Start Family Hub: Leytonstone (#500)",
+  "kind": "disagree",
+  "row": "500",
+  "url": "https://www.eventbrite.co.uk/e/dads-stay-play-leytonstone-library-tickets-2004386500981"
+ },
+ {
+  "council": "https://www.walthamforest.gov.uk/events/dads-club-chingford",
+  "detail": "Council and Eventbrite disagree: the council says Saturdays; Eventbrite says Sundays. The site follows the council.",
+  "event": "Dads' Club (#84)",
+  "kind": "disagree",
+  "row": "84",
+  "url": "https://www.eventbrite.co.uk/e/dads-stay-and-play-north-chingford-library-tickets-1610595326979"
+ },
+ {
+  "detail": "Links to Eventbrite, but this session has a council page: the link should be the council page",
+  "event": "Yule Craft (#359)",
+  "field": "link",
+  "kind": "changed",
+  "new": "https://www.walthamforest.gov.uk/events/kids-crafts-wood-street-library-saturday",
+  "row": "359",
+  "url": "https://www.eventbrite.co.uk/e/yule-craft-wood-street-library-tickets-2004659554692"
+ },
+ {
+  "detail": "Links to Eventbrite, but this session has a council page: the link should be the council page",
+  "event": "Yule Kids' Craft (#361)",
+  "field": "link",
+  "kind": "changed",
+  "new": "https://www.walthamforest.gov.uk/events/saturday-craft-session-hale-end-library",
+  "row": "361",
+  "url": "https://www.eventbrite.co.uk/e/yule-kids-craft-hale-end-library-tickets-2004659953886"
+ },
+ {
+  "detail": "Links to Eventbrite, but this session has a council page: the link should be the council page",
+  "event": "New Year's Eve Kids' Craft (Lea Bridge Library) (#554)",
+  "field": "link",
+  "kind": "changed",
+  "new": "https://www.walthamforest.gov.uk/events/kids-crafts-lea-bridge-library-thursday",
+  "row": "554",
+  "url": "https://www.eventbrite.co.uk/e/new-years-eve-kids-craft-lea-bridge-library-tickets-2004841982338"
+ },
+ {
+  "detail": "Links to Eventbrite, but this session has a council page: the link should be the council page",
+  "event": "Yule Craft (#358)",
+  "field": "link",
+  "kind": "changed",
+  "new": "https://www.walthamforest.gov.uk/events/kids-crafts-lea-bridge-library-thursday",
+  "row": "358",
+  "url": "https://www.eventbrite.co.uk/e/yule-craft-lea-bridge-library-tickets-2004842091665"
+ },
+ {
+  "detail": "Links to Eventbrite, but this session has a council page: the link should be the council page",
+  "event": "Christmas Storytime with Albert The Tortoise (#371)",
+  "field": "link",
+  "kind": "changed",
+  "new": "https://www.walthamforest.gov.uk/events/stories-and-rhymes-hale-end-library-wednesday",
+  "row": "371",
+  "url": "https://www.eventbrite.co.uk/e/christmas-storytime-with-albert-the-tortoise-hale-end-library-tickets-2005041816046"
+ },
+ {
+  "detail": "Links to Eventbrite, but this session has a council page: the link should be the council page",
+  "event": "Yule Kids' Craft (#362)",
+  "field": "link",
+  "kind": "changed",
+  "new": "https://www.walthamforest.gov.uk/events/kids-crafts-higham-hill-library-saturday",
+  "row": "362",
+  "url": "https://www.eventbrite.co.uk/e/yule-kids-craft-higham-hill-library-tickets-2005135235466"
+ },
+ {
+  "detail": "Eventbrite has bookable tickets for this session; we say no booking is needed",
+  "event": "New Year's Eve Kids' Craft (Lea Bridge Library) (#554)",
+  "field": "booking",
+  "kind": "changed",
+  "new": "Book free on Eventbrite",
+  "row": "554",
+  "url": "https://www.eventbrite.co.uk/e/bear-craft-lea-bridge-library-tickets-2006852195941"
+ },
+ {
+  "detail": "6 Eventbrite session(s) we may not list",
+  "first_look": false,
+  "kind": "possibly new",
+  "lines": [
+   "Breastfeeding Support Group @ Hale End Library – Fri 01 Jan 2027, 10:30 – Hale End Library – fully booked – https://www.eventbrite.co.uk/e/breastfeeding-support-group-hale-end-library-tickets-1005060341537",
+   "Creative baby loss writing workshops @ Lea Bridge Library – Sat 09 Jan 2027, 12:30 – Lea Bridge Library – https://www.eventbrite.co.uk/e/creative-baby-loss-writing-workshops-lea-bridge-library-tickets-2000020027742",
+   "Kids Board Game Club @Wood Street Library – Tue 05 Jan 2027, 16:00 – Wood Street Library – https://www.eventbrite.co.uk/e/kids-board-game-club-wood-street-library-tickets-1994661336753",
+   "Rhyme Time @ Leyton Library – Mon 04 Jan 2027, 11:00 – Leyton Library – https://www.eventbrite.co.uk/e/rhyme-time-leyton-library-tickets-1982073410928",
+   "Smart Devices Support @ Leyton Library – Thu 31 Dec 2026, 14:00 – Leyton Library – https://www.eventbrite.co.uk/e/smart-devices-support-leyton-library-tickets-1982070153184",
+   "Wood Street Library Reading Group – Mon 18 Jan 2027, 14:00 – Wood Street Library – https://www.eventbrite.co.uk/e/wood-street-library-reading-group-tickets-1997046365438"
+  ],
+  "more": 0,
+  "source": "Waltham Forest Libraries on Eventbrite",
+  "url": "https://www.eventbrite.co.uk/o/11667141273"
+ }
+]

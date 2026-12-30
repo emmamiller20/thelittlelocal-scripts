@@ -685,18 +685,6 @@
  },
  {
   "bookable": true,
-  "end": "2026-12-30T12:00",
-  "free": true,
-  "name": "Free Stay & Play Time @ Hale End Library",
-  "postcode": "E4 9QD",
-  "series": "604784184777",
-  "sold_out": false,
-  "start": "2026-12-30T11:00",
-  "url": "https://www.eventbrite.co.uk/e/free-stay-play-time-hale-end-library-tickets-727394094317",
-  "venue": "Hale End Library"
- },
- {
-  "bookable": true,
   "end": "2027-01-06T12:00",
   "free": true,
   "name": "Free Stay & Play Time @ Hale End Library",
@@ -12516,18 +12504,6 @@
   "venue": "Wood Street Library"
  },
  {
-  "bookable": true,
-  "end": "2026-12-30T16:00",
-  "free": true,
-  "name": "Lego Club @ Lea Bridge Library",
-  "postcode": "E10 7HU",
-  "series": "726674903197",
-  "sold_out": false,
-  "start": "2026-12-30T15:00",
-  "url": "https://www.eventbrite.co.uk/e/lego-club-lea-bridge-library-tickets-1119089229009",
-  "venue": "Lea Bridge Library"
- },
- {
   "bookable": false,
   "end": "2027-01-01T11:30",
   "free": true,
@@ -13008,13 +12984,13 @@
   "venue": "North Chingford Library"
  },
  {
-  "bookable": true,
+  "bookable": false,
   "end": "2026-12-30T17:00",
   "free": true,
   "name": "Kid's Construction Club",
   "postcode": "E4 7EN",
   "series": "1335310572869",
-  "sold_out": false,
+  "sold_out": true,
   "start": "2026-12-30T16:00",
   "url": "https://www.eventbrite.co.uk/e/kids-construction-club-tickets-1335329128369",
   "venue": "North Chingford Library"
@@ -26569,18 +26545,6 @@
  },
  {
   "bookable": true,
-  "end": "2026-12-30T12:00",
-  "free": true,
-  "name": "Stay & Play Session @ Lea Bridge Library",
-  "postcode": "E10 7HU",
-  "series": "1224671508449",
-  "sold_out": false,
-  "start": "2026-12-30T10:00",
-  "url": "https://www.eventbrite.co.uk/e/stay-play-session-lea-bridge-library-tickets-1985715284871",
-  "venue": "Lea Bridge Library"
- },
- {
-  "bookable": true,
   "end": "2027-01-02T12:00",
   "free": true,
   "name": "Saturday Kids Craft @ Hale End library",
@@ -29268,18 +29232,6 @@
   "venue": "Wood Street Library"
  },
  {
-  "bookable": false,
-  "end": "2026-12-29T17:00",
-  "free": true,
-  "name": "Kids Board Game Club @Wood Street Library",
-  "postcode": "E17 3GN",
-  "series": "1994661029835",
-  "sold_out": true,
-  "start": "2026-12-29T16:00",
-  "url": "https://www.eventbrite.co.uk/e/kids-board-game-club-wood-street-library-tickets-1994661335750",
-  "venue": "Wood Street Library"
- },
- {
   "bookable": true,
   "end": "2027-01-05T17:00",
   "free": true,
@@ -29628,13 +29580,13 @@
   "venue": "Wood Street Library"
  },
  {
-  "bookable": true,
+  "bookable": false,
   "end": "2026-12-30T17:00",
   "free": true,
   "name": "Kids Crochet & Knitting Club @Wood Street Library",
   "postcode": "E17 3HB",
   "series": "1994664356786",
-  "sold_out": false,
+  "sold_out": true,
   "start": "2026-12-30T16:00",
   "url": "https://www.eventbrite.co.uk/e/kids-crochet-knitting-club-wood-street-library-tickets-1994664397909",
   "venue": "Wood Street Library"
@@ -30562,18 +30514,6 @@
   "start": "2027-09-23T16:00",
   "url": "https://www.eventbrite.co.uk/e/kids-lego-club-wood-street-library-tickets-1994669902373",
   "venue": "Wood Street Library"
- },
- {
-  "bookable": true,
-  "end": "2026-12-30T11:00",
-  "free": true,
-  "name": "Story and Rhyme Time @ Hale End Library",
-  "postcode": "E4 9QD",
-  "series": "1995446040824",
-  "sold_out": false,
-  "start": "2026-12-30T10:30",
-  "url": "https://www.eventbrite.co.uk/e/story-and-rhyme-time-hale-end-library-tickets-1995446449045",
-  "venue": "Hale End Library"
  },
  {
   "bookable": true,
@@ -34105,18 +34045,6 @@
  },
  {
   "bookable": true,
-  "end": "2026-12-30T16:30",
-  "free": true,
-  "name": "New Year's Hat Craft at Walthamstow library",
-  "postcode": "E17 7JN",
-  "series": "",
-  "sold_out": false,
-  "start": "2026-12-30T15:30",
-  "url": "https://www.eventbrite.co.uk/e/new-years-hat-craft-at-walthamstow-library-tickets-2004521832762",
-  "venue": "Walthamstow  Library"
- },
- {
-  "bookable": true,
   "end": "2026-12-31T14:00",
   "free": true,
   "name": "New Year's  Eve Craft @Higham Hill library",
@@ -34126,30 +34054,6 @@
   "start": "2026-12-31T13:00",
   "url": "https://www.eventbrite.co.uk/e/new-years-eve-craft-higham-hill-library-tickets-2004581261515",
   "venue": "Higham Hill Library"
- },
- {
-  "bookable": true,
-  "end": "2026-12-30T13:00",
-  "free": true,
-  "name": "New Year's  Eve Craft @Wood Street Library",
-  "postcode": "E17 3HB",
-  "series": "",
-  "sold_out": false,
-  "start": "2026-12-30T12:00",
-  "url": "https://www.eventbrite.co.uk/e/new-years-eve-craft-wood-street-library-tickets-2004582701823",
-  "venue": "Wood Street Library"
- },
- {
-  "bookable": true,
-  "end": "2026-12-30T16:00",
-  "free": true,
-  "name": "New Year's  Eve Kid's Craft @Hale End Library",
-  "postcode": "E4 9QD",
-  "series": "",
-  "sold_out": false,
-  "start": "2026-12-30T15:00",
-  "url": "https://www.eventbrite.co.uk/e/new-years-eve-kids-craft-hale-end-library-tickets-2004655634968",
-  "venue": "Hale End Library"
  },
  {
   "bookable": true,
@@ -36469,18 +36373,6 @@
  },
  {
   "bookable": true,
-  "end": "2026-12-30T12:00",
-  "free": true,
-  "name": "New Year's Eve Kid's Craft at Leytonstone Library",
-  "postcode": "E11 1HQ",
-  "series": "",
-  "sold_out": false,
-  "start": "2026-12-30T11:00",
-  "url": "https://www.eventbrite.co.uk/e/new-years-eve-kids-craft-at-leytonstone-library-tickets-2005694870349",
-  "venue": "Leytonstone Library"
- },
- {
-  "bookable": true,
   "end": "2027-01-03T15:00",
   "free": true,
   "name": "Dads Stay & Play @ Leytonstone Library",
@@ -36490,18 +36382,6 @@
   "start": "2027-01-03T14:00",
   "url": "https://www.eventbrite.co.uk/e/dads-stay-play-leytonstone-library-tickets-2005708267420",
   "venue": "Leytonstone Library"
- },
- {
-  "bookable": true,
-  "end": "2026-12-30T12:00",
-  "free": true,
-  "name": "Kids Craft Sessions at Leytonstone Library",
-  "postcode": "E11 1HG",
-  "series": "1009202049497",
-  "sold_out": false,
-  "start": "2026-12-30T11:00",
-  "url": "https://www.eventbrite.co.uk/e/kids-craft-sessions-at-leytonstone-library-tickets-2005971413497",
-  "venue": "Leytonstone Libarary"
  },
  {
   "bookable": true,
@@ -36612,13 +36492,13 @@
   "venue": "Leytonstone Library"
  },
  {
-  "bookable": true,
+  "bookable": false,
   "end": "2026-12-30T17:00",
   "free": true,
   "name": "Story Time at Leytonstone Library",
   "postcode": "E11 1HG",
   "series": "1764828532649",
-  "sold_out": false,
+  "sold_out": true,
   "start": "2026-12-30T16:30",
   "url": "https://www.eventbrite.co.uk/e/story-time-at-leytonstone-library-tickets-2006004266762",
   "venue": "Leytonstone Library"
@@ -36633,18 +36513,6 @@
   "sold_out": false,
   "start": "2026-12-31T11:00",
   "url": "https://www.eventbrite.co.uk/e/rhyme-time-at-leytonstone-library-tickets-2006005701052",
-  "venue": "Leytonstone Library"
- },
- {
-  "bookable": true,
-  "end": "2026-12-30T11:30",
-  "free": true,
-  "name": "Stay & Play at Leytonstone Library",
-  "postcode": "E11 1HG",
-  "series": "1977034826386",
-  "sold_out": false,
-  "start": "2026-12-30T09:30",
-  "url": "https://www.eventbrite.co.uk/e/stay-play-at-leytonstone-library-tickets-2006005722115",
   "venue": "Leytonstone Library"
  },
  {
@@ -39178,5 +39046,41 @@
   "start": "2027-02-09T15:30",
   "url": "https://www.eventbrite.co.uk/e/chinese-new-year-kids-craft-north-chingford-library-tickets-2007872486658",
   "venue": ""
+ },
+ {
+  "bookable": true,
+  "end": "2027-02-03T16:30",
+  "free": true,
+  "name": "World Wetlands Day Kid's Craft at Leytonstone Library",
+  "postcode": "E11 1HQ",
+  "series": "",
+  "sold_out": false,
+  "start": "2027-02-03T15:30",
+  "url": "https://www.eventbrite.co.uk/e/world-wetlands-day-kids-craft-at-leytonstone-library-tickets-2008205911942",
+  "venue": "Leytonstone Library"
+ },
+ {
+  "bookable": true,
+  "end": "2027-02-10T16:30",
+  "free": true,
+  "name": "Children's Mental Health Kid's Craft at Leytonstone Library",
+  "postcode": "E11 1HG",
+  "series": "",
+  "sold_out": false,
+  "start": "2027-02-10T15:30",
+  "url": "https://www.eventbrite.co.uk/e/childrens-mental-health-kids-craft-at-leytonstone-library-tickets-2008207913930",
+  "venue": "Leytonstone Library"
+ },
+ {
+  "bookable": true,
+  "end": "2027-02-17T16:30",
+  "free": true,
+  "name": "Chinese New Year Kid's Craft at Leytonstone Library",
+  "postcode": "E11 1HG",
+  "series": "",
+  "sold_out": false,
+  "start": "2027-02-17T15:30",
+  "url": "https://www.eventbrite.co.uk/e/chinese-new-year-kids-craft-at-leytonstone-library-tickets-2008208762468",
+  "venue": "Leytonstone Library"
  }
 ]

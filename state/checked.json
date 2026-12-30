@@ -29,11 +29,41 @@
   "lines": [],
   "status": 200
  },
+ "https://bigpennysocial.co.uk/whats-on/family-disco-nye-special": {
+  "fail_days": [],
+  "fails": 0,
+  "how": "plain",
+  "last": "2026-12-30",
+  "rows": {
+   "152": {
+    "cancelled": false,
+    "date": true,
+    "postponed": false,
+    "sold out": false,
+    "time": true
+   },
+   "292": {
+    "cancelled": false,
+    "date": true,
+    "postponed": false,
+    "sold out": false,
+    "time": true
+   },
+   "293": {
+    "cancelled": false,
+    "date": true,
+    "postponed": false,
+    "sold out": false,
+    "time": true
+   }
+  },
+  "status": 200
+ },
  "https://bogglebeats.co.uk/boggle-beats/": {
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "rows": {
    "208": {
     "cancelled": false,
@@ -54,7 +84,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "rows": {
    "422": {
     "cancelled": false,
@@ -69,7 +99,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "rows": {
    "134": {
     "cancelled": false,
@@ -87,17 +117,25 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "lines": [
    "2f5b54f7f80b"
   ],
+  "rows": {
+   "548": {
+    "cancelled": false,
+    "postponed": false,
+    "sold out": false,
+    "time": true
+   }
+  },
   "status": 200
  },
  "https://bookwhen.com/musicalminiatures": {
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "lines": [
    "2ea70ac3f5fa",
    "2fa885f565fb",
@@ -108,6 +146,20 @@
    "f45cdce2ca73"
   ],
   "lines_v": 2,
+  "rows": {
+   "546": {
+    "cancelled": false,
+    "postponed": false,
+    "sold out": false,
+    "time": true
+   },
+   "547": {
+    "cancelled": false,
+    "postponed": false,
+    "sold out": false,
+    "time": true
+   }
+  },
   "status": 200
  },
  "https://bookwhen.com/rosevtinytalk": {
@@ -130,7 +182,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "rows": {
    "424": {
     "cancelled": false,
@@ -145,7 +197,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "rows": {
    "273": {
     "cancelled": false,
@@ -160,7 +212,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "rows": {
    "423": {
     "cancelled": false,
@@ -178,17 +230,25 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "lines": [
    "15e0e91e1c2d"
   ],
+  "rows": {
+   "559": {
+    "cancelled": false,
+    "postponed": false,
+    "sold out": false,
+    "time": true
+   }
+  },
   "status": 200
  },
  "https://bookwhen.com/the-collective": {
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-27",
+  "last": "2026-12-30",
   "lines": [
    "15e0e91e1c2d"
   ],
@@ -319,7 +379,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 403
  },
  "https://happity.co.uk/schedules/bach-to-baby-london-st-michael-all-angels-walthamstow-bach-to-baby-christmas-family-concerts-tuesdays-11-00-11-45": {
@@ -347,7 +407,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "rows": {
    "125": {
     "cancelled": false,
@@ -379,6 +439,28 @@
    "a84b50cf8f38"
   ],
   "status": 403
+ },
+ "https://heathcoteandstar.co.uk/whats-on/kids-cinema-fridays/": {
+  "fail_days": [],
+  "fails": 0,
+  "how": "plain",
+  "last": "2026-12-30",
+  "rows": {
+   "564": {
+    "cancelled": false,
+    "postponed": false,
+    "sold out": false,
+    "time": true
+   },
+   "565": {
+    "cancelled": false,
+    "date": true,
+    "postponed": false,
+    "sold out": false,
+    "time": true
+   }
+  },
+  "status": 200
  },
  "https://highamspark.london/event/meet-santa-2/": {
   "fail_days": [],
@@ -464,7 +546,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "rows": {
    "532": {
     "cancelled": false,
@@ -529,7 +611,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-27",
+  "last": "2026-12-30",
   "rows": {
    "297": {
     "cancelled": false,
@@ -718,7 +800,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-27",
+  "last": "2026-12-30",
   "rows": {
    "330": {
     "cancelled": false,
@@ -785,7 +867,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-27",
+  "last": "2026-12-30",
   "lines": [
    "063e98e5aa59",
    "1d3ff35d0c8e",
@@ -919,17 +1001,20 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-23",
+  "last": "2026-12-30",
   "lines": [
+   "333b447c4d2c",
+   "7b26375a4dfa",
    "f7fa8ec2d035"
   ],
+  "lines_v": 2,
   "status": 200
  },
  "https://tidycal.com/sian5/baby-massage-course": {
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-23",
+  "last": "2026-12-30",
   "rows": {
    "401": {
     "cancelled": false,
@@ -1075,7 +1160,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-23",
+  "last": "2026-12-30",
   "rows": {
    "277": {
     "cancelled": false,
@@ -1187,7 +1272,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-23",
+  "last": "2026-12-30",
   "rows": {
    "285": {
     "cancelled": false,
@@ -1198,10 +1283,12 @@
   "status": 200
  },
  "https://walthamstowpumphouse.org.uk/events": {
+  "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-11-30",
+  "last": "2026-12-30",
   "lines": [],
+  "lines_v": 2,
   "status": 200
  },
  "https://wegottickets.com/f/30818": {
@@ -1224,7 +1311,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-27",
+  "last": "2026-12-30",
   "rows": {
    "327": {
     "cancelled": false,
@@ -1250,10 +1337,12 @@
   "status": 200
  },
  "https://whatsonwalthamstow.co.uk/events/wood-street-wonderland-festive-market/": {
-  "fail_days": [],
-  "fails": 0,
-  "how": "browser",
-  "last": "2026-12-27",
+  "fail_days": [
+   "2026-12-30"
+  ],
+  "fails": 1,
+  "how": "plain",
+  "last": "2026-12-30",
   "rows": {
    "157": {
     "cancelled": false,
@@ -1261,7 +1350,7 @@
     "sold out": false
    }
   },
-  "status": 200
+  "status": 404
  },
  "https://whatsonwalthamstow.co.uk/events/zip-zap-christmas-special/": {
   "fail_days": [],
@@ -1408,36 +1497,37 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-23",
+  "last": "2026-12-30",
   "lines": [
-   "6f326dee497c",
-   "7207a12e483b",
-   "7c75536b8452",
-   "e7b1502b3d94"
+   "299d69e91828",
+   "2e2c6f1cd43b",
+   "3232ddf69fad",
+   "79ed9acd4ed6",
+   "a6d32be318b2",
+   "c598ca5ae311",
+   "fcf60ae10848"
   ],
+  "lines_v": 2,
   "status": 200
  },
  "https://www.achurchnearyou.com/church/6474/service-and-events/events-all/": {
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-23",
+  "last": "2026-12-30",
   "lines": [
-   "07929f41f813",
-   "6f326dee497c",
-   "7207a12e483b",
-   "7c75536b8452",
-   "b5f96f11712a",
-   "cc769da124ba",
-   "e7b1502b3d94"
+   "3533a9508996",
+   "60dfadc5d370",
+   "cc765d762371"
   ],
+  "lines_v": 2,
   "status": 200
  },
  "https://www.achurchnearyou.com/church/6475/service-and-events/advent-christmas": {
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-27",
+  "last": "2026-12-30",
   "lines": [],
   "rows": {
    "329": {
@@ -1487,7 +1577,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-27",
+  "last": "2026-12-30",
   "rows": {
    "314": {
     "cancelled": false,
@@ -1513,15 +1603,15 @@
  },
  "https://www.allsaintshp.org.uk/events": {
   "fail_days": [
-   "2026-12-25",
    "2026-12-26",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "fails": 6,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 404
  },
  "https://www.babybroadway.co.uk/baby-knees-up": {
@@ -1550,7 +1640,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "lines": [
    "bfb081da306e",
    "e1f41bfeae30"
@@ -1674,7 +1764,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "rows": {
    "338": {
     "cancelled": false,
@@ -1745,9 +1835,25 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "rows": {
    "343": {
+    "cancelled": false,
+    "date": true,
+    "postponed": false,
+    "sold out": false,
+    "time": true
+   }
+  },
+  "status": 200
+ },
+ "https://www.eventbrite.co.uk/e/childrens-board-games-puzzle-club-leyton-library-tickets-1982070094007": {
+  "fail_days": [],
+  "fails": 0,
+  "how": "browser",
+  "last": "2026-12-30",
+  "rows": {
+   "557": {
     "cancelled": false,
     "date": true,
     "postponed": false,
@@ -1761,7 +1867,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-23",
+  "last": "2026-12-30",
   "rows": {
    "371": {
     "cancelled": false,
@@ -1771,17 +1877,49 @@
   },
   "status": 200
  },
+ "https://www.eventbrite.co.uk/e/colour-me-happy-at-leytonstone-library-tickets-2006005753208": {
+  "fail_days": [],
+  "fails": 0,
+  "how": "browser",
+  "last": "2026-12-30",
+  "rows": {
+   "558": {
+    "cancelled": false,
+    "date": true,
+    "postponed": false,
+    "sold out": false,
+    "time": true
+   }
+  },
+  "status": 200
+ },
  "https://www.eventbrite.co.uk/e/epping-forest-inspired-lino-print-workshop-tickets-2003458790173": {
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-23",
+  "last": "2026-12-30",
   "rows": {
    "370": {
     "cancelled": false,
     "postponed": false,
     "sold out": false,
-    "time": false
+    "time": true
+   }
+  },
+  "status": 200
+ },
+ "https://www.eventbrite.co.uk/e/happy-noon-years-tickets-2003260971492": {
+  "fail_days": [],
+  "fails": 0,
+  "how": "browser",
+  "last": "2026-12-30",
+  "rows": {
+   "552": {
+    "cancelled": false,
+    "date": true,
+    "postponed": false,
+    "sold out": false,
+    "time": true
    }
   },
   "status": 200
@@ -1790,9 +1928,46 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-27",
+  "last": "2026-12-30",
   "rows": {
    "515": {
+    "cancelled": false,
+    "postponed": false,
+    "sold out": false,
+    "time": true
+   }
+  },
+  "status": 200
+ },
+ "https://www.eventbrite.co.uk/e/new-years-eve-kids-craft-lea-bridge-library-tickets-2004841982338": {
+  "fail_days": [],
+  "fails": 0,
+  "how": "browser",
+  "last": "2026-12-30",
+  "rows": {
+   "554": {
+    "cancelled": false,
+    "date": true,
+    "postponed": false,
+    "sold out": false,
+    "time": false
+   }
+  },
+  "status": 200
+ },
+ "https://www.eventbrite.co.uk/e/stay-and-play-at-the-sona-space-tickets-2006828484018": {
+  "fail_days": [],
+  "fails": 0,
+  "how": "browser",
+  "last": "2026-12-30",
+  "rows": {
+   "555": {
+    "cancelled": false,
+    "postponed": false,
+    "sold out": false,
+    "time": true
+   },
+   "556": {
     "cancelled": false,
     "postponed": false,
     "sold out": false,
@@ -1820,7 +1995,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-27",
+  "last": "2026-12-30",
   "rows": {
    "359": {
     "cancelled": false,
@@ -1881,6 +2056,22 @@
   },
   "status": 200
  },
+ "https://www.eventbrite.com/e/kids-pretend-early-new-years-party-tickets-2006645591983": {
+  "fail_days": [],
+  "fails": 0,
+  "how": "browser",
+  "last": "2026-12-30",
+  "rows": {
+   "553": {
+    "cancelled": false,
+    "date": true,
+    "postponed": false,
+    "sold out": false,
+    "time": true
+   }
+  },
+  "status": 200
+ },
  "https://www.facebook.com/100063473143079/posts/-christmas-magic-is-coming-to-chingford-leisure-centre-join-us-on-saturday-19th-/1772053238253764/": {
   "fails": 0,
   "how": "browser",
@@ -1907,27 +2098,28 @@
  },
  "https://www.goodshepherdstudios.co.uk/": {
   "fail_days": [
-   "2026-12-25",
    "2026-12-26",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "fails": 6,
   "how": "browser",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": "error: Error"
  },
  "https://www.greenleafroadbaptistchurch.com": {
   "fail_days": [],
   "fails": 0,
-  "how": "browser",
-  "last": "2026-12-27",
+  "how": "plain",
+  "last": "2026-12-30",
   "rows": {
    "386": {
     "cancelled": false,
     "postponed": false,
-    "sold out": false
+    "sold out": false,
+    "time": true
    }
   },
   "status": 200
@@ -1953,9 +2145,10 @@
   "status": 403
  },
  "https://www.happity.co.uk/e17espanol": {
+  "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-11-30",
+  "last": "2026-12-30",
   "status": 403
  },
  "https://www.happity.co.uk/flying-sycamores-forest-school": {
@@ -1991,7 +2184,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-23",
+  "last": "2026-12-30",
   "status": 403
  },
  "https://www.happity.co.uk/schedules/the-castle-play-space-cic-london-the-castle-play-space-christmas-with-mrs-h-and-the-singalong-band": {
@@ -2005,7 +2198,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "rows": {
    "126": {
     "cancelled": false,
@@ -2089,7 +2282,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-23",
+  "last": "2026-12-30",
   "status": 403
  },
  "https://www.happity.co.uk/venues/baby-groups-london-the-lammas-school": {
@@ -2102,7 +2295,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-23",
+  "last": "2026-12-30",
   "status": 403
  },
  "https://www.happity.co.uk/venues/baby-groups-london-the-winns-primary-school": {
@@ -2135,7 +2328,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "rows": {
    "122": {
     "cancelled": false,
@@ -2169,15 +2362,15 @@
  },
  "https://www.hartbeeps.com/north-east-london": {
   "fail_days": [
-   "2026-12-25",
    "2026-12-26",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "fails": 6,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 404
  },
  "https://www.hartbeeps.com/north-east-london/venues/st-marys-welcome-centre": {
@@ -2202,15 +2395,15 @@
  },
  "https://www.havenhouse.org.uk/event/grotto": {
   "fail_days": [
-   "2026-12-25",
    "2026-12-26",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "fails": 6,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "rows": {
    "301": {
     "cancelled": false,
@@ -2288,6 +2481,39 @@
    "d0b19f5e5c89",
    "e6b6df0ac222"
   ],
+  "status": 200
+ },
+ "https://www.leftrightcc.com/": {
+  "fail_days": [],
+  "fails": 0,
+  "how": "plain",
+  "last": "2026-12-30",
+  "rows": {
+   "560": {
+    "cancelled": false,
+    "date": false,
+    "postponed": false,
+    "sold out": false
+   },
+   "561": {
+    "cancelled": false,
+    "date": false,
+    "postponed": false,
+    "sold out": false
+   },
+   "562": {
+    "cancelled": false,
+    "date": false,
+    "postponed": false,
+    "sold out": false
+   },
+   "563": {
+    "cancelled": false,
+    "date": false,
+    "postponed": false,
+    "sold out": false
+   }
+  },
   "status": 200
  },
  "https://www.leytonorienttrust.org.uk": {
@@ -2387,7 +2613,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-27",
+  "last": "2026-12-30",
   "rows": {
    "541": {
     "cancelled": false,
@@ -2423,7 +2649,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-27",
+  "last": "2026-12-30",
   "rows": {
    "531": {
     "cancelled": false,
@@ -2578,7 +2804,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-23",
+  "last": "2026-12-30",
   "rows": {
    "165": {
     "cancelled": true,
@@ -2670,15 +2896,15 @@
  },
  "https://www.thisisyonder.com/studiobooking": {
   "fail_days": [
-   "2026-12-25",
    "2026-12-26",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "fails": 6,
-  "how": "plain",
-  "last": "2026-12-29",
+  "how": "browser",
+  "last": "2026-12-30",
   "status": 404
  },
  "https://www.ticketsource.com/wadham-players/mother-hubbard-and-the-haunted-castle/e-qbejbdx": {
@@ -2699,7 +2925,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "browser",
-  "last": "2026-12-27",
+  "last": "2026-12-30",
   "status": 403
  },
  "https://www.tickettailor.com/events/craftyrafty1": {
@@ -2795,7 +3021,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/baby-and-toddler-clothes-exchange-lea-bridge-library": {
@@ -2810,13 +3036,13 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/baby-feeding-group-walthamstow-library": {
   "council": {
    "cost": "Free, just turn up",
-   "event date": "Wednesday 30 December 2026 - 11am to 12:30pm",
+   "event date": "Wednesday 6 January 2027 - 11am to 12:30pm",
    "how often": "Every Wednesday",
    "next up": "",
    "status": "",
@@ -2825,7 +3051,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/baby-massage-best-start-family-hub-leytonstone": {
@@ -2840,7 +3066,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/bambinis-music-and-play-0-to1-queens-road": {
@@ -2855,7 +3081,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/bongalong-best-start-family-hub-queens-road": {
@@ -2870,7 +3096,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/books-and-craft-lea-bridge-library": {
@@ -2885,7 +3111,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/chatter-books-wood-street-library": {
@@ -2900,7 +3126,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/childrens-film-club-lea-bridge-library": {
@@ -2915,7 +3141,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/childrens-film-club-leyton-library": {
@@ -2930,7 +3156,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/childrens-film-club-walthamstow-library": {
@@ -2945,20 +3171,20 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/christmas-square": {
   "fail_days": [
-   "2026-12-25",
    "2026-12-26",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "fails": 6,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 404
  },
  "https://www.walthamforest.gov.uk/events/crafty-families-lea-bridge-library": {
@@ -2973,7 +3199,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/dads-club-best-start-family-hub-leytonstone": {
@@ -2988,7 +3214,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/dads-club-chingford": {
@@ -3003,7 +3229,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/dads-coffee-morning-stay-and-play-lea-bridge-library": {
@@ -3018,7 +3244,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/dads-stay-and-play-chingford-library": {
@@ -3033,7 +3259,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/dads-stay-and-play-leyton-library": {
@@ -3048,13 +3274,13 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/dads-stay-and-play-leytonstone-library": {
   "council": {
    "cost": "Free, booking required",
-   "event date": "Ended on Sunday 20 December 2026 at 3pm",
+   "event date": "Sunday 3 January 2027 - 2pm to 3pm",
    "how often": "",
    "next up": "",
    "status": "",
@@ -3063,7 +3289,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/dads-stay-and-play-wood-street-library": {
@@ -3078,7 +3304,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/duplo-and-toys-play-session-leyton-library": {
@@ -3093,7 +3319,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/duplo-club-lea-bridge-library": {
@@ -3108,7 +3334,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/duplo-club-leyton-library": {
@@ -3123,7 +3349,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/duplo-club-walthamstow-library": {
@@ -3138,7 +3364,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/duplo-playtime-hale-end-library": {
@@ -3153,16 +3379,17 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/family-festive-fun-day": {
   "fail_days": [
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
-  "fails": 1,
+  "fails": 2,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 404
  },
  "https://www.walthamforest.gov.uk/events/get-set-go-multi-sports": {
@@ -3177,7 +3404,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/grandparents-group-best-start-family-hub-chingford": {
@@ -3192,7 +3419,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/grow-wild-explorer-first-session": {
@@ -3207,7 +3434,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/grow-wild-explorer-second-session": {
@@ -3222,7 +3449,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/henry-infant-feeding-cafe-women-only-chingford-family-hub": {
@@ -3237,7 +3464,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/henry-infant-feeding-group-drop-best-start-family-hub-walthamstow": {
@@ -3252,7 +3479,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/henry-infant-feeding-group-drop-wood-street-library": {
@@ -3267,7 +3494,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/henry-infant-feeding-group-queens-road": {
@@ -3282,7 +3509,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/henry-infant-feeding-group-sessions-cornerstone": {
@@ -3297,7 +3524,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/infant-feeding-group-session-best-start-family-hub-leytonstone": {
@@ -3312,13 +3539,13 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-construction-club-north-chingford-library": {
   "council": {
    "cost": "Free, booking required",
-   "event date": "Wednesday 30 December 2026 - 4pm to 5pm",
+   "event date": "Wednesday 6 January 2027 - 4pm to 5pm",
    "how often": "Every Wednesday",
    "next up": "",
    "status": "",
@@ -3327,7 +3554,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-higham-hill-library-saturday": {
@@ -3342,7 +3569,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-lea-bridge-library-saturday": {
@@ -3357,7 +3584,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-lea-bridge-library-thursday": {
@@ -3372,7 +3599,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-leyton-library-saturday": {
@@ -3387,7 +3614,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-leyton-library-tuesday": {
@@ -3402,13 +3629,13 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-leytonstone-library-monday-and-wednesday-afternoon": {
   "council": {
    "cost": "Free, just turn up",
-   "event date": "Ended on Wednesday 16 December 2026 at 4:30pm",
+   "event date": "Monday 4 January 2027 - 3:30pm to 4:30pm",
    "how often": "Every Monday and Wednesday",
    "next up": "",
    "status": "",
@@ -3417,7 +3644,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-north-chingford-library-saturday": {
@@ -3432,7 +3659,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-north-chingford-library-sunday": {
@@ -3447,7 +3674,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-north-chingford-library-tuesday-and-thursday": {
@@ -3462,7 +3689,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-walthamstow-library-saturday": {
@@ -3477,7 +3704,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-walthamstow-library-sunday": {
@@ -3492,13 +3719,13 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-walthamstow-library-wednesday": {
   "council": {
    "cost": "Free",
-   "event date": "Wednesday 30 December 2026 - 3:30pm to 4:30pm",
+   "event date": "Wednesday 6 January 2027 - 3:30pm to 4:30pm",
    "how often": "Every Wednesday",
    "next up": "",
    "status": "",
@@ -3507,7 +3734,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-crafts-wood-street-library-saturday": {
@@ -3522,7 +3749,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-film-club-wood-street-library": {
@@ -3537,13 +3764,13 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/kids-knitting-club-wood-street-library": {
   "council": {
    "cost": "Free, booking required",
-   "event date": "Wednesday 30 December 2026 - 4pm to 5pm",
+   "event date": "Wednesday 6 January 2027 - 4pm to 5pm",
    "how often": "Every Wednesday",
    "next up": "",
    "status": "",
@@ -3552,22 +3779,23 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/langthorne-winter-woodland-storytime": {
   "fail_days": [
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
-  "fails": 1,
+  "fails": 2,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 404
  },
  "https://www.walthamforest.gov.uk/events/lego-club-lea-bridge-library": {
   "council": {
    "cost": "Free",
-   "event date": "Wednesday 30 December 2026 - 4pm to 5pm",
+   "event date": "Wednesday 6 January 2027 - 4pm to 5pm",
    "how often": "Every Wednesday",
    "next up": "",
    "status": "",
@@ -3576,7 +3804,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/lego-club-leyton-library": {
@@ -3591,7 +3819,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/lego-club-wood-street-library": {
@@ -3606,7 +3834,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/lets-create-best-start-family-hub-leytonstone": {
@@ -3621,7 +3849,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/lets-create-salisbury-manor-primary-school": {
@@ -3636,7 +3864,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/lets-create-seddon-centre-leyton": {
@@ -3655,7 +3883,7 @@
  "https://www.walthamforest.gov.uk/events/leytonstone-library-kids-film-club": {
   "council": {
    "cost": "Free, just turn up",
-   "event date": "Ended on Saturday 19 December 2026 at 4pm",
+   "event date": "Saturday 2 January 2027 - 2pm to 4pm",
    "how often": "Every Saturday",
    "next up": "",
    "status": "",
@@ -3664,7 +3892,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/little-ballers-chingford-library-term-time-only": {
@@ -3679,7 +3907,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/little-ballers-queens-road-family-hub": {
@@ -3694,7 +3922,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/lloyd-park-volunteer-gardening": {
@@ -3709,7 +3937,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/nature-conservation-volunteering-leyton-jubilee-park": {
@@ -3724,7 +3952,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/nature-conservation-volunteering-lloyd-park": {
@@ -3739,7 +3967,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/outdoor-dads-club-grow-wild": {
@@ -3754,7 +3982,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/parents-lounge-break-tha-cycle-queens-road": {
@@ -3769,7 +3997,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/play-and-learn-0-4-best-start-family-hub-leytonstone": {
@@ -3784,13 +4012,13 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/play-and-learn-0-4-years-chingford-family-hub": {
   "council": {
    "cost": "Free, just turn up",
-   "event date": "Friday 1 January 2027 - 10am to 11:30am",
+   "event date": "Friday 8 January 2027 - 10am to 11:30am",
    "how often": "Every Friday",
    "next up": "",
    "status": "",
@@ -3799,7 +4027,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/play-and-learn-under-2s-best-start-family-hub-chingford": {
@@ -3814,7 +4042,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/play-and-learn-under-2s-best-start-family-hub-walthamstow": {
@@ -3829,7 +4057,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/play-and-learn-under-2s-seddon-centre-leyton": {
@@ -3844,7 +4072,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/rainbow-families-lgbtq-parents-group": {
@@ -3859,7 +4087,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/recycling-craft-club-wood-street-library": {
@@ -3874,7 +4102,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/saturday-craft-session-hale-end-library": {
@@ -3889,7 +4117,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/send-friendly-swimming-session": {
@@ -3904,7 +4132,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/send-lego-club-best-start-family-hub-queens-road": {
@@ -3919,7 +4147,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/send-trampolining-saturdays": {
@@ -3934,7 +4162,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/send-trampolining-tuesdays": {
@@ -3949,7 +4177,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/sensory-play-and-learn-best-start-family-hub-chingford": {
@@ -3964,7 +4192,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/sensory-play-and-learn-best-start-family-hub-leytonstone": {
@@ -3979,7 +4207,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/sensory-play-and-learn-best-start-family-hub-queens-road": {
@@ -3994,7 +4222,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/sensory-play-and-learn-best-start-family-hub-walthamstow": {
@@ -4009,20 +4237,20 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/starting-solids-workshop-best-start-family-hub-chingford": {
   "fail_days": [
-   "2026-12-25",
    "2026-12-26",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "fails": 6,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 404
  },
  "https://www.walthamforest.gov.uk/events/starting-solids-workshop-best-start-family-hub-walthamstow": {
@@ -4037,7 +4265,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-barclay-primary-school": {
@@ -4052,7 +4280,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-barclay-primary-school-hoe-street": {
@@ -4067,7 +4295,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-barn-croft-primary-school": {
@@ -4082,20 +4310,20 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-chapel-end-early-years-centre": {
   "fail_days": [
-   "2026-12-25",
    "2026-12-26",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "fails": 6,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 404
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-chingford-library-thursday": {
@@ -4110,7 +4338,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-chingford-library-tuesday": {
@@ -4125,7 +4353,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-church-hill-nursery-school": {
@@ -4140,7 +4368,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-downsell-primary": {
@@ -4155,7 +4383,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-greenleaf-primary-school": {
@@ -4170,7 +4398,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-higham-hill-library": {
@@ -4185,7 +4413,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-lea-bridge-library": {
@@ -4200,7 +4428,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-lea-bridge-library-monday": {
@@ -4215,13 +4443,13 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-lea-bridge-library-wednesday": {
   "council": {
    "cost": "Free",
-   "event date": "Wednesday 30 December 2026 - 10am to 12pm",
+   "event date": "Wednesday 6 January 2027 - 10am to 12pm",
    "how often": "Every Wednesday",
    "next up": "",
    "status": "",
@@ -4230,7 +4458,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-leyton-library-monday-and-friday": {
@@ -4245,7 +4473,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-leyton-library-tuesday": {
@@ -4260,7 +4488,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-leytonstone-library": {
@@ -4275,13 +4503,13 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-leytonstone-library-wednesday": {
   "council": {
    "cost": "Free",
-   "event date": "Ended on Wednesday 16 December 2026 at 11:30am",
+   "event date": "Wednesday 6 January 2027 - 9:30am to 11:30am",
    "how often": "Every Wednesday",
    "next up": "",
    "status": "",
@@ -4290,7 +4518,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-low-hall-nursery-school": {
@@ -4305,7 +4533,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-parkside-primary-school": {
@@ -4320,7 +4548,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-sybourn-primary-school": {
@@ -4335,7 +4563,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-thomas-gamuel-school": {
@@ -4350,13 +4578,13 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-time-hale-end-library": {
   "council": {
    "cost": "Free, just turn up",
-   "event date": "Wednesday 30 December 2026 - 11am to 12pm",
+   "event date": "Wednesday 6 January 2027 - 11am to 12pm",
    "how often": "Every Wednesday",
    "next up": "",
    "status": "",
@@ -4365,7 +4593,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-time-hale-end-library-tuesday": {
@@ -4380,13 +4608,13 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-walthamstow-library-afternoon-session": {
   "council": {
    "cost": "Free, booking required",
-   "event date": "Wednesday 30 December 2026 - 12pm to 1pm",
+   "event date": "Wednesday 6 January 2027 - 12pm to 1pm",
    "how often": "Every Wednesday",
    "next up": "",
    "status": "",
@@ -4395,7 +4623,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-walthamstow-library-friday": {
@@ -4410,13 +4638,13 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-walthamstow-library-morning-session": {
   "council": {
    "cost": "Free, just turn up",
-   "event date": "Wednesday 30 December 2026 - 9:30am to 10:30am",
+   "event date": "Wednesday 6 January 2027 - 9:30am to 10:30am",
    "how often": "Every Wednesday",
    "next up": "",
    "status": "",
@@ -4425,7 +4653,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stay-and-play-wood-street-library": {
@@ -4440,7 +4668,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stories-and-rhymes-chingford-library": {
@@ -4455,13 +4683,13 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stories-and-rhymes-hale-end-library-wednesday": {
   "council": {
    "cost": "Free, booking required",
-   "event date": "Wednesday 30 December 2026 - 10:30am to 11am",
+   "event date": "Wednesday 6 January 2027 - 10:30am to 11am",
    "how often": "Every Wednesday",
    "next up": "",
    "status": "",
@@ -4470,7 +4698,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stories-and-rhymes-higham-hill-library": {
@@ -4485,7 +4713,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stories-and-rhymes-lea-bridge-library": {
@@ -4500,7 +4728,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stories-and-rhymes-leyton-library": {
@@ -4519,7 +4747,7 @@
  "https://www.walthamforest.gov.uk/events/stories-and-rhymes-leytonstone-library": {
   "council": {
    "cost": "Free, just turn up",
-   "event date": "Ended on Friday 18 December 2026 at 11:30am",
+   "event date": "Monday 4 January 2027 - 11am to 11:30am",
    "how often": "Every Monday, Tuesday, Thursday and Friday",
    "next up": "",
    "status": "",
@@ -4528,7 +4756,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stories-and-rhymes-walthamstow-library": {
@@ -4543,7 +4771,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/stories-and-rhymes-wood-street-library": {
@@ -4558,7 +4786,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/story-time-leytonstone-library": {
@@ -4573,7 +4801,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/tambinis-music-and-rhymes-best-start-family-hub-leytonstone": {
@@ -4588,7 +4816,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/tambinis-music-and-rhymes-best-start-family-hub-queens-road": {
@@ -4603,7 +4831,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/tambinis-music-and-rhymes-salisbury-manor-primary-school": {
@@ -4618,7 +4846,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/under-2s-play-session-best-start-family-hub-leytonstone": {
@@ -4633,7 +4861,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/upcycled-kids-craft-north-chingford-library": {
@@ -4648,7 +4876,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/events/you-and-your-new-baby-stay-and-play-leyton-sports-ground": {
@@ -4663,7 +4891,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "status": 200
  },
  "https://www.walthamforest.gov.uk/never-million-years/gardening-and-nature": {
@@ -4765,17 +4993,19 @@
   "status": 200
  },
  "https://www.walthamstowtoylibrary.org/services/": {
+  "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-11-30",
+  "last": "2026-12-30",
   "lines": [],
+  "lines_v": 2,
   "status": 200
  },
  "https://www.walthamstowtoylibrary.org/services/#play": {
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-29",
+  "last": "2026-12-30",
   "rows": {
    "211": {
     "cancelled": false,
@@ -4826,7 +5056,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-27",
+  "last": "2026-12-30",
   "lines": [],
   "rows": {
    "107": {
@@ -4869,7 +5099,7 @@
   "fail_days": [],
   "fails": 0,
   "how": "plain",
-  "last": "2026-12-23",
+  "last": "2026-12-30",
   "rows": {
    "106": {
     "cancelled": false,
