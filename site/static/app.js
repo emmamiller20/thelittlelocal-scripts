@@ -19,7 +19,8 @@ const AREAS = {E17:'Walthamstow', E10:'Leyton', E11:'Leytonstone', E4:'Chingford
 const PX = id => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=640&h=440&fit=crop`;
 const POOL = {
   'Stay & Play':[8435791,39629993,7705713,7946407,3661456], 'Sensory':[6693308,39629993,27177805], 'Story & Reading':[6393165,12788609],
-  'Fitness & Yoga':[38430253], 'Music':[8363157,8535238], 'Sport':[36871459], '*':[32504627,8432222,7898481,5094096,8435791,7705713]};
+  'Fitness & Yoga':[38430253], 'Music':[8363157,8535238], 'Sport':[36871459],
+  'Arts & Crafts':[7031298,33738065,6941078,3662630], 'Gardening':[7782192,11286045], '*':[32504627,8432222,7898481,5094096,8435791,7705713]};
 /* Football classes are listed after everything else on the same day, so other activities are easier to find. */
 const isBall = e => /football|soccer|ballers/i.test(e.name + ' ' + e.type) ? 1 : 0;
 const hash = s => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
@@ -27,7 +28,16 @@ const hash = s => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>>
 const BALL_YOUNG = [23944958, 4241359], BALL_OLDER = [7307483, 8813567, 972513];
 const ballPool = e => { const a = String(e.ages || ''); const n = parseFloat((a.match(/\d+(\.\d+)?/) || [])[0]);
   return /baby|toddler|pre-?school/i.test(a) || n < 5 ? BALL_YOUNG : !a ? BALL_YOUNG.concat(BALL_OLDER) : BALL_OLDER; };
-const photo = e => { const p = /football|soccer|ballers/i.test(String(e.name || '')) ? ballPool(e) : (POOL[e.type] || POOL['*']); return PX(p[hash(e.id) % p.length]); };
+/* Photos matched to what the activity is. The name is checked first (first rule that matches wins), then the type, then a general play photo. */
+const NAME_PHOTOS = [
+  [/feeding|breastfe|nursing|HENRY/i, [10956985, 10472186, 7491270]],
+  [/duplo|lego|construction|building block|blocks/i, [32325655, 3661342, 3933255]],
+  [/swim|splash|aqua/i, [6011945, 12918910, 32928609]],
+  [/garden|green gym|planting|allotment/i, [7782192, 11286045]],
+  [/film|cinema|movie/i, [28397777, 8790328]],
+  [/yoga|massage/i, [5093595, 4457982]]];
+const nameRule = e => { const n = String(e.name || ''); const r = NAME_PHOTOS.find(x => x[0].test(n)); return r ? r[1] : null; };
+const photo = e => { const p = /football|soccer|ballers/i.test(String(e.name || '')) ? ballPool(e) : (nameRule(e) || POOL[e.type] || POOL['*']); return PX(p[hash(e.id) % p.length]); };
 const stamp = d => d ? `<span class="stamp"><small>${d === T ? 'Today' : d === TM ? 'Tmrw' : DAYS[pd(d).getDay()].slice(0, 3)}</small><b>${pd(d).getDate()}</b></span>` : '';
 const artInner = (e, d) => `<span class="tag">${esc(e.type)}</span>${stamp(d)}`;
 const art = (e, d) => `<div class="art" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.18)),url('${photo(e)}')">${artInner(e, d)}</div>`;
