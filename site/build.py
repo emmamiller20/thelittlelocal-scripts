@@ -106,7 +106,11 @@ def occurrences(r):
     wds = weekdays(rec)
     start = max(nd, TODAY)
     if not wds:
-        return [start + dt.timedelta(days=i) for i in range((end - start).days + 1)] if one_off and ex else [nd]
+        if one_off and ex:
+            shut0 = CLOSED.get(g(r, 'id'), [])
+            days = [start + dt.timedelta(days=i) for i in range((end - start).days + 1)]
+            return [x for x in days if not any(a <= x <= b for a, b in shut0)] or [nd]
+        return [nd]
     out, cur = [], start
     shut = CLOSED.get(g(r, 'id'), [])
     while cur <= end:
