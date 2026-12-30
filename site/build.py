@@ -351,20 +351,63 @@ if len(sporty) >= 4:
         'Sports classes for under 5s in Waltham Forest: football, gymnastics, swimming, dance and multi-sport, in Walthamstow, Leyton, Leytonstone and Chingford.',
         len(sporty), ''.join(parts) + see_all('/whats-on/?type=Sport', 'See all sport activities'), 23944958))
 
+# 5 and 6. Venue guides: places that are not on the calendar, read from site/venues.json (only approved places are in that file)
+def listing_box():
+    href = ('mailto:hi@thelittlelocal.org?subject=List%20my%20venue&body=Hi%2C%20I%27d%20like%20to%20suggest%20my%20venue%20for%20The%20Little%20Local.%0A%0A'
+            'Name%3A%0AAddress%3A%0AOpening%20hours%3A%0APrices%3A%0AWebsite%3A%0A')
+    return ('<aside class="subscribe"><div><h2>Want your place listed?</h2><p>Run a caf\u00e9, play space or venue for little ones in Waltham Forest? '
+            'Tell us about it. We check every place before it goes up.</p></div>'
+            f'<a class="btn" href="{href}">Get in touch</a></aside>')
+NY_NOTE = ('<p class="warn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+           '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
+           '<span><strong>New Year\u2019s Day:</strong> most places are closed on Friday 1 January. Check before you go.</span></p>') if TODAY <= dt.date(2027, 1, 1) else ''
+try:
+    with open(os.path.join(os.path.dirname(__file__), 'venues.json'), encoding='utf-8') as _fh: VENUES = json.load(_fh).get('venues', [])
+except OSError: VENUES = []
+EVBY = {e['id']: e for e in events}
+VPHOTOS = {'free': [8435791, 7946407], 'coffee': [39629993, 7705713], 'cafes': [7705713, 3661456, 7946407]}
+def vcard(v, i):
+    ph = VPHOTOS.get(v['section'], VPHOTOS['cafes']); photo = ph[i % len(ph)]
+    rows = ''.join(f'<span class="vrow"><b>{lab}</b>{esc(txt)}</span>' for lab, txt in (('Where', v['address']), ('When', v['hours']), ('Cost', v['cost'])) if txt)
+    ev = EVBY.get(str(v.get('event_id') or ''))
+    links = ''
+    if v.get('link'): links += f'<a class="btn" href="{esc(v["link"])}" rel="noopener">{esc(v.get("link_text") or "Visit their page")}</a>'
+    elif ev: links += f'<a class="btn" href="{B}/e/{esc(ev["slug"])}/">{esc(v.get("link_text_event") or "See it on our calendar")}</a>'
+    return (f'<article class="card vcard"><div class="gphoto" style="background-image:url(\'{PXU(photo)}\')"></div><div class="body"><h3>{esc(v["name"])}</h3>'
+            f'<span class="m">{esc(v["area"])}</span><p>{esc(v["note"])}</p>{rows}{links}'
+            f'<span class="m vchk">Last checked {nice(v["checked"])}</span></div></article>')
+def vsec(h, sub, vs):
+    return sec(h, sub, [vcard(v, i) for i, v in enumerate(vs)]) if vs else ''
+vf = [v for v in VENUES if 'meet-a-friend' in v['guides']]
+free_v = [v for v in vf if v['section'] == 'free']; coffee_v = [v for v in vf if v['section'] == 'coffee']
+if len(vf) >= 4:
+    to_cafes = f'<p class="seeall"><a class="pill" href="{B}/guides/play-cafes-waltham-forest/">Play caf\u00e9s, where your child plays for a fee \u2192</a></p>'
+    G.append(('meet-a-friend-with-your-kids-waltham-forest', 'Where to meet a friend with your kids in Waltham Forest', 'Where to meet a friend with your kids',
+        'Places where you can have a coffee and a proper catch-up while the children play. Free places to turn up first, then coffee shops with toys.',
+        'Where to meet a friend with toddlers in Waltham Forest: free drop-in play, caf\u00e9s with play areas and coffee shops with toys in Walthamstow and Leyton.',
+        len(vf), NY_NOTE + vsec('Free, just turn up', 'No booking. Some ask for a small donation.', free_v)
+        + vsec('Coffee shops with toys', 'A coffee for you, a toy corner for them.', coffee_v) + to_cafes + listing_box(), 7946407))
+pc = [v for v in VENUES if 'play-cafes' in v['guides']]
+if len(pc) >= 3:
+    G.append(('play-cafes-waltham-forest', 'Play caf\u00e9s in Waltham Forest', 'Play caf\u00e9s in Waltham Forest',
+        'Play caf\u00e9s charge for your child to play, and most want you to book ahead. Here are the ones we\u2019ve checked, with prices.',
+        'Play caf\u00e9s in Waltham Forest: prices, opening times and booking for soft play and role play caf\u00e9s in Walthamstow.',
+        len(pc), NY_NOTE + vsec('Book a session', 'You pay for your child to play. Grown-ups are usually included or free.', pc) + listing_box(), 3661456))
+
 for slug_, title, h1, intro, gdesc, cnt, gbody, ph in G:
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'description': gdesc, 'url': f'{SITE}/guides/{slug_}/'}
     page(f'/guides/{slug_}/', f'{title} | The Little Local', gdesc,
          f'<main id="app" class="wrap guide"><a class="back" href="{B}/guides/">\u2190 All guides</a><div class="ghead"><h1>{esc(h1)}</h1><p class="lead">{esc(intro)}</p>'
          '<p class="warn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
          '<span>Organisers can change plans last minute. <strong>Please check</strong> their website before you go.</span></p></div>'
-         + gbody + subscribe_box() + '</main>',
+         + gbody + ('' if 'Want your place listed' in gbody else subscribe_box()) + '</main>',
          '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>')
-BLURB = {'top-10-free-things-to-do-in-waltham-forest': 'Free sessions and events for little ones, across the borough.', 'baby-and-toddler-events-waltham-forest': 'Groups and classes for under-threes, day by day.', 'rainy-day-activities-waltham-forest': 'Something dry to do, each day this week.', 'under-5-sports-waltham-forest': 'Football, gymnastics, swimming and more, for little ones.'}
+BLURB = {'top-10-free-things-to-do-in-waltham-forest': 'Free sessions and events for little ones, across the borough.', 'baby-and-toddler-events-waltham-forest': 'Groups and classes for under-threes, day by day.', 'rainy-day-activities-waltham-forest': 'Something dry to do, each day this week.', 'under-5-sports-waltham-forest': 'Football, gymnastics, swimming and more, for little ones.', 'meet-a-friend-with-your-kids-waltham-forest': 'Coffee and a catch-up while the children play.', 'play-cafes-waltham-forest': 'Soft play and role play caf\\u00e9s, with prices.'}
 if G:
     hub = ''.join(f'<a class="gcard" href="{B}/guides/{s}/"><div class="gphoto" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.28)),url(\'{PXU(ph)}\')"></div>'
                   f'<div class="body"><h3>{esc(t)}</h3><span class="m">{esc(BLURB.get(s, ""))}</span></div></a>' for s, t, h, i, de, c, b, ph in G)
     page('/guides/', 'Guides to family life in Waltham Forest | The Little Local', 'Guides to free things, baby and toddler groups, rainy days and under-5s sports in Waltham Forest.',
-         f'<main id="app" class="wrap guide"><div class="ghead"><h1>Guides</h1><p class="lead">Our favourite ways in to what\u2019s on for little ones in Waltham Forest.</p></div><div class="ggrid">{hub}</div>{subscribe_box()}</main>')
+         f'<main id="app" class="wrap guide"><div class="ghead"><h1>Guides</h1><p class="lead">Local guides for families with little ones in Waltham Forest.</p></div><div class="ggrid">{hub}</div>{subscribe_box()}</main>')
 GUIDE_URLS = ['/guides/'] + [f'/guides/{g[0]}/' for g in G] if G else []
 GUIDES_JS = '<script>window.GUIDES=' + json.dumps([{'slug': g[0], 'title': g[1], 'photo': g[7]} for g in G], ensure_ascii=False) + ';</script>'
 print('Guides built:', ', '.join(f'{g[0]} ({g[5]})' for g in G) or 'none (not enough events yet)')

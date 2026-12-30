@@ -687,5 +687,25 @@
    ]
   ],
   "why": "Council page's next session is Tue 12 Jan (read by the scraper 29 Dec); nothing running before then"
+ },
+ "555": {
+  "name": "Stay and Play at The Sona Space",
+  "closed": [
+   [
+    "2027-01-01",
+    "2027-01-03"
+   ]
+  ],
+  "why": "The Sona Space is closed 1, 2 and 3 January (via Emma, 30 Dec)"
+ },
+ "556": {
+  "name": "Stay and Play at The Sona Space",
+  "closed": [
+   [
+    "2027-01-01",
+    "2027-01-03"
+   ]
+  ],
+  "why": "The Sona Space is closed 1, 2 and 3 January (via Emma, 30 Dec)"
  }
 }
