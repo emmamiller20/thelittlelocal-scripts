@@ -29,6 +29,12 @@
   "kids": true,
   "title": "Childminder drop in, Walthamstow"
  },
+ "/events/colour-me-happy-leytonstone-library": {
+  "area": true,
+  "first": "2026-12-31",
+  "kids": false,
+  "title": "Colour Me Happy at Leytonstone Library"
+ },
  "/events/community-coffee-and-chat-leytonstone-library": {
   "area": true,
   "first": "2026-12-20",
@@ -52,6 +58,12 @@
   "first": "2026-12-23",
   "kids": true,
   "title": "Community Drop in at Walthamstow Library"
+ },
+ "/events/dads-stay-and-play-leyton-library-0": {
+  "area": true,
+  "first": "2026-12-31",
+  "kids": false,
+  "title": "Dad's Stay and Play at Leyton Library"
  },
  "/events/flourish-post-natal-support-group-best-start-family-hub-chingford": {
   "area": true,
@@ -112,6 +124,12 @@
   "first": "2026-12-22",
   "kids": true,
   "title": "Quit Right Waltham Forest at Walthamstow Library"
+ },
+ "/events/space4all-girls-only-youth-space-cotch": {
+  "area": true,
+  "first": "2026-12-31",
+  "kids": false,
+  "title": "Space4All Girls Only Youth Space at The Cotch"
  },
  "/events/space4all-youth-space-cotch": {
   "area": true,
