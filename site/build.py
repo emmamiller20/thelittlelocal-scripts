@@ -96,10 +96,12 @@ def occurrences(r):
             return [x for x in listed if x not in BANK and not any(a <= x <= b for a, b in shut_l) and (not ex or x <= ex)] or [nd]
     if monthly_next(rec, TODAY):
         out, cur = [], max(nd, TODAY)
+        shut_m = CLOSED.get(g(r, 'id'), [])
         while len(out) < 4:
             m = monthly_next(rec, cur)
             if not m or m > end: break
-            out.append(m); cur = m + dt.timedelta(days=1)
+            if not any(a <= m <= b for a, b in shut_m): out.append(m)
+            cur = m + dt.timedelta(days=1)
         return out
     one_off = freq.startswith('one') or freq.startswith('annual')
     if one_off and (not ex or ex <= nd): return [nd]
