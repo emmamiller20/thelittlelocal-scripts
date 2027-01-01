@@ -717,5 +717,25 @@
    ]
   ],
   "why": "No performance on New Year's Day (Emma, 30 Dec 2026)."
+ },
+ "84": {
+  "name": "Dads' Club (Chingford Family Hub)",
+  "closed": [
+   [
+    "2027-01-02",
+    "2027-01-02"
+   ]
+  ],
+  "why": "Council page shows the next session as Sat 6 Feb 2027, so no January session (Emma, 1 Jan 2027)."
+ },
+ "100": {
+  "name": "SEND Lego Club (Queens Road Family Hub)",
+  "closed": [
+   [
+    "2027-01-02",
+    "2027-01-02"
+   ]
+  ],
+  "why": "Hidden for Sat 2 Jan as a precaution: Family Hubs are in their New Year break and the council page gives no January date. Not confirmed either way."
  }
 }
