@@ -2989,18 +2989,6 @@
  },
  {
   "bookable": false,
-  "end": "2027-01-01T13:00",
-  "free": true,
-  "name": "Adult Book Club @ Wood Street Library",
-  "postcode": "E17 3GN",
-  "series": "837366414487",
-  "sold_out": true,
-  "start": "2027-01-01T12:00",
-  "url": "https://www.eventbrite.co.uk/e/adult-book-club-wood-street-library-tickets-837379694207",
-  "venue": "Wood Street Library"
- },
- {
-  "bookable": false,
   "end": "2027-02-05T13:00",
   "free": true,
   "name": "Adult Book Club @ Wood Street Library",
@@ -4294,18 +4282,6 @@
   "start": "2027-11-09T13:30",
   "url": "https://www.eventbrite.co.uk/e/english-conversation-club-wood-street-library-tickets-913021370497",
   "venue": "Wood Street Library"
- },
- {
-  "bookable": false,
-  "end": "2027-01-01T12:00",
-  "free": true,
-  "name": "Breastfeeding Support Group @ Hale End Library",
-  "postcode": "E4 9QD",
-  "series": "325781650687",
-  "sold_out": true,
-  "start": "2027-01-01T10:30",
-  "url": "https://www.eventbrite.co.uk/e/breastfeeding-support-group-hale-end-library-tickets-1005060341537",
-  "venue": "Hale End Library"
  },
  {
   "bookable": false,
@@ -12469,18 +12445,6 @@
  },
  {
   "bookable": false,
-  "end": "2027-01-01T11:30",
-  "free": true,
-  "name": "Chess, Dominoes and cards for Teens and Adults at North Chingford Library",
-  "postcode": "E4 7EN",
-  "series": "379516141997",
-  "sold_out": true,
-  "start": "2027-01-01T10:30",
-  "url": "https://www.eventbrite.co.uk/e/chess-dominoes-and-cards-for-teens-and-adults-at-north-chingford-library-tickets-1308223725379",
-  "venue": "North Chingford Library"
- },
- {
-  "bookable": false,
   "end": "2027-01-08T11:30",
   "free": true,
   "name": "Chess, Dominoes and cards for Teens and Adults at North Chingford Library",
@@ -14782,18 +14746,6 @@
   "start": "2028-05-01T11:00",
   "url": "https://www.eventbrite.co.uk/e/rhyme-timehigham-hill-library-tickets-1377451256789",
   "venue": "Higham Hill Library"
- },
- {
-  "bookable": false,
-  "end": "2027-01-01T16:00",
-  "free": true,
-  "name": "Adult Crochet Club @ Wood Street Library",
-  "postcode": "E17 3HB",
-  "series": "1403862242759",
-  "sold_out": true,
-  "start": "2027-01-01T15:00",
-  "url": "https://www.eventbrite.co.uk/e/adult-crochet-club-wood-street-library-tickets-1403863446359",
-  "venue": "Wood Street Library"
  },
  {
   "bookable": false,
@@ -23641,18 +23593,6 @@
  },
  {
   "bookable": true,
-  "end": "2027-01-01T12:30",
-  "free": true,
-  "name": "Stay & Play @ Leyton Library",
-  "postcode": "E10 5QH",
-  "series": "1217870356019",
-  "sold_out": false,
-  "start": "2027-01-01T11:30",
-  "url": "https://www.eventbrite.co.uk/e/stay-play-leyton-library-tickets-1982072909428",
-  "venue": "Leyton Library"
- },
- {
-  "bookable": true,
   "end": "2027-01-08T12:30",
   "free": true,
   "name": "Stay & Play @ Leyton Library",
@@ -23865,18 +23805,6 @@
   "sold_out": false,
   "start": "2027-01-30T11:00",
   "url": "https://www.eventbrite.co.uk/e/daddys-stay-play-leyton-library-tickets-1982076676696",
-  "venue": "Leyton Library"
- },
- {
-  "bookable": true,
-  "end": "2027-01-01T16:30",
-  "free": true,
-  "name": "Lego Club @ Leyton Library",
-  "postcode": "E10 5QH",
-  "series": "1218062861809",
-  "sold_out": false,
-  "start": "2027-01-01T15:30",
-  "url": "https://www.eventbrite.co.uk/e/lego-club-leyton-library-tickets-1982076772984",
   "venue": "Leyton Library"
  },
  {
@@ -28873,18 +28801,6 @@
  },
  {
   "bookable": false,
-  "end": "2027-01-01T12:30",
-  "free": true,
-  "name": "Portuguese Stories & Songs @Wood Street Library",
-  "postcode": "E17 3HB",
-  "series": "1989372926977",
-  "sold_out": true,
-  "start": "2027-01-01T11:30",
-  "url": "https://www.eventbrite.co.uk/e/portuguese-stories-songs-wood-street-library-tickets-1989373049343",
-  "venue": "Wood Street Library"
- },
- {
-  "bookable": false,
   "end": "2027-01-08T12:30",
   "free": true,
   "name": "Portuguese Stories & Songs @Wood Street Library",
@@ -29925,18 +29841,6 @@
   "sold_out": false,
   "start": "2027-09-22T16:00",
   "url": "https://www.eventbrite.co.uk/e/kids-crochet-knitting-club-wood-street-library-tickets-1994664436023",
-  "venue": "Wood Street Library"
- },
- {
-  "bookable": false,
-  "end": "2026-12-31T17:00",
-  "free": true,
-  "name": "Kids Lego Club @Wood Street Library",
-  "postcode": "E17 3GN",
-  "series": "1994669836175",
-  "sold_out": true,
-  "start": "2026-12-31T16:00",
-  "url": "https://www.eventbrite.co.uk/e/kids-lego-club-wood-street-library-tickets-1994669864259",
   "venue": "Wood Street Library"
  },
  {
@@ -32316,13 +32220,13 @@
   "venue": "Lea Bridge Library"
  },
  {
-  "bookable": true,
+  "bookable": false,
   "end": "2027-01-01T17:00",
   "free": true,
   "name": "Kids Friday Fun Club @Wood Street Library",
   "postcode": "E17 3GN",
   "series": "1994673760914",
-  "sold_out": false,
+  "sold_out": true,
   "start": "2027-01-01T16:00",
   "url": "https://www.eventbrite.co.uk/e/kids-friday-fun-club-wood-street-library-tickets-2004241268587",
   "venue": "Wood Street Library"
