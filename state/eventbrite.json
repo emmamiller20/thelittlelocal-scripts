@@ -6997,18 +6997,6 @@
  },
  {
   "bookable": true,
-  "end": "2027-01-02T16:00",
-  "free": true,
-  "name": "Kids Craft Session @ Wood Street Library",
-  "postcode": "E17 3GN",
-  "series": "1105644355029",
-  "sold_out": false,
-  "start": "2027-01-02T14:00",
-  "url": "https://www.eventbrite.co.uk/e/kids-craft-session-wood-street-library-tickets-1105645749199",
-  "venue": "Wood Street Library"
- },
- {
-  "bookable": true,
   "end": "2027-01-09T16:00",
   "free": true,
   "name": "Kids Craft Session @ Wood Street Library",
@@ -10845,18 +10833,6 @@
   "sold_out": false,
   "start": "2028-06-01T11:00",
   "url": "https://www.eventbrite.co.uk/e/stay-play-session-wood-street-library-tickets-1105675989649",
-  "venue": "Wood Street Library"
- },
- {
-  "bookable": false,
-  "end": "2027-01-02T13:00",
-  "free": true,
-  "name": "Adult Knitting Club @ Wood Street Library",
-  "postcode": "E17 3HB",
-  "series": "1105710292249",
-  "sold_out": true,
-  "start": "2027-01-02T11:00",
-  "url": "https://www.eventbrite.co.uk/e/adult-knitting-club-wood-street-library-tickets-1105712147799",
   "venue": "Wood Street Library"
  },
  {
@@ -19765,42 +19741,6 @@
  },
  {
   "bookable": true,
-  "end": "2027-01-02T12:00",
-  "free": true,
-  "name": "Dad's Coffee Morning Stay & Play @ Lea Bridge Library",
-  "postcode": "E10 7HU",
-  "series": "873291447227",
-  "sold_out": false,
-  "start": "2027-01-02T10:00",
-  "url": "https://www.eventbrite.co.uk/e/dads-coffee-morning-stay-play-lea-bridge-library-tickets-1771654529389",
-  "venue": "Lea Bridge Library"
- },
- {
-  "bookable": true,
-  "end": "2027-01-02T14:30",
-  "free": true,
-  "name": "Saturday Arts & Crafts @ Lea Bridge Library",
-  "postcode": "E10 7HU",
-  "series": "875972556497",
-  "sold_out": false,
-  "start": "2027-01-02T13:30",
-  "url": "https://www.eventbrite.co.uk/e/saturday-arts-crafts-lea-bridge-library-tickets-1771655692869",
-  "venue": "Lea Bridge Library"
- },
- {
-  "bookable": true,
-  "end": "2027-01-02T16:00",
-  "free": true,
-  "name": "Saturday Kids Craft @ Wood Street library",
-  "postcode": "E17 3GN",
-  "series": "202377204667",
-  "sold_out": false,
-  "start": "2027-01-02T14:00",
-  "url": "https://www.eventbrite.co.uk/e/saturday-kids-craft-wood-street-library-tickets-1978253570683",
-  "venue": "Wood Street Library"
- },
- {
-  "bookable": true,
   "end": "2027-01-09T16:00",
   "free": true,
   "name": "Saturday Kids Craft @ Wood Street library",
@@ -23293,18 +23233,6 @@
  },
  {
   "bookable": true,
-  "end": "2027-01-02T16:00",
-  "free": true,
-  "name": "Kids' Film Club @Leyton Library",
-  "postcode": "E10 5QH",
-  "series": "642953700827",
-  "sold_out": false,
-  "start": "2027-01-02T14:00",
-  "url": "https://www.eventbrite.co.uk/e/kids-film-club-leyton-library-tickets-1982070007749",
-  "venue": "Leyton Library"
- },
- {
-  "bookable": true,
   "end": "2027-01-09T16:00",
   "free": true,
   "name": "Kids' Film Club @Leyton Library",
@@ -23689,18 +23617,6 @@
  },
  {
   "bookable": true,
-  "end": "2027-01-02T13:00",
-  "free": true,
-  "name": "Arty Crafty Saturday @ Leyton Library",
-  "postcode": "E10 5QH",
-  "series": "1034800214297",
-  "sold_out": false,
-  "start": "2027-01-02T12:00",
-  "url": "https://www.eventbrite.co.uk/e/arty-crafty-saturday-leyton-library-tickets-1982073675720",
-  "venue": "Leyton Library"
- },
- {
-  "bookable": true,
   "end": "2027-01-09T13:00",
   "free": true,
   "name": "Arty Crafty Saturday @ Leyton Library",
@@ -23745,18 +23661,6 @@
   "sold_out": false,
   "start": "2027-01-30T12:00",
   "url": "https://www.eventbrite.co.uk/e/arty-crafty-saturday-leyton-library-tickets-1982073679732",
-  "venue": "Leyton Library"
- },
- {
-  "bookable": true,
-  "end": "2027-01-02T12:00",
-  "free": true,
-  "name": "Daddy's  Stay & Play @ Leyton Library",
-  "postcode": "E10 5QH",
-  "series": "1807588960239",
-  "sold_out": false,
-  "start": "2027-01-02T11:00",
-  "url": "https://www.eventbrite.co.uk/e/daddys-stay-play-leyton-library-tickets-1982076672684",
   "venue": "Leyton Library"
  },
  {
@@ -26362,18 +26266,6 @@
   "start": "2029-01-01T11:30",
   "url": "https://www.eventbrite.co.uk/e/the-library-knitters-club-north-chingford-library-tickets-1984629314705",
   "venue": "North Chingford Library"
- },
- {
-  "bookable": true,
-  "end": "2027-01-02T12:00",
-  "free": true,
-  "name": "Saturday Kids Craft @ Hale End library",
-  "postcode": "E4 9QD",
-  "series": "1986417464108",
-  "sold_out": false,
-  "start": "2027-01-02T11:00",
-  "url": "https://www.eventbrite.co.uk/e/saturday-kids-craft-hale-end-library-tickets-1986418193289",
-  "venue": "Hale End Library"
  },
  {
   "bookable": true,
@@ -29001,18 +28893,6 @@
   "sold_out": true,
   "start": "2027-04-30T11:30",
   "url": "https://www.eventbrite.co.uk/e/portuguese-stories-songs-wood-street-library-tickets-1989373066394",
-  "venue": "Wood Street Library"
- },
- {
-  "bookable": false,
-  "end": "2027-01-01T17:00",
-  "free": true,
-  "name": "Tiny Steps, Big  Moves - Stories Through Dance",
-  "postcode": "E17 3HB",
-  "series": "1981419073788",
-  "sold_out": true,
-  "start": "2027-01-01T16:00",
-  "url": "https://www.eventbrite.co.uk/e/tiny-steps-big-moves-stories-through-dance-tickets-1989924495734",
   "venue": "Wood Street Library"
  },
  {
@@ -32218,18 +32098,6 @@
   "start": "2027-04-10T12:30",
   "url": "https://www.eventbrite.co.uk/e/creative-baby-loss-writing-workshops-lea-bridge-library-tickets-2000021182195",
   "venue": "Lea Bridge Library"
- },
- {
-  "bookable": false,
-  "end": "2027-01-01T17:00",
-  "free": true,
-  "name": "Kids Friday Fun Club @Wood Street Library",
-  "postcode": "E17 3GN",
-  "series": "1994673760914",
-  "sold_out": true,
-  "start": "2027-01-01T16:00",
-  "url": "https://www.eventbrite.co.uk/e/kids-friday-fun-club-wood-street-library-tickets-2004241268587",
-  "venue": "Wood Street Library"
  },
  {
   "bookable": true,
@@ -36145,18 +36013,6 @@
  },
  {
   "bookable": true,
-  "end": "2027-01-02T16:00",
-  "free": true,
-  "name": "Leytonstone Library Kids Film Club",
-  "postcode": "E11 1HG",
-  "series": "1009425437657",
-  "sold_out": false,
-  "start": "2027-01-02T14:00",
-  "url": "https://www.eventbrite.co.uk/e/leytonstone-library-kids-film-club-tickets-2006004143393",
-  "venue": "Leytonstone Library"
- },
- {
-  "bookable": true,
   "end": "2027-01-04T22:00",
   "free": true,
   "name": "Story Time at Leytonstone Library",
@@ -36249,18 +36105,6 @@
   "sold_out": false,
   "start": "2027-02-22T19:00",
   "url": "https://www.eventbrite.co.uk/e/story-time-at-leytonstone-library-tickets-2006004245699",
-  "venue": "Leytonstone Library"
- },
- {
-  "bookable": true,
-  "end": "2027-01-02T12:00",
-  "free": true,
-  "name": "Colour Me Happy at Leytonstone Library",
-  "postcode": "E11 1HQ",
-  "series": "1978960555293",
-  "sold_out": false,
-  "start": "2027-01-02T11:00",
-  "url": "https://www.eventbrite.co.uk/e/colour-me-happy-at-leytonstone-library-tickets-2006005753208",
   "venue": "Leytonstone Library"
  },
  {
@@ -36444,13 +36288,13 @@
   "venue": "Leytonstone Library"
  },
  {
-  "bookable": true,
+  "bookable": false,
   "end": "2027-01-04T17:30",
   "free": true,
   "name": "Rocket Notebook Craft @ Wood Street Library",
   "postcode": "E17 3HB",
   "series": "",
-  "sold_out": false,
+  "sold_out": true,
   "start": "2027-01-04T16:30",
   "url": "https://www.eventbrite.co.uk/e/rocket-notebook-craft-wood-street-library-tickets-2007211162620",
   "venue": "Wood Street Library"
@@ -36532,12 +36376,12 @@
   "end": "2027-01-05T17:00",
   "free": true,
   "name": "Rocket Notebook Craft @  Leyton Library",
-  "postcode": "E4 7EN",
+  "postcode": "E10 5QH",
   "series": "",
   "sold_out": false,
   "start": "2027-01-05T16:00",
   "url": "https://www.eventbrite.co.uk/e/rocket-notebook-craft-leyton-library-tickets-2007446350072",
-  "venue": "North Chingford Library"
+  "venue": "Leyton Library"
  },
  {
   "bookable": true,
@@ -36565,13 +36409,13 @@
  },
  {
   "bookable": true,
-  "end": "2027-01-29T16:30",
+  "end": "2027-01-27T16:30",
   "free": true,
   "name": "Bear Craft at Leyton Library",
   "postcode": "E10 5QH",
   "series": "",
   "sold_out": false,
-  "start": "2027-01-29T15:30",
+  "start": "2027-01-27T15:30",
   "url": "https://www.eventbrite.co.uk/e/bear-craft-at-leyton-library-tickets-2007446950869",
   "venue": "Leyton Library"
  },
@@ -38902,5 +38746,41 @@
   "start": "2027-01-21T15:30",
   "url": "https://www.eventbrite.co.uk/e/candle-craft-higham-hill-library-tickets-2008271440941",
   "venue": "Higham Hill Library"
+ },
+ {
+  "bookable": true,
+  "end": "2027-02-01T17:30",
+  "free": true,
+  "name": "World Wetlands Day Kid's Craft @ Wood Street Library",
+  "postcode": "E17 3HB",
+  "series": "",
+  "sold_out": false,
+  "start": "2027-02-01T16:30",
+  "url": "https://www.eventbrite.co.uk/e/world-wetlands-day-kids-craft-wood-street-library-tickets-2008385611428",
+  "venue": "Wood Street Library"
+ },
+ {
+  "bookable": true,
+  "end": "2027-02-06T16:00",
+  "free": true,
+  "name": "Chinese New Year Kid's Craft @Wood Street Library",
+  "postcode": "E17 3HB",
+  "series": "",
+  "sold_out": false,
+  "start": "2027-02-06T14:00",
+  "url": "https://www.eventbrite.co.uk/e/chinese-new-year-kids-craft-wood-street-library-tickets-2008386083841",
+  "venue": "Wood Street Library"
+ },
+ {
+  "bookable": true,
+  "end": "2027-02-05T17:00",
+  "free": true,
+  "name": "Children's Mental Health Week Kid's Craft @Wood Street Library",
+  "postcode": "E17 3HB",
+  "series": "",
+  "sold_out": false,
+  "start": "2027-02-05T16:00",
+  "url": "https://www.eventbrite.co.uk/e/childrens-mental-health-week-kids-craft-wood-street-library-tickets-2008386269396",
+  "venue": "Wood Street Library"
  }
 ]

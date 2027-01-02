@@ -113,6 +113,12 @@
   "kids": true,
   "title": "Langthorne Winter Craft and Create"
  },
+ "/events/mindful-colouring-adults-wood-street-library": {
+  "area": true,
+  "first": "2027-01-02",
+  "kids": false,
+  "title": "Mindful Colouring for Adults at Wood Street Library"
+ },
  "/events/quit-right-best-start-family-hub-leytonstone": {
   "area": true,
   "first": "2026-12-23",
@@ -142,6 +148,12 @@
   "first": "2026-12-22",
   "kids": false,
   "title": "Space4All Youth Space at Wood Street Library"
+ },
+ "/events/speech-and-language-support-drop-chingford": {
+  "area": true,
+  "first": "2027-01-02",
+  "kids": true,
+  "title": "Speech and Language Support Drop-In, Chingford"
  },
  "/events/stay-and-play-barclay-primary-school-peterborough-road": {
   "area": true,

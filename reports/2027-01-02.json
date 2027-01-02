@@ -1,0 +1,28 @@
+[
+ {
+  "detail": "Back on the website – the council page shows new dates again",
+  "event": "Dads' Stay and Play (#230)",
+  "kind": "unhidden",
+  "row": "230",
+  "url": "https://www.walthamforest.gov.uk/events/dads-stay-and-play-leyton-library-0"
+ },
+ {
+  "detail": "Cost on the council page: \"Free, booking required\"; we have \"Check the booking page\"",
+  "event": "Colour Me Happy at Leytonstone Library (#558)",
+  "field": "cost",
+  "kind": "changed",
+  "row": "558",
+  "url": "https://www.walthamforest.gov.uk/events/colour-me-happy-leytonstone-library"
+ },
+ {
+  "cost": "Free, just turn up",
+  "detail": "Speech and Language Support Drop-In, Chingford",
+  "kind": "new council",
+  "often": "Every first Monday of each month",
+  "suitable": "",
+  "title": "Speech and Language Support Drop-In, Chingford",
+  "url": "https://www.walthamforest.gov.uk/events/speech-and-language-support-drop-chingford",
+  "when": "Monday 4 January 2027 - 9:30am to 11:30am",
+  "where": ""
+ }
+]
